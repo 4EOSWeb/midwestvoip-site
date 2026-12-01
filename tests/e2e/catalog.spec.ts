@@ -57,8 +57,8 @@ test.describe('desk phone catalog', () => {
     await page.goto('/products/ip-phones');
     const toggle = (id: string) => page.locator(`[data-product-id="${id}"] .compare-toggle`);
     for (const id of ['yealink-t40g', 'yealink-t41p', 'yealink-t42g']) {
-      await toggle(id).scrollIntoViewIfNeeded();
       await expect(toggle(id)).toBeEnabled();
+      await toggle(id).scrollIntoViewIfNeeded();
       await toggle(id).click();
       await expect(toggle(id)).toHaveAttribute('aria-pressed', 'true');
     }
