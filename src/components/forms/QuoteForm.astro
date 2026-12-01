@@ -224,6 +224,7 @@ const siteKey = env('TURNSTILE_SITE_KEY');
   import { loadCatalog, lookupKey } from '~/lib/catalog-client';
   import { clearQuote, hydrateStores, quote } from '~/lib/stores';
   import { validateQuote } from '~/lib/validation';
+  import { track } from '~/lib/analytics';
 
   const form = document.getElementById('quote-form') as HTMLFormElement | null;
   if (form) {
@@ -262,6 +263,10 @@ const siteKey = env('TURNSTILE_SITE_KEY');
       },
       onSuccess: async (ref) => {
         const state = quote.get();
+        track('quote_submitted', {
+          lines: state.lines.length,
+          services: state.services.length,
+        });
         const catalog = await loadCatalog().catch(() => ({}) as Record<string, { name: string }>);
         try {
           sessionStorage.setItem(

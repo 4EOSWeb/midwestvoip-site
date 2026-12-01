@@ -1,3 +1,4 @@
+import { track } from '~/lib/analytics';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import AddToQuote from '~/components/islands/AddToQuote';
 import { Thumb, priceText } from '~/components/islands/shared';
@@ -149,7 +150,10 @@ export default function PhoneFinder({ roles, phone }: Props) {
     if (step === 'where' && !answers.where) return setError('Pick where they take calls.');
     const next = order[order.indexOf(step) + 1];
     if (step === 'must' && answers.must === undefined) update({ must: [] });
-    if (step === 'extras') update({ done: true });
+    if (step === 'extras') {
+      update({ done: true });
+      track('finder_completed', { role: answers.role ?? 'unknown' });
+    }
     go(next ?? 'result');
   };
   const onBack = () => {
@@ -580,7 +584,7 @@ function FinderResult({
                     class="btn btn-secondary btn-small"
                     data-added={done ? 'true' : undefined}
                     onClick={() => {
-                      addToQuote(s.accessoryId, 'accessory', name, s.qty);
+                      addToQuote(s.accessoryId, 'accessory', name, s.qty, 'finder');
                       setAdded((a) => ({ ...a, [s.accessoryId]: true }));
                     }}
                   >

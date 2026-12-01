@@ -48,7 +48,7 @@ export default function QuoteList() {
     if (!add) return;
     const kind = params.get('kind') === 'accessory' ? 'accessory' : 'product';
     const item = catalog[lookupKey(kind, add)];
-    if (ID_PATTERN.test(add) && item) addToQuote(add, kind, item.name);
+    if (ID_PATTERN.test(add) && item) addToQuote(add, kind, item.name, 1, 'link');
     params.delete('add');
     params.delete('kind');
     const qs = params.toString();

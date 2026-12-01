@@ -11,6 +11,7 @@ import SiteFooter from '~/components/layout/SiteFooter.astro';
 import SiteHeader from '~/components/layout/SiteHeader.astro';
 import UtilityBar from '~/components/layout/UtilityBar.astro';
 import type { Crumb } from '~/config/nav';
+import { resolveProvider } from '~/lib/analytics';
 import { breadcrumbList } from '~/lib/schema';
 
 interface Props {
@@ -44,12 +45,18 @@ const {
   mainClass,
 } = Astro.props;
 
+const plausibleDomain = process.env.PLAUSIBLE_DOMAIN ?? '';
+const analytics =
+  resolveProvider(process.env.ANALYTICS_PROVIDER) === 'plausible' && plausibleDomain !== ''
+    ? 'plausible'
+    : 'none';
+
 const ld =
   breadcrumbs && breadcrumbs.length > 1 ? [...jsonLd, breadcrumbList(breadcrumbs)] : jsonLd;
 ---
 
 <!doctype html>
-<html lang="en-US">
+<html lang="en-US" data-analytics={analytics}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -77,6 +84,14 @@ const ld =
       type="font/woff2"
       crossorigin
     />
+    {analytics === 'plausible' && (
+      <script
+        is:inline
+        defer
+        data-domain={plausibleDomain}
+        src="https://plausible.io/js/script.tagged-events.js"
+      ></script>
+    )}
     <slot name="head" />
   </head>
   <body>
@@ -98,6 +113,9 @@ const ld =
     <SiteFooter />
     <MobileActionBar />
     <CompareTray client:idle />
+    <script>
+      import '~/scripts/analytics';
+    </script>
     <LiveRegion client:idle />
   </body>
 </html>

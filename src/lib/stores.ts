@@ -1,4 +1,5 @@
 import { atom, computed, map } from 'nanostores';
+import { track } from '~/lib/analytics';
 
 export type QuoteLine = { id: string; kind: 'product' | 'accessory'; qty: number; note?: string };
 export type QuoteService = 'install' | 'porting' | 'network-check' | 'training' | 'support-plan';
@@ -138,6 +139,7 @@ export function addToQuote(
   kind: QuoteLine['kind'],
   displayName: string,
   qty = 1,
+  source = 'product',
 ): void {
   const state = quote.get();
   const add = Math.min(QTY_MAX, Math.max(1, Math.floor(qty)));
@@ -147,6 +149,7 @@ export function addToQuote(
     : [...state.lines, { id, kind, qty: add }];
   const fresh = state.lines.length === 0 && state.services.length === 0;
   quote.set(touch(state, { lines, ...(fresh ? { services: ['install' as const] } : {}) }));
+  track('quote_item_added', { item_id: id, kind, source });
   const total = quoteCount.get();
   announcement.set(
     `${displayName} added to your quote list. ${total} ${total === 1 ? 'item' : 'items'} in total.`,
