@@ -1,0 +1,32 @@
+---
+import LinkButton from '~/components/ui/LinkButton.astro';
+import Fact from '~/components/ui/Fact.astro';
+import { hoursConfig, site } from '~/config/site';
+import { telHref } from '~/lib/facts';
+import { weeklySummary } from '~/lib/hours';
+import Readout from '~/components/ui/Readout.astro';
+
+const phone = site.phone.value;
+const rows = weeklySummary(hoursConfig).map((r) => ({ label: r.label, value: r.value }));
+---
+
+<section class="closing-panel on-ink" aria-labelledby="closing-heading" data-closing-panel>
+  <div class="container grid closing-grid">
+    <div class="span-5 stack">
+      <h2 id="closing-heading">Talk to a person, not a phone tree.</h2>
+      <p class="lead">
+        Call us or send what you have. We'll reply within{' '}
+        <Fact value={site.responseTime} fallback="one business day" />.
+      </p>
+    </div>
+    <div class="span-7 closing-actions">
+      <a class="closing-number display num" href={telHref(phone.e164)}>
+        {phone.display}
+      </a>
+      <Readout rows={rows} label="Hours" />
+      <LinkButton href="/quote" variant="secondary">
+        Send a quote request
+      </LinkButton>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,199 @@
+---
+import QuoteBadge from '~/components/islands/QuoteBadge';
+import Icon from '~/components/ui/Icon.astro';
+import Logo from '~/components/ui/Logo.astro';
+import { isCurrentSection, navKeys } from '~/config/nav';
+import { site } from '~/config/site';
+import { telHref } from '~/lib/facts';
+import MegaMenu from './MegaMenu.astro';
+
+const path = Astro.url.pathname;
+const phone = site.phone.value;
+const quoteCurrent = path === '/quote' || path.startsWith('/quote/');
+---
+
+<header class="site-header" data-site-header>
+  <div class="container header-inner">
+    <a class="logo" href="/" aria-label="Midwest VoIP, home">
+      <Logo />
+    </a>
+
+    <nav class="line-keys" aria-label="Main">
+      <ul class="key-list">
+        {navKeys.map((key) => {
+          const current = isCurrentSection(key, path);
+          const exact = path === key.href;
+          const panelId = `mega-${key.id}`;
+          return (
+            <li class="key-item" data-key-item={key.mega ? key.id : undefined}>
+              <a
+                class="key key-link"
+                href={key.href}
+                aria-current={exact ? 'page' : current ? 'true' : undefined}
+                data-current={current ? 'true' : undefined}
+              >
+                <span class="led" data-state={current ? 'ok' : 'off'} aria-hidden="true" />
+                <span>{key.label}</span>
+              </a>
+              {key.mega && (
+                <button
+                  type="button"
+                  class="key key-button"
+                  hidden
+                  aria-expanded="false"
+                  aria-controls={panelId}
+                  data-current={current ? 'true' : undefined}
+                  aria-current={current ? 'true' : undefined}
+                >
+                  <span class="led" data-state={current ? 'ok' : 'off'} aria-hidden="true" />
+                  <span>{key.label}</span>
+                  <Icon name="chevron-down" size={16} class="key-chevron" />
+                </button>
+              )}
+              {key.mega && (
+                <div
+                  class="mega"
+                  id={panelId}
+                  data-mega-panel={key.id}
+                  role="region"
+                  aria-label={`${key.label} menu`}
+                  hidden
+                >
+                  <MegaMenu which={key.id === 'phones' ? 'phones' : 'phone-systems'} />
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="header-end">
+      <a class="header-phone" href={telHref(phone.e164)}>
+        <Icon name="phone" size={16} />
+        <span class="num">{phone.display}</span>
+      </a>
+      <a
+        class="key key-quote"
+        href="/quote"
+        aria-current={path === '/quote' ? 'page' : quoteCurrent ? 'true' : undefined}
+      >
+        <span>Quote</span>
+        <QuoteBadge client:idle />
+      </a>
+      <a class="key menu-link" href="#footer-nav" data-menu-fallback>
+        <Icon name="menu" size={20} />
+        <span>Menu</span>
+      </a>
+      <button
+        type="button"
+        class="key menu-button"
+        data-menu-open
+        aria-haspopup="dialog"
+        aria-controls="mobile-menu"
+        hidden
+      >
+        <Icon name="menu" size={20} />
+        <span>Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  if (header) {
+    const items = [...header.querySelectorAll<HTMLElement>('[data-key-item]')].filter(
+      (i) => i.dataset.keyItem,
+    );
+    const hoverCapable = matchMedia('(hover: hover) and (pointer: fine)');
+    let openId: string | null = null;
+    let timer = 0;
+
+    const panelFor = (id: string) => header.querySelector<HTMLElement>(`[data-mega-panel="${id}"]`);
+    const buttonFor = (id: string) =>
+      header.querySelector<HTMLElement>(
+        `[data-key-item="${id}"] .key-button`,
+      ) as HTMLButtonElement | null;
+
+    for (const item of items) {
+      const link = item.querySelector<HTMLElement>('.key-link');
+      const button = item.querySelector<HTMLButtonElement>('.key-button');
+      if (link && button) {
+        link.hidden = true;
+        button.hidden = false;
+      }
+    }
+
+    const close = (returnFocus = false) => {
+      window.clearTimeout(timer);
+      if (!openId) return;
+      const id = openId;
+      openId = null;
+      const panel = panelFor(id);
+      const button = buttonFor(id);
+      if (panel) panel.hidden = true;
+      button?.setAttribute('aria-expanded', 'false');
+      if (returnFocus) button?.focus();
+    };
+
+    const open = (id: string) => {
+      if (openId === id) return;
+      close();
+      const panel = panelFor(id);
+      const button = buttonFor(id);
+      if (!panel || !button) return;
+      panel.hidden = false;
+      button.setAttribute('aria-expanded', 'true');
+      openId = id;
+    };
+
+    for (const item of items) {
+      const id = item.dataset.keyItem as string;
+      const button = buttonFor(id);
+      button?.addEventListener('click', () => (openId === id ? close() : open(id)));
+      item.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse' || !hoverCapable.matches) return;
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => open(id), 120);
+      });
+    }
+
+    header.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => close(), 160);
+    });
+    header.addEventListener('pointerenter', () => window.clearTimeout(timer));
+
+    header.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && openId) {
+        e.preventDefault();
+        close(true);
+      }
+    });
+
+    header.addEventListener('focusout', (e) => {
+      const next = e.relatedTarget as Node | null;
+      if (openId && next && !header.contains(next)) close();
+      else if (openId && next) {
+        const id = openId;
+        const panel = panelFor(id);
+        const item = header.querySelector(`[data-key-item="${id}"]`);
+        if (!panel?.contains(next) && !item?.contains(next)) close();
+      }
+    });
+
+    document.addEventListener('pointerdown', (e) => {
+      if (openId && !header.contains(e.target as Node)) close();
+    });
+
+    document.addEventListener('astro:before-preparation', () => close());
+
+    if (!CSS.supports('animation-timeline: scroll()')) {
+      const update = () => header.toggleAttribute('data-scrolled', window.scrollY > 4);
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+    }
+  }
+</script>

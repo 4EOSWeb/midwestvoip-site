@@ -1,0 +1,93 @@
+---
+import Icon from '~/components/ui/Icon.astro';
+import { processSteps, services } from '~/config/nav';
+import { getNavPhoneTypes, getNavRoles } from '~/lib/catalog';
+
+interface Props {
+  which: 'phones' | 'phone-systems';
+}
+
+const { which } = Astro.props;
+const [roleLinks, typeLinks] = await Promise.all([getNavRoles(), getNavPhoneTypes()]);
+---
+
+{which === 'phones' && (
+  <div class="mega-inner container grid">
+    <div class="mega-col span-5">
+      <h2 class="mega-title" id="mega-phones-roles">
+        By who's using it
+      </h2>
+      <ul class="mega-roles" aria-labelledby="mega-phones-roles">
+        {roleLinks.map((r) => (
+          <li>
+            <a class="mega-role" href={r.href}>
+              <span class="mega-role-icon">
+                <Icon name={r.icon ?? 'phone'} size={20} />
+              </span>
+              <span>
+                <span class="mega-role-name">{r.label}</span>
+                <span class="mega-role-need">{r.description}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="mega-col span-4">
+      <h2 class="mega-title" id="mega-phones-types">
+        By type
+      </h2>
+      <ul class="mega-types" aria-labelledby="mega-phones-types">
+        {typeLinks.map((t) => (
+          <li>
+            <a href={t.href}>
+              {t.label}
+              {t.count !== undefined && <span class="mega-count num">{t.count}</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="mega-col span-3">
+      <div class="mega-panel on-ink">
+        <p class="mega-panel-title">Not sure which phone?</p>
+        <p>The phone finder picks one in about a minute.</p>
+        <a class="btn btn-secondary btn-small" href="/phone-finder">
+          Find my phone
+        </a>
+      </div>
+    </div>
+  </div>
+)}
+
+{which === 'phone-systems' && (
+  <div class="mega-inner container grid">
+    <div class="mega-col span-8">
+      <h2 class="mega-title" id="mega-systems-list">
+        Phone systems and services
+      </h2>
+      <ul class="mega-services" aria-labelledby="mega-systems-list">
+        {services.map((s) => (
+          <li>
+            <a href={s.href}>
+              <span class="mega-role-name">{s.label}</span>
+              <span class="mega-role-need">{s.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="mega-col span-4">
+      <div class="mega-panel on-ink">
+        <p class="mega-panel-title">
+          <a href="/how-it-works">How it works</a>
+        </p>
+        <ol class="mega-steps">
+          {processSteps.map((s) => (
+            <li>{s.title}</li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+)}

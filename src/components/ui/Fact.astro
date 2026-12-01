@@ -1,0 +1,18 @@
+---
+import Verify from './Verify.astro';
+import { isToken, tokenNote } from '~/lib/facts';
+
+interface Props {
+  /** A site fact. Strings holding a {{VERIFY}} token render as a flagged placeholder. */
+  value: string;
+  verified?: boolean;
+  note?: string;
+  fallback?: string;
+}
+
+const { value, verified = true, note, fallback } = Astro.props;
+const unresolved = isToken(value);
+const text = unresolved ? (fallback ?? tokenNote(value)) : value;
+---
+
+{unresolved || !verified ? <Verify note={note ?? tokenNote(value)}>{text}</Verify> : text}

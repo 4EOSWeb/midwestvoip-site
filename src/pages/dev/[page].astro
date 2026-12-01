@@ -1,4 +1,5 @@
 ---
+import { allowPlaceholders } from '~/lib/placeholders';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Button from '~/components/ui/Button.astro';
 import LinkButton from '~/components/ui/LinkButton.astro';
@@ -51,6 +52,10 @@ const specRows = [
   { label: 'Line keys', value: '10' },
   { label: 'Ports', value: 'Gigabit' },
 ];
+
+export function getStaticPaths() {
+  return allowPlaceholders ? [{ params: { page: 'kitchen-sink' } }] : [];
+}
 ---
 
 <BaseLayout title="Kitchen sink | Midwest VoIP" noindex>

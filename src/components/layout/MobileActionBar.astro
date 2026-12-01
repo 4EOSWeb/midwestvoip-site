@@ -1,0 +1,54 @@
+---
+import QuoteBadge from '~/components/islands/QuoteBadge';
+import Icon from '~/components/ui/Icon.astro';
+import { site } from '~/config/site';
+import { telHref } from '~/lib/facts';
+
+const phone = site.phone.value;
+---
+
+<nav class="action-bar on-ink" aria-label="Quick actions" data-action-bar>
+  <a href={telHref(phone.e164)} class="action">
+    <Icon name="phone" size={24} />
+    <span>Call</span>
+  </a>
+  <a href="/phone-finder" class="action">
+    <Icon name="search" size={24} />
+    <span>Find a phone</span>
+  </a>
+  <a href="/quote" class="action">
+    <Icon name="clipboard-list" size={24} />
+    <span>
+      Quote <QuoteBadge client:idle variant="bar" />
+    </span>
+  </a>
+</nav>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-action-bar]');
+  if (bar) {
+    const hide = (reason: string, on: boolean) => {
+      if (on) bar.dataset[reason] = 'true';
+      else delete bar.dataset[reason];
+      bar.toggleAttribute('data-hidden', Boolean(bar.dataset.keyboard || bar.dataset.closing));
+    };
+
+    const vv = window.visualViewport;
+    if (vv) {
+      const baseline = vv.height;
+      const check = () => {
+        const shrunk = vv.height < Math.min(baseline, window.innerHeight) * 0.75;
+        const field = document.activeElement?.matches('input, textarea, select') ?? false;
+        hide('keyboard', shrunk && field);
+      };
+      vv.addEventListener('resize', check);
+    }
+
+    const closing = document.querySelector('[data-closing-panel]');
+    if (closing && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => hide('closing', Boolean(entry?.isIntersecting)), {
+        threshold: 0.1,
+      }).observe(closing);
+    }
+  }
+</script>

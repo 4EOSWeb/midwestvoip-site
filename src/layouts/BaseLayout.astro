@@ -1,13 +1,50 @@
 ---
 import '~/styles/global.css';
+import LiveRegion from '~/components/islands/LiveRegion';
+import Breadcrumbs from '~/components/layout/Breadcrumbs.astro';
+import ClosingCallPanel from '~/components/layout/ClosingCallPanel.astro';
+import MobileActionBar from '~/components/layout/MobileActionBar.astro';
+import MobileNav from '~/components/layout/MobileNav.astro';
+import Seo from '~/components/layout/Seo.astro';
+import SiteFooter from '~/components/layout/SiteFooter.astro';
+import SiteHeader from '~/components/layout/SiteHeader.astro';
+import UtilityBar from '~/components/layout/UtilityBar.astro';
+import type { Crumb } from '~/config/nav';
+import { breadcrumbList } from '~/lib/schema';
 
 interface Props {
   title: string;
   description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
   noindex?: boolean;
+  jsonLd?: object[];
+  breadcrumbs?: Crumb[];
+  /** Defaults to true except on /quote, /contact and /support. */
+  closing?: boolean;
+  type?: 'website' | 'article' | 'product';
+  mainClass?: string;
 }
 
-const { title, description, noindex = false } = Astro.props;
+const path = Astro.url.pathname;
+const noClosing = ['/quote', '/contact', '/support'].some(
+  (p) => path === p || path.startsWith(`${p}/`),
+);
+const {
+  title,
+  description,
+  canonicalPath,
+  ogImage,
+  noindex = false,
+  jsonLd = [],
+  breadcrumbs,
+  closing = !noClosing,
+  type,
+  mainClass,
+} = Astro.props;
+
+const ld =
+  breadcrumbs && breadcrumbs.length > 1 ? [...jsonLd, breadcrumbList(breadcrumbs)] : jsonLd;
 ---
 
 <!doctype html>
@@ -15,9 +52,15 @@ const { title, description, noindex = false } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    {description && <meta name="description" content={description} />}
-    {noindex && <meta name="robots" content="noindex" />}
+    <Seo
+      title={title}
+      description={description}
+      canonicalPath={canonicalPath}
+      ogImage={ogImage}
+      noindex={noindex}
+      jsonLd={ld}
+      type={type}
+    />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link
       rel="preload"
@@ -33,11 +76,26 @@ const { title, description, noindex = false } = Astro.props;
       type="font/woff2"
       crossorigin
     />
+    <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main">
       Skip to main content
     </a>
-    <slot />
+    <UtilityBar />
+    <SiteHeader />
+    <MobileNav />
+    <main id="main" tabindex="-1" class={mainClass}>
+      {breadcrumbs && breadcrumbs.length > 1 && (
+        <div class="container breadcrumb-row">
+          <Breadcrumbs crumbs={breadcrumbs} />
+        </div>
+      )}
+      <slot />
+    </main>
+    {closing && <ClosingCallPanel />}
+    <SiteFooter />
+    <MobileActionBar />
+    <LiveRegion client:idle />
   </body>
 </html>

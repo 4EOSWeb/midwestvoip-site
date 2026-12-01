@@ -69,3 +69,10 @@ Legacy crawl, 2026-12-01.
 ## Design review log
 
 _(Filled during Phase 10.)_
+
+## Phase 2 notes
+
+- D14: The Node adapter serves prerendered pages straight from disk, so `src/middleware.ts` runs only for on-demand routes (`/healthz`, legacy redirects). Security headers on static pages come from the Caddy proxy (`Caddyfile.example`); the middleware mirrors them for on-demand responses and returns real 301 and 410 responses for legacy URLs.
+- D15: `/dev/kitchen-sink` is generated only when `ALLOW_PLACEHOLDERS=true` at build time (`getStaticPaths` returns no paths otherwise), so production builds return 404 for it.
+- D16: Mega-menu panels sit inside their key's list item, directly after the button, so Tab moves from a key into its panel. Keys render as plain links until JavaScript replaces them with disclosure buttons.
+- D17: Roles whose catalog has no products (cordless, and conference if empty) link to `/phone-finder?r=<role>` instead of a missing page.

@@ -1,0 +1,70 @@
+import type { Crumb } from '~/config/nav';
+import { hoursConfig, isToken, site } from '~/config/site';
+
+const origin = () => site.url.replace(/\/$/, '');
+const abs = (path: string) => `${origin()}${path === '/' ? '' : path}`;
+
+export function breadcrumbList(crumbs: Crumb[]): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.label,
+      item: abs(c.href),
+    })),
+  };
+}
+
+const DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+/** Only verified facts are emitted; unverified placeholders never reach structured data. */
+export function localBusiness(): object {
+  const data: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    '@id': `${origin()}/#business`,
+    name: site.name,
+    url: `${origin()}/`,
+    logo: `${origin()}/favicon.svg`,
+    image: `${origin()}/og/default.png`,
+    areaServed: site.serviceArea.verified ? site.serviceArea.value : undefined,
+  };
+  if (site.phone.verified) data.telephone = site.phone.value.e164;
+  if (site.address.verified) {
+    const a = site.address.value;
+    data.address = {
+      '@type': 'PostalAddress',
+      streetAddress: a.street,
+      addressLocality: a.city,
+      addressRegion: a.region,
+      postalCode: a.postalCode,
+      addressCountry: a.country,
+    };
+  }
+  if (site.hoursVerified) {
+    data.openingHoursSpecification = hoursConfig.hours.map((h) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: h.days.map((d) => DAY_NAMES[d - 1]),
+      opens: h.open,
+      closes: h.close,
+    }));
+  }
+  if (site.geo.lat !== null && site.geo.lng !== null) {
+    data.geo = { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng };
+  }
+  if (site.social.length) data.sameAs = site.social.map((s) => s.url);
+  return data;
+}
+
+export function webSite(): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.name,
+    url: `${origin()}/`,
+  };
+}
+
+export { isToken };

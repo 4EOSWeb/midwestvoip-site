@@ -1,0 +1,139 @@
+---
+import Icon from '~/components/ui/Icon.astro';
+import OpenNow from '~/components/islands/OpenNow';
+import { navKeys, processSteps, services } from '~/config/nav';
+import { hoursConfig, site } from '~/config/site';
+import { isToken, telHref } from '~/lib/facts';
+import { hoursText } from '~/lib/hours';
+import { getNavPhoneTypes, getNavRoles } from '~/lib/catalog';
+
+const [roleLinks, typeLinks] = await Promise.all([getNavRoles(), getNavPhoneTypes()]);
+const plain = navKeys.filter((k) => !k.mega);
+const phone = site.supportPhone.value;
+const remote = isToken(site.links.remoteSupport) ? '/support#remote' : site.links.remoteSupport;
+const fallback = hoursText(hoursConfig);
+---
+
+<dialog id="mobile-menu" class="mobile-menu" aria-label="Site menu" data-mobile-menu>
+  <div class="mobile-menu-head">
+    <p class="mobile-menu-title">Menu</p>
+    <button type="button" class="key" data-menu-close>
+      <Icon name="x" size={20} />
+      <span>Close</span>
+    </button>
+  </div>
+  <div class="mobile-menu-body">
+    <div class="m-group">
+      <h2 class="m-heading">
+        <button type="button" class="m-toggle" aria-expanded="false" aria-controls="m-phones">
+          Phones <Icon name="chevron-down" size={20} class="key-chevron" />
+        </button>
+      </h2>
+      <div id="m-phones" class="m-panel" hidden>
+        <p class="m-sub">By who's using it</p>
+        <ul>
+          {roleLinks.map((r) => (
+            <li>
+              <a href={r.href}>{r.label}</a>
+            </li>
+          ))}
+        </ul>
+        <p class="m-sub">By type</p>
+        <ul>
+          {typeLinks.map((t) => (
+            <li>
+              <a href={t.href}>{t.label}</a>
+            </li>
+          ))}
+        </ul>
+        <p class="m-sub">
+          <a href="/phone-finder">Phone finder</a>
+        </p>
+      </div>
+    </div>
+    <div class="m-group">
+      <h2 class="m-heading">
+        <button type="button" class="m-toggle" aria-expanded="false" aria-controls="m-systems">
+          Phone systems <Icon name="chevron-down" size={20} class="key-chevron" />
+        </button>
+      </h2>
+      <div id="m-systems" class="m-panel" hidden>
+        <ul>
+          <li>
+            <a href="/phone-systems">All phone systems</a>
+          </li>
+          {services.map((s) => (
+            <li>
+              <a href={s.href}>{s.label}</a>
+            </li>
+          ))}
+        </ul>
+        <p class="m-sub">
+          {processSteps.length} steps from walkthrough to first call:{' '}
+          <a href="/how-it-works">How it works</a>
+        </p>
+      </div>
+    </div>
+    <ul class="m-plain">
+      {plain.map((k) => (
+        <li>
+          <a href={k.href}>{k.label}</a>
+        </li>
+      ))}
+      <li>
+        <a href="/quote">Quote list</a>
+      </li>
+    </ul>
+    <div class="m-support on-ink">
+      <OpenNow
+        client:idle
+        config={hoursConfig}
+        fallback={fallback}
+        unverified={!site.hoursVerified}
+      />
+      <a class="btn btn-primary btn-block" href={telHref(phone.e164)}>
+        <Icon name="phone" /> Call <span class="num">{phone.display}</span>
+      </a>
+      <a class="btn btn-secondary btn-block" href={remote}>
+        Remote help
+      </a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-mobile-menu]');
+  const openButtons = document.querySelectorAll<HTMLButtonElement>('[data-menu-open]');
+  const fallbacks = document.querySelectorAll<HTMLElement>('[data-menu-fallback]');
+  if (dialog) {
+    for (const el of fallbacks) el.hidden = true;
+    for (const b of openButtons) {
+      b.hidden = false;
+      b.addEventListener('click', () => {
+        dialog.showModal();
+        document.documentElement.dataset.menuOpen = 'true';
+      });
+    }
+    const close = () => dialog.close();
+    dialog.querySelector('[data-menu-close]')?.addEventListener('click', close);
+    dialog.addEventListener('close', () => {
+      delete document.documentElement.dataset.menuOpen;
+      openButtons[0]?.focus();
+    });
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) close();
+      if ((e.target as HTMLElement).closest('a')) close();
+    });
+    for (const toggle of dialog.querySelectorAll<HTMLButtonElement>('.m-toggle')) {
+      toggle.addEventListener('click', () => {
+        const panel = document.getElementById(toggle.getAttribute('aria-controls') ?? '');
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        if (panel) panel.hidden = expanded;
+      });
+    }
+    matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+      if (e.matches && dialog.open) dialog.close();
+    });
+  }
+</script>

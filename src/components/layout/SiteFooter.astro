@@ -1,0 +1,87 @@
+---
+import Readout from '~/components/ui/Readout.astro';
+import Verify from '~/components/ui/Verify.astro';
+import { footerColumns, legalLinks } from '~/config/nav';
+import { hoursConfig, isToken, site } from '~/config/site';
+import { mapsHref, telHref, tokenNote } from '~/lib/facts';
+import { weeklySummary } from '~/lib/hours';
+
+const a = site.address.value;
+const phone = site.phone.value;
+const rows = weeklySummary(hoursConfig);
+const remote = isToken(site.links.remoteSupport) ? '/support#remote' : site.links.remoteSupport;
+const year = new Date().getFullYear();
+const [fam1, fam2] = site.family;
+---
+
+<footer class="site-footer on-ink" id="footer-nav">
+  <div class="footer-edge" aria-hidden="true"></div>
+  <div class="container footer-main grid">
+    <div class="footer-cols span-8">
+      {footerColumns.map((col) => (
+        <nav aria-label={col.title} class="footer-col">
+          <h2 class="footer-heading">{col.title}</h2>
+          <ul>
+            {col.links.map((l) => (
+              <li>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+            {col.title === 'Support' && (
+              <li>
+                <a href={remote}>Remote help</a>
+              </li>
+            )}
+          </ul>
+        </nav>
+      ))}
+    </div>
+    <div class="footer-contact span-4 stack">
+      <address>
+        <p class="footer-heading">Midwest VoIP</p>
+        <p>
+          <Verify note="address">{a.street}</Verify>
+          <br />
+          {a.city}, {a.region} {a.postalCode}
+        </p>
+        <p>
+          <a href={telHref(phone.e164)} class="num">
+            {phone.display}
+          </a>
+        </p>
+        <p>
+          {isToken(site.email.sales) ? (
+            <Verify note={tokenNote(site.email.sales)}>Email address to be confirmed</Verify>
+          ) : (
+            <a href={`mailto:${site.email.sales}`}>{site.email.sales}</a>
+          )}
+        </p>
+        <p>
+          <a href={mapsHref(a)}>Get directions</a>
+        </p>
+      </address>
+      <Readout rows={rows} label="Hours" />
+    </div>
+  </div>
+  <div class="container footer-base">
+    <p class="footer-family">
+      Midwest VoIP is run by the team behind <a href={fam1.url}>{fam1.name}</a> and{' '}
+      {isToken(fam2.url) ? (
+        <Verify note="SafeHouse DataCenter URL">{fam2.name}</Verify>
+      ) : (
+        <a href={fam2.url}>{fam2.name}</a>
+      )}
+      .
+    </p>
+    <div class="footer-legal">
+      <p>&copy; {year} Midwest VoIP</p>
+      <ul class="cluster">
+        {legalLinks.map((l) => (
+          <li>
+            <a href={l.href}>{l.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</footer>

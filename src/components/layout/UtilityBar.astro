@@ -1,0 +1,38 @@
+---
+import OpenNow from '~/components/islands/OpenNow';
+import { hoursConfig, site } from '~/config/site';
+import { hoursText } from '~/lib/hours';
+import { isToken, telHref } from '~/lib/facts';
+
+const phone = site.supportPhone.value;
+const remote = isToken(site.links.remoteSupport) ? '/support#remote' : site.links.remoteSupport;
+const fallback = site.hoursVerified
+  ? hoursText(hoursConfig)
+  : `${hoursText(hoursConfig)} (hours to be confirmed)`;
+---
+
+<div class="utility-bar on-ink">
+  <div class="container utility-inner">
+    <OpenNow
+      client:idle
+      config={hoursConfig}
+      fallback={fallback}
+      unverified={!site.hoursVerified}
+    />
+    <ul class="utility-links" aria-label="Help">
+      <li>
+        <a href={telHref(phone.e164)}>
+          Support <span class="num">{phone.display}</span>
+        </a>
+      </li>
+      <li>
+        <a href={remote}>Remote help</a>
+      </li>
+      {site.links.customerPortal && (
+        <li>
+          <a href={site.links.customerPortal}>Customer portal</a>
+        </li>
+      )}
+    </ul>
+  </div>
+</div>

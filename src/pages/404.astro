@@ -1,0 +1,52 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import LinkButton from '~/components/ui/LinkButton.astro';
+
+export const prerender = true;
+---
+
+<BaseLayout
+  title="Page not found | Midwest VoIP"
+  description="The page you have dialed is not in service."
+  noindex
+  closing={false}
+>
+  <section class="container section not-found">
+    <svg
+      class="intercept"
+      viewBox="0 0 120 80"
+      width="120"
+      height="80"
+      role="img"
+      aria-label="Three ascending signal bars, the last one amber"
+    >
+      <rect x="6" y="46" width="28" height="30" rx="2" fill="currentColor"></rect>
+      <rect x="46" y="26" width="28" height="50" rx="2" fill="currentColor"></rect>
+      <rect x="86" y="4" width="28" height="72" rx="2" fill="var(--ring-500)"></rect>
+    </svg>
+    <h1>The page you have dialed is not in service.</h1>
+    <p class="lead">Check the address and try again, or start from one of these:</p>
+    <ul class="cluster not-found-links">
+      <li>
+        <LinkButton href="/" variant="secondary">
+          Home
+        </LinkButton>
+      </li>
+      <li>
+        <LinkButton href="/products/ip-phones" variant="secondary">
+          IP phones
+        </LinkButton>
+      </li>
+      <li>
+        <LinkButton href="/phone-finder" variant="secondary">
+          Phone finder
+        </LinkButton>
+      </li>
+      <li>
+        <LinkButton href="/support" variant="secondary">
+          Support
+        </LinkButton>
+      </li>
+    </ul>
+  </section>
+</BaseLayout>

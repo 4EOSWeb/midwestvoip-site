@@ -20,7 +20,7 @@ const ALLOW = [
   [/src\/styles\/grain\.css$/, 'gradient', 'Static film grain overlay on ink sections (brief 8.2)'],
   [/src\/styles\/print\.css$/, 'spacing', 'Print stylesheet uses its own units'],
   [/src\/styles\/tokens\.css$/, 'spacing', 'Token definitions'],
-  [/src\/pages\/dev\/kitchen-sink\.astro$/, 'spacing', 'Dev-only specimen page'],
+  [/src\/pages\/dev\/\[page\]\.astro$/, 'spacing', 'Dev-only specimen page'],
 ];
 
 const BANNED_DISPLAY = /^(inter|roboto|arial|open sans|poppins|montserrat|space grotesk)$/i;

@@ -1,0 +1,47 @@
+---
+import type { Crumb } from '~/config/nav';
+import { breadcrumbsFor } from '~/config/nav';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  heading?: string;
+  description: string;
+  lead?: string;
+  breadcrumbs?: Crumb[];
+  jsonLd?: object[];
+  closing?: boolean;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  heading = title,
+  description,
+  lead,
+  breadcrumbs,
+  jsonLd,
+  closing,
+  noindex,
+} = Astro.props;
+const crumbs = breadcrumbs ?? breadcrumbsFor(Astro.url.pathname, heading);
+---
+
+<BaseLayout
+  title={`${title} | Midwest VoIP`}
+  description={description}
+  breadcrumbs={crumbs}
+  jsonLd={jsonLd}
+  closing={closing}
+  noindex={noindex}
+>
+  <article class="container section page-article">
+    <header class="page-head stack">
+      <h1>{heading}</h1>
+      {lead && <p class="lead">{lead}</p>}
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
