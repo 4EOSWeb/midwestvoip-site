@@ -62,6 +62,7 @@ export function webSite(): object {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': `${origin()}/#website`,
     name: site.name,
     url: `${origin()}/`,
   };
@@ -114,4 +115,37 @@ export function productJsonLd(p: ProductLd): object {
     };
   }
   return data;
+}
+
+interface ServiceLd {
+  path: string;
+  name: string;
+  description: string;
+}
+
+export function serviceJsonLd(s: ServiceLd): object {
+  const data: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${abs(s.path)}#service`,
+    serviceType: s.name,
+    name: s.name,
+    description: s.description,
+    url: abs(s.path),
+    provider: { '@id': `${origin()}/#business` },
+  };
+  if (site.serviceArea.verified) data.areaServed = site.serviceArea.value;
+  return data;
+}
+
+export function aboutPage(path: string, name: string, description: string): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name,
+    description,
+    url: abs(path),
+    isPartOf: { '@id': `${origin()}/#website` },
+    about: { '@id': `${origin()}/#business` },
+  };
 }

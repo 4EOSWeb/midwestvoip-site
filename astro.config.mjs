@@ -24,7 +24,8 @@ export default defineConfig({
     mdx(),
     icon(),
     sitemap({
-      filter: (page) => !/\/(quote\/thanks|dev\/|healthz)/.test(page),
+      filter: (page) => !/\/(quote\/thanks|compare|404|dev\/|dev$|healthz|api\/)/.test(page),
+      customPages: [`${site.replace(/\/$/, '')}/contact`, `${site.replace(/\/$/, '')}/quote`],
     }),
   ],
   devToolbar: { enabled: false },

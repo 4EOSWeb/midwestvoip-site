@@ -116,3 +116,12 @@ _(Filled during Phase 10.)_
 - D40: There are no articles on `/learn`, only the glossary. Section 13 of the brief asks for reviewed content only, and none exists yet. The page lists every term with an id anchor so glossary links from other pages land on the term.
 - D41: The hosted service page carries a VERIFY flag, because the brief does not confirm that Midwest VoIP offers hosted service.
 - D42: Privacy, terms and accessibility are drafts written from what the site actually does (forms by email, no cookies, device-only storage, analytics off). Each carries a visible legal-review flag that fails the production build until it is resolved.
+
+## Phase 8 notes
+
+- D43: Every page gets its own 1200 x 630 social image. `scripts/og-images.mjs` runs after `astro build`, reads each built page's `og:url`, `og:image` and `og:title`, and renders ink-and-paper cards with satori and resvg. Product pages show the product photo on a plinth. Satori cannot read WOFF2 or variable fonts, so the script uses the static WOFF files from `@fontsource/*` (dev dependencies, same families as the site).
+- D44: `src/lib/seo.ts` holds the canonical, social-image and length rules. `scripts/check-seo.mjs` audits the built output (unique titles and descriptions, canonical self-reference, Open Graph tags, JSON-LD shape with no placeholders, sitemap against noindex) and a unit test runs it when `dist` exists. It runs in `npm run qa` after the build.
+- D45: `robots.txt` is an on-demand route so staging and production can differ at runtime (`SITE_ENV=staging` disallows everything). Static files bypass Astro middleware, so the staging `X-Robots-Tag` header is also set in the Caddy proxy, and in the middleware for on-demand pages.
+- D46: `llms.txt` leaves out any contact fact that is not verified yet instead of printing a placeholder. It lists service pages from the collection, skipping hosted until it is confirmed.
+- D47: Service structured data (`Service` with the LocalBusiness as provider) is not emitted for the hosted page until that service is verified, so structured data never claims an unconfirmed offer.
+- D48: Legacy redirects answer 301 from Astro, and 308 for file paths (the Node static handler). Both are permanent. The e2e test accepts either; the Caddy include (`redirects.caddy`) answers exact 301 and 410 in production.

@@ -7,6 +7,7 @@ import Readout from '~/components/ui/Readout.astro';
 import ServiceAreaMap from '~/components/ui/ServiceAreaMap.astro';
 import Verify from '~/components/ui/Verify.astro';
 import { hoursConfig, isToken, site } from '~/config/site';
+import { localBusiness } from '~/lib/schema';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { mapsHref, telHref, tokenNote } from '~/lib/facts';
 import { weeklySummary } from '~/lib/hours';
@@ -74,6 +75,7 @@ const rows = weeklySummary(hoursConfig).map((r) => ({ label: r.label, value: r.v
     { label: 'Contact', href: '/contact' },
   ]}
   noindex={sent}
+  jsonLd={sent ? [] : [localBusiness()]}
   mainClass="contact-page"
 >
   <div class="container contact-wrap">

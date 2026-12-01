@@ -17,11 +17,12 @@
     "lint:copy": "node scripts/copy-lint.mjs",
     "lint:slop": "node scripts/slop-scan.mjs",
     "lint:contrast": "node scripts/check-contrast.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
     "verify:list": "node scripts/verify-placeholders.mjs --list",
     "verify:strict": "node scripts/verify-placeholders.mjs --strict",
     "crawl:legacy": "node scripts/crawl-legacy.mjs",
     "redirects": "node scripts/build-redirects.mjs",
-    "qa": "npm run check && npm run test && npm run lint:copy && npm run lint:slop && npm run lint:contrast && npm run build && npm run test:e2e && npm run lhci"
+    "qa": "npm run check && npm run test && npm run lint:copy && npm run lint:slop && npm run lint:contrast && npm run build && npm run check:seo && npm run test:e2e && npm run lhci"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
@@ -45,6 +46,8 @@
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9.39.5",
+    "@fontsource/atkinson-hyperlegible-next": "^5.3.0",
+    "@fontsource/big-shoulders-display": "^5.3.0",
     "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.65.2",
     "@resvg/resvg-js": "^2.6.2",

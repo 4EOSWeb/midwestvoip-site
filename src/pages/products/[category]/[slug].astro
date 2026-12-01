@@ -85,7 +85,11 @@ const assurances = [
   'Installed by our Fort Wayne team, if you want it',
   'Local phone and on-site support',
 ];
-const description = `${data.name}: ${data.summary}`.slice(0, 158);
+const description = [
+  `${data.name}: ${data.summary}`,
+  'See specs and request a quote from Midwest VoIP in Fort Wayne.',
+  'Set up and supported locally.',
+].reduce((text, part) => (text.length + part.length < 160 ? `${text} ${part}` : text));
 ---
 
 <BaseLayout

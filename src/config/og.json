@@ -1,0 +1,7 @@
+{
+  "onDemand": {
+    "/contact": "Talk to Midwest VoIP",
+    "/quote": "Request a quote",
+    "/quote/thanks": "Thanks. We have your quote request."
+  }
+}

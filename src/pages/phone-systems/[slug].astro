@@ -7,6 +7,7 @@ import LinkButton from '~/components/ui/LinkButton.astro';
 import Verify from '~/components/ui/Verify.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { faqJsonLd, getFaqs } from '~/lib/faqs';
+import { localBusiness, serviceJsonLd } from '~/lib/schema';
 
 export async function getStaticPaths() {
   const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
@@ -52,7 +53,15 @@ const glyph: Record<string, string> = {
     { label: 'Phone systems', href: '/phone-systems' },
     { label: data.navLabel, href: path },
   ]}
-  jsonLd={faqJsonLd(faqs)}
+  jsonLd={[
+    ...(entry.id === 'hosted' && !data.verified
+      ? []
+      : [
+          localBusiness(),
+          serviceJsonLd({ path, name: data.navLabel, description: data.seoDescription }),
+        ]),
+    ...faqJsonLd(faqs),
+  ]}
   mainClass="service-page"
 >
   <header class="service-head container">

@@ -27,6 +27,7 @@ const CSP_REPORT_ONLY = [
 
 function withHeaders(response: Response): Response {
   const headers = new Headers(response.headers);
+  if (process.env.SITE_ENV === 'staging') headers.set('X-Robots-Tag', 'noindex, nofollow');
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) if (!headers.has(k)) headers.set(k, v);
   if (
     !headers.has('Content-Security-Policy') &&
