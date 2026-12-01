@@ -1,0 +1,46 @@
+---
+import Verify from '~/components/ui/Verify.astro';
+import PageLayout from '~/layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="Terms of use"
+  description="The terms for using the Midwest VoIP website, including quotes and product information."
+  lead="Plain terms for using this website."
+>
+  <p class="legal-draft">
+    <Verify note="terms of use legal review">
+      These terms are a draft and await legal review.
+    </Verify>
+  </p>
+
+  <h2>Using this site</h2>
+  <p>
+    This website describes Midwest VoIP's phones and services and lets you ask for a quote. Use it
+    for lawful purposes and do not try to disrupt it.
+  </p>
+
+  <h2>Quotes and prices</h2>
+  <p>
+    A quote request is not an order. Prices, availability and specifications can change. Your
+    itemized quote from us is the price that counts, and it states how long it is valid.
+  </p>
+
+  <h2>Product information</h2>
+  <p>
+    Specifications come from the makers of the products. We take care to keep them accurate, but
+    check the datasheet and ask us if a detail matters to your purchase.
+  </p>
+
+  <h2>Emergency calls</h2>
+  <p>
+    <Verify note="911 and emergency calling terms legal review">
+      Information about 911 calling on your phone system is provided during your quote and install.
+    </Verify>
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions about these terms: <a href="/contact">contact us</a>.
+  </p>
+</PageLayout>

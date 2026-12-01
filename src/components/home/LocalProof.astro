@@ -2,6 +2,7 @@
 import FactText from '~/components/ui/FactText.astro';
 import LinkButton from '~/components/ui/LinkButton.astro';
 import PhotoNeeded from '~/components/ui/PhotoNeeded.astro';
+import ServiceAreaMap from '~/components/ui/ServiceAreaMap.astro';
 import { site } from '~/config/site';
 import { mapsHref } from '~/lib/facts';
 import { getCollection } from 'astro:content';
@@ -23,28 +24,7 @@ const address = site.address.value;
       <p>
         <FactText value="We try to do the right thing and treat people with respect, every time. {{VERIFY: values wording}}" />
       </p>
-      <figure
-        class="local-map"
-        role="img"
-        aria-label="Map of Northeast Indiana with a marker at Fort Wayne"
-      >
-        <svg viewBox="0 0 240 150" aria-hidden="true" focusable="false">
-          <path
-            class="local-map__state"
-            d="M62 8h112l6 14-4 22 8 18-6 26 4 24-10 28H70l-8-30 6-22-8-26 4-24z"
-          ></path>
-          <path class="local-map__area" d="M104 44h58l6 26-6 26-12 12h-44l-12-22 4-28z"></path>
-          <circle class="local-map__pin" cx="128" cy="72" r="5"></circle>
-          <circle class="local-map__ring" cx="128" cy="72" r="10"></circle>
-          <text class="local-map__label" x="140" y="68">
-            Fort Wayne
-          </text>
-        </svg>
-        <figcaption>
-          Serving{' '}
-          <FactText value={`${site.serviceArea.value.join(', ')}. {{VERIFY: service area}}`} />
-        </figcaption>
-      </figure>
+      <ServiceAreaMap />
       {testimonials.map((t) => (
         <blockquote class="local-quote">
           <p>{t.data.quote}</p>

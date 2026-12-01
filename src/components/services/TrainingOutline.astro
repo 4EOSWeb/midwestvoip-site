@@ -1,0 +1,41 @@
+---
+import FactText from '~/components/ui/FactText.astro';
+
+const topics = [
+  { title: 'Answering and holding', text: 'Pick up, hold, resume and switch between lines.' },
+  {
+    title: 'Transferring and parking',
+    text: 'Send a call to a coworker, with or without announcing it, and park it for pickup.',
+  },
+  {
+    title: 'Voicemail and forwarding',
+    text: 'Set up your greeting, check messages and forward calls when you step away.',
+  },
+  {
+    title: 'Busy-light and speed-dial keys',
+    text: 'See who is on the phone and reach people with one press.',
+  },
+];
+---
+
+<div class="outline">
+  <ol class="outline__list">
+    {topics.map((t, i) => (
+      <li class="outline__item">
+        <span class="outline__n display" aria-hidden="true">
+          {i + 1}
+        </span>
+        <div>
+          <h3>{t.title}</h3>
+          <p>{t.text}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <p class="outline__note">
+    <FactText value="Session length and format: {{VERIFY: training format and length}}." />
+  </p>
+  <p class="outline__note">
+    <FactText value="Quick-reference card: {{VERIFY: quick-reference card file}}." />
+  </p>
+</div>

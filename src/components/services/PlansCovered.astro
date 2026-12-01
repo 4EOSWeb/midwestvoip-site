@@ -1,0 +1,21 @@
+---
+import FactText from '~/components/ui/FactText.astro';
+
+const items = [
+  'Help when a phone stops working',
+  'Changes when someone joins, leaves or moves desks',
+  'Updates to call routing and after-hours settings',
+  'One local number to call',
+];
+---
+
+<div class="plans">
+  <ul class="plans__list">
+    {items.map((i) => (
+      <li>{i}</li>
+    ))}
+  </ul>
+  <p class="plans__note">
+    <FactText value="Plan names, response times and monthly prices: {{VERIFY: support plan details}}." />
+  </p>
+</div>

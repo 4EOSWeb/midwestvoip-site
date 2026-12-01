@@ -1,0 +1,113 @@
+---
+import { getCollection, render } from 'astro:content';
+import ServiceInteractive from '~/components/services/ServiceInteractive.astro';
+import FaqList from '~/components/sections/FaqList.astro';
+import Icon from '~/components/ui/Icon.astro';
+import LinkButton from '~/components/ui/LinkButton.astro';
+import Verify from '~/components/ui/Verify.astro';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { faqJsonLd, getFaqs } from '~/lib/faqs';
+
+export async function getStaticPaths() {
+  const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+  return services.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { data } = entry;
+const path = `/phone-systems/${entry.id}`;
+
+const faqTag = {
+  hosted: 'hosted',
+  'on-premise': 'on-premise',
+  'number-porting': 'porting',
+  'network-readiness': 'network',
+  training: 'support',
+  'support-plans': 'support',
+} as const;
+const tag = faqTag[entry.id as keyof typeof faqTag];
+let faqs = tag ? await getFaqs(tag) : [];
+if (entry.id === 'fax-and-alarm-lines') {
+  faqs = (await getFaqs('porting')).filter((f) => f.id === '10');
+}
+
+const glyph: Record<string, string> = {
+  hosted: 'cloud',
+  'on-premise': 'server',
+  'number-porting': 'phone-forwarded',
+  'network-readiness': 'network',
+  'fax-and-alarm-lines': 'printer',
+  'mobile-and-desktop-apps': 'smartphone',
+  training: 'graduation-cap',
+  'support-plans': 'life-buoy',
+};
+---
+
+<BaseLayout
+  title={data.seoTitle}
+  description={data.seoDescription}
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Phone systems', href: '/phone-systems' },
+    { label: data.navLabel, href: path },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+  mainClass="service-page"
+>
+  <header class="service-head container">
+    <div class="service-head__text stack">
+      <p class="service-head__kicker">Phone systems</p>
+      <h1>{data.title}</h1>
+      <p class="lead">{data.summary}</p>
+      {entry.id === 'hosted' && (
+        <p class="service-head__flag">
+          <Verify note="whether Midwest VoIP offers hosted phone service">
+            Hosted service is not yet confirmed.
+          </Verify>
+        </p>
+      )}
+      <div class="cluster">
+        <LinkButton href="/quote" icon="clipboard-list">
+          Request a quote
+        </LinkButton>
+        <LinkButton href="/phone-finder" variant="text">
+          Find the right phone
+        </LinkButton>
+      </div>
+    </div>
+    <div class="service-head__glyph on-ink" aria-hidden="true">
+      <Icon name={glyph[entry.id] ?? 'phone'} size={24} />
+    </div>
+  </header>
+
+  <section class="container service-what section-tight" aria-label="What we do">
+    <div class="prose service-what__prose">
+      <Content />
+    </div>
+  </section>
+
+  {data.interactive && <ServiceInteractive kind={data.interactive} />}
+
+  {faqs.length > 0 && (
+    <div class="container section-tight">
+      <FaqList faqs={faqs} title="Questions about this service" id={`faq-${entry.id}`} />
+    </div>
+  )}
+
+  <section class="container section-tight service-next" aria-labelledby="service-next-title">
+    <h2 id="service-next-title">Not sure where to start?</h2>
+    <p class="measure">
+      Tell us about your office and we will say what fits. The phone finder picks phones for each
+      desk in about a minute.
+    </p>
+    <div class="cluster">
+      <LinkButton href="/phone-systems" variant="secondary">
+        All phone systems
+      </LinkButton>
+      <LinkButton href="/how-it-works" variant="text">
+        See how it works
+      </LinkButton>
+    </div>
+  </section>
+</BaseLayout>

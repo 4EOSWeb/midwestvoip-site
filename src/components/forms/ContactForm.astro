@@ -1,0 +1,183 @@
+---
+import { actions } from 'astro:actions';
+import ErrorSummary from '~/components/forms/ErrorSummary.astro';
+import Field from '~/components/forms/Field.astro';
+import FieldError from '~/components/forms/FieldError.astro';
+import FormParts from '~/components/forms/FormParts.astro';
+import { env } from '~/lib/env';
+import { MESSAGE_MAX } from '~/lib/validation';
+
+interface Props {
+  values?: Record<string, string>;
+  errors?: Record<string, string>;
+  formError?: string;
+  startedAt: number;
+}
+
+const { values = {}, errors = {}, formError, startedAt } = Astro.props;
+const summary = Object.entries(errors).map(([name, message]) => ({ name, message }));
+const topics = [
+  { value: '', label: 'Choose one' },
+  { value: 'new-system', label: 'A new phone system' },
+  { value: 'phones-only', label: 'Phones only' },
+  { value: 'support', label: 'Support for my current system' },
+  { value: 'billing', label: 'Billing' },
+  { value: 'other', label: 'Something else' },
+];
+const siteKey = env('TURNSTILE_SITE_KEY');
+---
+
+<form
+  id="contact-form"
+  class="contact-form"
+  method="POST"
+  action={actions.contact}
+  novalidate
+  aria-labelledby="contact-form-title"
+>
+  <h2 id="contact-form-title" class="quote-h2">
+    Send us a message
+  </h2>
+  <div data-summary-slot>
+    <ErrorSummary errors={summary} />
+  </div>
+  <div data-form-status>
+    {formError && (
+      <div class="error-summary" role="alert" tabindex="-1">
+        {formError}
+      </div>
+    )}
+  </div>
+
+  <div class="quote-form__grid">
+    <Field
+      name="name"
+      label="Your name"
+      required
+      autocomplete="name"
+      value={values.name}
+      error={errors.name}
+    />
+    <Field
+      name="email"
+      label="Email"
+      type="email"
+      required
+      autocomplete="email"
+      value={values.email}
+      error={errors.email}
+    />
+    <Field
+      name="phone"
+      label="Phone"
+      type="tel"
+      optional
+      autocomplete="tel"
+      hint="Only if you would rather we call."
+      value={values.phone}
+      error={errors.phone}
+    />
+    <Field
+      name="company"
+      label="Company"
+      optional
+      autocomplete="organization"
+      value={values.company}
+    />
+    <Field
+      name="topic"
+      label="What can we help with?"
+      as="select"
+      options={topics}
+      required
+      autocomplete="off"
+      value={values.topic ?? ''}
+      error={errors.topic}
+      class="field--wide"
+    />
+  </div>
+
+  <Field
+    name="message"
+    label="Message"
+    as="textarea"
+    required
+    autocomplete="off"
+    rows={6}
+    value={values.message}
+    error={errors.message}
+  />
+  <p class="field__hint" data-counter-for="message" data-max={MESSAGE_MAX}>
+    {`${(values.message ?? '').length} of ${MESSAGE_MAX.toLocaleString('en-US')} characters`}
+  </p>
+
+  <div class="field">
+    <label class="check">
+      <input
+        type="checkbox"
+        id="f-consent"
+        name="consent"
+        required
+        aria-invalid={errors.consent ? 'true' : undefined}
+        aria-describedby={errors.consent ? 'f-consent-error' : undefined}
+        checked={values.consent === 'on'}
+      />
+      <span class="check__label">
+        You can contact me about this message <span class="field__req">(required)</span>
+      </span>
+    </label>
+    {errors.consent && <FieldError id="f-consent-error" message={errors.consent} />}
+  </div>
+
+  {siteKey && (
+    <>
+      <div class="cf-turnstile" data-sitekey={siteKey}></div>
+      <script
+        is:inline
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        async
+        defer
+      ></script>
+    </>
+  )}
+
+  <FormParts startedAt={startedAt} />
+  <button type="submit" class="btn btn-primary btn-block">
+    Send message
+  </button>
+  <p class="field__hint">
+    Nothing is stored on our website. Your message goes to our team by email.
+  </p>
+</form>
+
+<script>
+  import { actions } from 'astro:actions';
+  import { enhanceForm } from '~/scripts/enhance-form';
+  import { validateContact } from '~/lib/validation';
+
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (form) {
+    enhanceForm(form, {
+      validate: (v) =>
+        validateContact({
+          ...v,
+          consent: form.querySelector<HTMLInputElement>('#f-consent')?.checked ? 'on' : '',
+        }),
+      call: async (data) => {
+        const { data: ok, error } = await actions.contact(data);
+        return {
+          data: ok ?? undefined,
+          error: error
+            ? {
+                message: error.message,
+                fields: (error as { fields?: Record<string, string[] | undefined> }).fields,
+              }
+            : undefined,
+        };
+      },
+      onSuccess: (ref) => {
+        location.assign(`/contact?sent=${encodeURIComponent(ref)}`);
+      },
+    });
+  }
+</script>

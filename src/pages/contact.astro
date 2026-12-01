@@ -1,0 +1,198 @@
+---
+import { actions, isInputError } from 'astro:actions';
+import { getEntry } from 'astro:content';
+import ContactForm from '~/components/forms/ContactForm.astro';
+import LinkButton from '~/components/ui/LinkButton.astro';
+import Readout from '~/components/ui/Readout.astro';
+import ServiceAreaMap from '~/components/ui/ServiceAreaMap.astro';
+import Verify from '~/components/ui/Verify.astro';
+import { hoursConfig, isToken, site } from '~/config/site';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { mapsHref, telHref, tokenNote } from '~/lib/facts';
+import { weeklySummary } from '~/lib/hours';
+import { REF_PATTERN } from '~/lib/protect';
+
+export const prerender = false;
+
+const result = Astro.getActionResult(actions.contact);
+if (result && !result.error) {
+  return Astro.redirect(`/contact?sent=${encodeURIComponent(result.data.ref)}`, 303);
+}
+
+const sentRaw = Astro.url.searchParams.get('sent');
+const sent = sentRaw !== null;
+const ref = sentRaw && REF_PATTERN.test(sentRaw) ? sentRaw : undefined;
+
+const errors: Record<string, string> = {};
+let formError: string | undefined;
+if (result?.error) {
+  if (isInputError(result.error)) {
+    for (const [field, messages] of Object.entries(result.error.fields)) {
+      if (messages?.[0]) errors[field] = messages[0];
+    }
+  } else {
+    formError = result.error.message;
+  }
+}
+
+const topics = ['new-system', 'phones-only', 'support', 'billing', 'other'];
+const values: Record<string, string> = {};
+if (Astro.request.method === 'POST') {
+  try {
+    const data = await Astro.request.clone().formData();
+    for (const [k, v] of data.entries()) {
+      if (typeof v === 'string' && !['startedAt', 'website', 'source'].includes(k)) values[k] = v;
+    }
+  } catch {
+    // The body was already consumed; the form comes back empty.
+  }
+} else {
+  const topic = Astro.url.searchParams.get('topic') ?? '';
+  if (topics.includes(topic)) values.topic = topic;
+  const productId = Astro.url.searchParams.get('product');
+  if (productId && /^[a-z0-9-]{1,60}$/.test(productId)) {
+    const product = await getEntry('products', productId);
+    if (product && product.data.status === 'active') {
+      values.message = `I'm interested in the ${product.data.name}. `;
+      values.topic ||= 'phones-only';
+    }
+  }
+}
+
+const startedAt = Date.now();
+const phone = site.phone.value;
+const support = site.supportPhone.value;
+const address = site.address.value;
+const rows = weeklySummary(hoursConfig).map((r) => ({ label: r.label, value: r.value }));
+---
+
+<BaseLayout
+  title="Contact Midwest VoIP | Fort Wayne, IN"
+  description="Call, email or send a message to Midwest VoIP in Fort Wayne. Tell us about your office and we reply with a plain answer."
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Contact', href: '/contact' },
+  ]}
+  noindex={sent}
+  mainClass="contact-page"
+>
+  <div class="container contact-wrap">
+    {sent ? (
+      <section class="contact-thanks stack" aria-labelledby="contact-thanks-title">
+        <h1 id="contact-thanks-title" tabindex="-1">
+          Thanks. We have your message.
+        </h1>
+        {ref && (
+          <p class="thanks__ref">
+            Your reference: <strong>{ref}</strong>
+          </p>
+        )}
+        <p class="lead">
+          We reply by email. If it is urgent, call{' '}
+          <a href={telHref(phone.e164)} class="num">
+            {phone.display}
+          </a>
+          .
+        </p>
+        <div class="cluster">
+          <LinkButton href="/phone-finder">Find the right phone</LinkButton>
+          <LinkButton href="/" variant="text">
+            Back to home
+          </LinkButton>
+        </div>
+      </section>
+    ) : (
+      <>
+        <header class="contact-head">
+          <h1>Talk to us</h1>
+          <p class="lead">
+            Prefer to talk? Call{' '}
+            <a href={telHref(phone.e164)} class="num">
+              {phone.display}
+            </a>
+            .
+          </p>
+        </header>
+        <div class="grid contact-grid">
+          <div class="span-7 contact-form-col">
+            <ContactForm
+              values={values}
+              errors={errors}
+              formError={formError}
+              startedAt={startedAt}
+            />
+          </div>
+          <aside class="span-5 contact-aside stack" aria-label="Other ways to reach us">
+            <section class="stack" aria-labelledby="contact-lines">
+              <h2 id="contact-lines" class="contact-h2">
+                Direct lines
+              </h2>
+              <dl class="readout" data-layout="stacked">
+                <div class="readout-row">
+                  <dt>Sales</dt>
+                  <dd>
+                    <a href={telHref(phone.e164)} class="num">
+                      {phone.display}
+                    </a>
+                  </dd>
+                </div>
+                <div class="readout-row">
+                  <dt>Support</dt>
+                  <dd>
+                    {site.supportPhone.verified ? (
+                      <a href={telHref(support.e164)} class="num">
+                        {support.display}
+                      </a>
+                    ) : (
+                      <Verify note="support phone line">
+                        <a href={telHref(support.e164)} class="num">
+                          {support.display}
+                        </a>
+                      </Verify>
+                    )}
+                  </dd>
+                </div>
+                <div class="readout-row">
+                  <dt>Email</dt>
+                  <dd>
+                    {isToken(site.email.sales) ? (
+                      <Verify note={tokenNote(site.email.sales)}>To be confirmed</Verify>
+                    ) : (
+                      <a href={`mailto:${site.email.sales}`}>{site.email.sales}</a>
+                    )}
+                  </dd>
+                </div>
+              </dl>
+            </section>
+            <section class="stack" aria-labelledby="contact-visit">
+              <h2 id="contact-visit" class="contact-h2">
+                Visit
+              </h2>
+              <address>
+                <p>
+                  {site.address.verified ? (
+                    address.street
+                  ) : (
+                    <Verify note="address">{address.street}</Verify>
+                  )}
+                  <br />
+                  {address.city}, {address.region} {address.postalCode}
+                </p>
+              </address>
+              <p>
+                <a href={mapsHref(address)}>Get directions</a>
+              </p>
+              <Readout rows={rows} label="Hours" />
+              {!site.hoursVerified && (
+                <p class="text-muted">
+                  <Verify note="hours">Hours to be confirmed.</Verify>
+                </p>
+              )}
+            </section>
+            <ServiceAreaMap />
+          </aside>
+        </div>
+      </>
+    )}
+  </div>
+</BaseLayout>

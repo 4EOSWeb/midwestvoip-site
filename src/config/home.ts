@@ -111,3 +111,58 @@ export const processSteps: ProcessStep[] = [
     duration: 'Ongoing',
   },
 ];
+
+export interface ProcessDetail {
+  you: string[];
+  we: string[];
+}
+
+/** "You do" and "We do" lists for each step, in the same order as `processSteps`. */
+export const processDetail: ProcessDetail[] = [
+  {
+    you: [
+      'Show us how calls move today: who answers, who transfers, what happens after hours.',
+      'Point out the desks, the network closet and any fax or alarm lines.',
+      'Tell us which numbers you want to keep.',
+    ],
+    we: [
+      'Walk the office, or talk it through by phone.',
+      'Note every desk, the network gear and the current phone lines.',
+      'Ask what you want from the new system, and what you do not.',
+    ],
+  },
+  {
+    you: [
+      'Read the itemized quote and ask about any line.',
+      'Choose the phones and services you want.',
+    ],
+    we: [
+      'Price phones, setup, number porting, training and support, line by line.',
+      'Explain every line in plain language.',
+    ],
+  },
+  {
+    you: ['Confirm names, extensions and where each phone sits.'],
+    we: [
+      'Program every phone before it leaves our office.',
+      'Label each phone for the desk it belongs on.',
+      'Set up call routing, voicemail and busy-light keys.',
+    ],
+  },
+  {
+    you: ['Pick a time that works for your office.', 'Let us into the network closet.'],
+    we: [
+      'Install the phones and connect them to your network.',
+      'Test every line, inbound and outbound.',
+      'Move your numbers at the agreed time, and stay until calls flow.',
+    ],
+  },
+  {
+    you: ['Bring your team to the training session.', 'Call us when anything changes.'],
+    we: [
+      'Train your team at their desks on day one.',
+      'Answer the phone when you call for help.',
+      'Make changes as your office grows.',
+    ],
+  },
+];

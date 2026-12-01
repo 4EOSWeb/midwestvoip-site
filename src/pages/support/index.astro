@@ -1,0 +1,140 @@
+---
+import { getCollection } from 'astro:content';
+import GuideSearch, { type GuideEntry } from '~/components/islands/GuideSearch';
+import FactText from '~/components/ui/FactText.astro';
+import Icon from '~/components/ui/Icon.astro';
+import LinkButton from '~/components/ui/LinkButton.astro';
+import Readout from '~/components/ui/Readout.astro';
+import Verify from '~/components/ui/Verify.astro';
+import { hoursConfig, isToken, site } from '~/config/site';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { telHref, tokenNote } from '~/lib/facts';
+import { weeklySummary } from '~/lib/hours';
+
+const support = site.supportPhone.value;
+const rows = weeklySummary(hoursConfig).map((r) => ({ label: r.label, value: r.value }));
+const products = (await getCollection('products'))
+  .filter((p) => p.data.status === 'active')
+  .sort((a, b) => a.data.name.localeCompare(b.data.name, 'en', { numeric: true }));
+const entries: GuideEntry[] = products.map((p) => ({
+  id: p.id,
+  name: p.data.name,
+  brand: p.data.brand,
+  docs: p.data.documents.map((d) => ({
+    title: d.title,
+    href: d.href,
+    kind: d.kind,
+    sizeKb: d.sizeKb,
+  })),
+}));
+const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+const remote = site.links.remoteSupport;
+const checklist = [
+  'Is the phone powered? The screen should be lit.',
+  'Is the network cable pushed in at the phone and at the wall?',
+  'What does the screen say? A short message helps us a lot.',
+  'Is anyone else in the office having the same problem?',
+];
+---
+
+<BaseLayout
+  title="Support for Midwest VoIP Customers"
+  description="Call, start a remote session or email Midwest VoIP support, and find the guide for your phone model."
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Support', href: '/support' },
+  ]}
+  mainClass="support-page"
+>
+  <header class="container section-tight hub-head">
+    <h1>Support for Midwest VoIP customers</h1>
+  </header>
+
+  <section class="container support-actions" aria-labelledby="support-actions-title">
+    <h2 id="support-actions-title" class="visually-hidden">
+      Ways to get help
+    </h2>
+    <div class="support-call on-ink">
+      <div class="stack">
+        <p class="support-call__label">Call support</p>
+        <a class="closing-number display num" href={telHref(support.e164)}>
+          {support.display}
+        </a>
+        {!site.supportPhone.verified && (
+          <p class="support-call__flag">
+            <Verify note="dedicated support line">Support line to be confirmed</Verify>
+          </p>
+        )}
+        <p>
+          <FactText value="After hours: {{VERIFY: after-hours support instructions}}" />
+        </p>
+      </div>
+      <Readout rows={rows} label="Support hours" />
+    </div>
+    <div class="support-side">
+      <section class="support-card" aria-labelledby="support-remote">
+        <h3 id="support-remote">
+          <Icon name="monitor-up" size={20} /> Start a remote session
+        </h3>
+        <p>Let a technician see your screen or settings while you talk.</p>
+        {isToken(remote) ? (
+          <p>
+            <Verify note={tokenNote(remote)}>Remote session link</Verify>
+          </p>
+        ) : (
+          <LinkButton href={remote} variant="secondary" small>
+            Start a session
+          </LinkButton>
+        )}
+      </section>
+      <section class="support-card" aria-labelledby="support-email">
+        <h3 id="support-email">
+          <Icon name="mail" size={20} /> Email support
+        </h3>
+        <p>Best for questions that are not urgent.</p>
+        {isToken(site.email.support) ? (
+          <p>
+            <Verify note={tokenNote(site.email.support)}>Support email address</Verify>
+          </p>
+        ) : (
+          <p>
+            <a href={`mailto:${site.email.support}`}>{site.email.support}</a>
+          </p>
+        )}
+      </section>
+    </div>
+  </section>
+
+  <section
+    class="container support-guides section-tight"
+    id="guides"
+    aria-labelledby="guides-title"
+  >
+    <h2 id="guides-title">Find your phone’s guide</h2>
+    <p class="measure">Search by brand or model. The model is printed on the back of your phone.</p>
+    <GuideSearch client:load entries={entries} />
+  </section>
+
+  <section class="container support-howto section-tight" aria-labelledby="howto-title">
+    <h2 id="howto-title">Quick how-tos</h2>
+    <ul class="howto-list">
+      {guides.map((g) => (
+        <li>
+          <a href={`/support/guides/${g.id}`}>{g.data.title}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="container support-before section-tight" aria-labelledby="before-title">
+    <h2 id="before-title">Before you call</h2>
+    <ol class="before-list">
+      {checklist.map((c) => (
+        <li>{c}</li>
+      ))}
+    </ol>
+    <p class="text-muted">
+      <FactText value="{{VERIFY: checklist reviewed with the technical team}}" />
+    </p>
+  </section>
+</BaseLayout>

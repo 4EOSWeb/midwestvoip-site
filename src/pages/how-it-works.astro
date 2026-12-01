@@ -1,0 +1,90 @@
+---
+import FactText from '~/components/ui/FactText.astro';
+import LinkButton from '~/components/ui/LinkButton.astro';
+import { processDetail, processSteps } from '~/config/home';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="How a Business Phone Install Works | Midwest VoIP"
+  description="Five steps from first walkthrough to first call: quote, configure and label, install and switch over, then training and local support."
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'How it works', href: '/how-it-works' },
+  ]}
+  mainClass="how-page"
+>
+  <header class="container section-tight hub-head">
+    <h1>From walkthrough to first call</h1>
+    <p class="lead">Five steps. You always know what happens next and who is doing it.</p>
+  </header>
+
+  {processSteps.map((s, i) => {
+    const detail = processDetail[i];
+    return (
+      <section
+        class:list={['container', 'how-step', { 'how-step--alt': i % 2 === 1 }]}
+        aria-labelledby={`step-${i + 1}`}
+      >
+        <p class="how-step__n display" aria-hidden="true">
+          {i + 1}
+        </p>
+        <div class="how-step__body stack">
+          <h2 id={`step-${i + 1}`}>
+            <span class="visually-hidden">Step {i + 1}: </span>
+            {s.title}
+          </h2>
+          <p class="how-step__copy">{s.copy}</p>
+          <p class="how-step__time">
+            <span class="how-step__label">Typical time</span>
+            <FactText value={s.duration} />
+          </p>
+          <div class="how-step__lists">
+            <div>
+              <h3>You do</h3>
+              <ul>
+                {detail?.you.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>We do</h3>
+              <ul>
+                {detail?.we.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="container section-tight how-after" aria-labelledby="how-after-title">
+    <h2 id="how-after-title">What happens after install</h2>
+    <ul class="how-after__list">
+      <li>
+        <h3>Support</h3>
+        <p>One local number to call when a phone or a line misbehaves.</p>
+      </li>
+      <li>
+        <h3>Changes</h3>
+        <p>Someone new, someone gone, a different greeting: we make the change for you.</p>
+      </li>
+      <li>
+        <h3>Adding phones</h3>
+        <p>We configure and label each new phone before it arrives, the same way as day one.</p>
+      </li>
+    </ul>
+    <div class="cluster">
+      <LinkButton href="/phone-systems/support-plans" variant="secondary">
+        See support plans
+      </LinkButton>
+      <LinkButton href="/quote" variant="text">
+        Request a quote
+      </LinkButton>
+    </div>
+  </section>
+</BaseLayout>

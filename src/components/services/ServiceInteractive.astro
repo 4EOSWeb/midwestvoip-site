@@ -1,0 +1,79 @@
+---
+import BandwidthCalculator from '~/components/islands/BandwidthCalculator';
+import CallFlow from '~/components/islands/CallFlow';
+import NetworkCloset from '~/components/islands/NetworkCloset';
+import AnalogDiagram from './AnalogDiagram.astro';
+import AppsMockup from './AppsMockup.astro';
+import PlansCovered from './PlansCovered.astro';
+import PortingTimeline from './PortingTimeline.astro';
+import TrainingOutline from './TrainingOutline.astro';
+import VlanDiagram from './VlanDiagram.astro';
+import FactText from '~/components/ui/FactText.astro';
+import SectionHeading from '~/components/ui/SectionHeading.astro';
+
+type Kind =
+  'call-flow' | 'closet' | 'porting' | 'bandwidth' | 'analog' | 'apps' | 'training' | 'plans';
+interface Props {
+  kind: Kind;
+}
+
+const { kind } = Astro.props;
+const titles: Record<Kind, { title: string; intro?: string }> = {
+  'call-flow': {
+    title: 'Follow a call through the system',
+    intro: 'Pick a time of day, then select any step to see what it does.',
+  },
+  closet: {
+    title: 'What lives in the network closet',
+    intro: 'Select a unit to see what it does for your phones.',
+  },
+  porting: { title: 'How porting goes', intro: 'Five steps from first details to test calls.' },
+  bandwidth: {
+    title: 'How much internet do your calls need?',
+    intro: 'Enter the most calls you expect at once.',
+  },
+  analog: { title: 'Before and after' },
+  apps: { title: 'One number, on any device' },
+  training: { title: 'What the session covers' },
+  plans: { title: 'What’s covered' },
+};
+const t = titles[kind];
+---
+
+<section class="service-interactive section-tight" aria-labelledby="svc-interactive">
+  <div class="container">
+    <SectionHeading id="svc-interactive" title={t.title} intro={t.intro} />
+    <div class="service-interactive__body">
+      {kind === 'call-flow' && (
+        <>
+          <CallFlow client:visible />
+          <p class="service-note">
+            <FactText value="Features shown are examples. {{VERIFY: which call-routing features Midwest VoIP configures}}" />
+          </p>
+        </>
+      )}
+      {kind === 'closet' && <NetworkCloset client:visible />}
+      {kind === 'porting' && <PortingTimeline />}
+      {kind === 'bandwidth' && (
+        <>
+          <BandwidthCalculator client:visible />
+          <p class="service-note">
+            <FactText value="Planning number: about 100 kbps per call in each direction, plus 20% headroom. {{VERIFY: planning number with the technical team}}" />
+          </p>
+          <VlanDiagram />
+        </>
+      )}
+      {kind === 'analog' && <AnalogDiagram />}
+      {kind === 'apps' && (
+        <>
+          <AppsMockup />
+          <p class="service-note">
+            <FactText value="App names and app stores: {{VERIFY: apps offered, names and stores}}." />
+          </p>
+        </>
+      )}
+      {kind === 'training' && <TrainingOutline />}
+      {kind === 'plans' && <PlansCovered />}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import LinkButton from '~/components/ui/LinkButton.astro';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+
+const terms = (await getCollection('glossary')).sort((a, b) =>
+  a.data.term.localeCompare(b.data.term, 'en', { sensitivity: 'base' }),
+);
+---
+
+<BaseLayout
+  title="VoIP Explained in Plain English | Midwest VoIP"
+  description="Plain-English definitions of the terms you will hear when you shop for a business phone system: PBX, PoE, VLAN, SIP, porting and more."
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Learn', href: '/learn' },
+  ]}
+  mainClass="learn-page"
+>
+  <header class="container section-tight hub-head">
+    <h1>VoIP, explained in plain English</h1>
+    <p class="lead">
+      The words you will hear when you shop for a business phone system, and what they mean.
+    </p>
+  </header>
+
+  <section class="container learn-glossary" aria-labelledby="glossary-title">
+    <h2 id="glossary-title">Glossary</h2>
+    <nav class="learn-index" aria-label="Jump to a term">
+      <ul class="cluster">
+        {terms.map((t) => (
+          <li>
+            <a href={`#${t.id}`}>{t.data.term}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <dl class="glossary-list">
+      {terms.map((t) => (
+        <div class="glossary-entry" id={t.id}>
+          <dt>{t.data.term}</dt>
+          <dd>
+            <p>{t.data.short}</p>
+            {t.data.aliases.length > 0 && (
+              <p class="glossary-entry__also">Also called: {t.data.aliases.join(', ')}</p>
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="container section-tight" aria-labelledby="learn-ask">
+    <h2 id="learn-ask">Still not sure what you need?</h2>
+    <p class="measure">Ask us in plain words. We will answer the same way.</p>
+    <div class="cluster">
+      <LinkButton href="/contact">Ask a question</LinkButton>
+      <LinkButton href="/phone-finder" variant="text">
+        Find the right phone
+      </LinkButton>
+    </div>
+  </section>
+</BaseLayout>

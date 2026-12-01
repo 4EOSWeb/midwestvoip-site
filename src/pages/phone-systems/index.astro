@@ -1,0 +1,135 @@
+---
+import { getCollection } from 'astro:content';
+import WorkOrder from '~/components/home/WorkOrder.astro';
+import FactText from '~/components/ui/FactText.astro';
+import Icon from '~/components/ui/Icon.astro';
+import LinkButton from '~/components/ui/LinkButton.astro';
+import SectionHeading from '~/components/ui/SectionHeading.astro';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const glyph: Record<string, string> = {
+  hosted: 'cloud',
+  'on-premise': 'server',
+  'number-porting': 'phone-forwarded',
+  'network-readiness': 'network',
+  'fax-and-alarm-lines': 'printer',
+  'mobile-and-desktop-apps': 'smartphone',
+  training: 'graduation-cap',
+  'support-plans': 'life-buoy',
+};
+
+const compare = [
+  {
+    label: 'Where it runs',
+    hosted: '{{VERIFY: hosted, where it runs}}',
+    onPrem: 'A phone server in your building',
+  },
+  {
+    label: 'Upfront cost',
+    hosted: '{{VERIFY: hosted upfront cost}}',
+    onPrem: '{{VERIFY: on-premise upfront cost}}',
+  },
+  {
+    label: 'Monthly cost',
+    hosted: '{{VERIFY: hosted monthly cost}}',
+    onPrem: '{{VERIFY: on-premise monthly cost}}',
+  },
+  {
+    label: 'Who maintains it',
+    hosted: '{{VERIFY: hosted who maintains}}',
+    onPrem: 'Midwest VoIP, under a support agreement',
+  },
+  {
+    label: 'Who it suits best',
+    hosted: '{{VERIFY: hosted who it suits}}',
+    onPrem: '{{VERIFY: on-premise who it suits}}',
+  },
+];
+---
+
+<BaseLayout
+  title="Business Phone Systems Fort Wayne | Midwest VoIP"
+  description="Hosted and on-premise business phone systems installed in Fort Wayne, plus number porting, network readiness, training and monthly support."
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Phone systems', href: '/phone-systems' },
+  ]}
+  mainClass="systems-hub"
+>
+  <header class="container section-tight hub-head">
+    <h1>Phone systems, set up and looked after</h1>
+    <p class="lead">
+      <FactText value="Whether your phone system lives in the cloud or in your closet, we install it, connect it to your network and keep it running. {{VERIFY: hosted offered}}" />
+    </p>
+  </header>
+
+  <section class="container hub-index" aria-labelledby="hub-index-title">
+    <h2 id="hub-index-title" class="visually-hidden">
+      Services
+    </h2>
+    <ul class="service-index">
+      {services.map((s) => (
+        <li>
+          <a class="service-row" href={`/phone-systems/${s.id}`}>
+            <span class="service-row__name display">{s.data.navLabel}</span>
+            <span class="service-row__desc">{s.data.summary}</span>
+            <span class="service-row__glyph" aria-hidden="true">
+              <Icon name={glyph[s.id] ?? 'phone'} size={24} />
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section on-alt hub-compare" aria-labelledby="hub-compare-title">
+    <div class="container">
+      <SectionHeading
+        id="hub-compare-title"
+        title="Which setup fits you?"
+        intro="Hosted runs in the cloud. On-premise runs in your office. We help you choose."
+      />
+      <div
+        class="table-wrap"
+        role="region"
+        aria-label="Hosted compared with on-premise"
+        tabindex="0"
+      >
+        <table class="data-table hub-table">
+          <caption class="visually-hidden">Hosted compared with on-premise</caption>
+          <thead>
+            <tr>
+              <th scope="col">
+                <span class="visually-hidden">Question</span>
+              </th>
+              <th scope="col">Hosted</th>
+              <th scope="col">On-premise</th>
+            </tr>
+          </thead>
+          <tbody>
+            {compare.map((r) => (
+              <tr>
+                <th scope="row">{r.label}</th>
+                <td>
+                  <FactText value={r.hosted} />
+                </td>
+                <td>
+                  <FactText value={r.onPrem} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="cluster hub-compare__actions">
+        <LinkButton href="/contact?topic=new-system">Talk it through with us</LinkButton>
+        <LinkButton href="/how-it-works" variant="text">
+          See how it works
+        </LinkButton>
+      </div>
+    </div>
+  </section>
+
+  <WorkOrder />
+</BaseLayout>

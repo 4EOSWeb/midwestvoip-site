@@ -1,0 +1,42 @@
+---
+import Verify from '~/components/ui/Verify.astro';
+import { site } from '~/config/site';
+import { telHref } from '~/lib/facts';
+import PageLayout from '~/layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="Accessibility statement"
+  description="Midwest VoIP aims for WCAG 2.2 AA on this website. Here is how to report a problem."
+  lead="Everyone should be able to use this website."
+>
+  <h2>Our target</h2>
+  <p>
+    We build this site to meet the Web Content Accessibility Guidelines (WCAG) 2.2, level AA. We
+    test with automated checks, a keyboard-only pass and screen readers.
+  </p>
+
+  <h2>What we do</h2>
+  <ul>
+    <li>Every page works with a keyboard alone, with visible focus.</li>
+    <li>Text meets contrast minimums, and color is never the only signal.</li>
+    <li>Forms have visible labels, clear errors and an error summary.</li>
+    <li>Animation respects your reduced-motion setting, and the 3D phone can be paused.</li>
+    <li>The site works at 400% zoom and on narrow screens.</li>
+  </ul>
+
+  <h2>Known gaps</h2>
+  <p>
+    <Verify note="accessibility statement review and known gaps">
+      We list known gaps here after each audit.
+    </Verify>
+  </p>
+
+  <h2>Report a problem</h2>
+  <p>
+    If something on this site is hard to use, tell us. Call
+    <a href={telHref(site.phone.value.e164)}>{site.phone.value.display}</a> or{' '}
+    <a href="/contact">send a message</a>, say which page and what happened, and we will help and
+    fix it.
+  </p>
+</PageLayout>

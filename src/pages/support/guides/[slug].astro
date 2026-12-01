@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import LinkButton from '~/components/ui/LinkButton.astro';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const path = `/support/guides/${entry.id}`;
+---
+
+<BaseLayout
+  title={`${entry.data.title} | Midwest VoIP support`}
+  description={`Step-by-step help: ${entry.data.title.toLowerCase()} on your Midwest VoIP phone.`}
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Support', href: '/support' },
+    { label: 'Guides', href: '/support#guides' },
+    { label: entry.data.title, href: path },
+  ]}
+  mainClass="guide-page"
+>
+  <article class="container section page-article">
+    <header class="page-head stack">
+      <h1>{entry.data.title}</h1>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    <p class="guide-page__back">
+      <LinkButton href="/support" variant="text">
+        Back to support
+      </LinkButton>
+    </p>
+  </article>
+</BaseLayout>

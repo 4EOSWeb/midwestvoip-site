@@ -1,0 +1,72 @@
+---
+---
+
+<figure class="diagram">
+  <svg
+    viewBox="0 0 640 220"
+    role="img"
+    aria-labelledby="vlan-title vlan-desc"
+    class="diagram__svg"
+    focusable="false"
+  >
+    <title id="vlan-title">Voice and data on separate lanes</title>
+    <desc id="vlan-desc">
+      Phones connect to a switch on a voice lane marked high priority. Computers share a data lane.
+      Both lanes leave the switch through the firewall to the internet.
+    </desc>
+    <g fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="20" y="40" width="120" height="48" rx="4"></rect>
+      <rect x="20" y="132" width="120" height="48" rx="4"></rect>
+      <rect x="260" y="70" width="120" height="80" rx="4"></rect>
+      <rect x="500" y="70" width="120" height="80" rx="4"></rect>
+    </g>
+    <g stroke-width="4" fill="none">
+      <path d="M140 64 H200 V96 H260" stroke="var(--line-green-ink)"></path>
+      <path d="M380 96 H440 V96 H500" stroke="var(--line-green-ink)"></path>
+      <path
+        d="M140 156 H200 V124 H260"
+        stroke="currentColor"
+        stroke-dasharray="2 6"
+        stroke-linecap="round"
+      ></path>
+      <path
+        d="M380 124 H500"
+        stroke="currentColor"
+        stroke-dasharray="2 6"
+        stroke-linecap="round"
+      ></path>
+    </g>
+    <g fill="currentColor" font-family="var(--font-text)" font-size="15" font-weight="700">
+      <text x="80" y="69" text-anchor="middle">
+        Desk phones
+      </text>
+      <text x="80" y="161" text-anchor="middle">
+        Computers
+      </text>
+      <text x="320" y="106" text-anchor="middle">
+        Switch
+      </text>
+      <text x="320" y="128" text-anchor="middle" font-weight="400" font-size="13">
+        VLAN and QoS
+      </text>
+      <text x="560" y="106" text-anchor="middle">
+        Firewall
+      </text>
+      <text x="560" y="128" text-anchor="middle" font-weight="400" font-size="13">
+        SIP rules
+      </text>
+    </g>
+    <g fill="currentColor" font-family="var(--font-text)" font-size="13">
+      <text x="200" y="50" text-anchor="middle">
+        Voice lane, first in line
+      </text>
+      <text x="200" y="190" text-anchor="middle">
+        Data lane
+      </text>
+    </g>
+  </svg>
+  <figcaption>
+    Voice gets its own lane and goes first, so a large download in the office does not cut up a
+    call.
+  </figcaption>
+</figure>

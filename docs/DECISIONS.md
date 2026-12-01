@@ -106,3 +106,13 @@ _(Filled during Phase 10.)_
 - D33: Glossary gained "DNS" and "SSL" because the install-day work order names them. Work-order items link their technical words to `/learn#<term>`.
 - D34: `faqJsonLd` emits FAQ structured data only for answers that contain no unverified facts. The home FAQ wraps unverified answers in the visible `Verify` marker.
 - D35: Home first-load budget measured with `scripts/budget.mjs` on the preview build: about 18KB JS and 13KB CSS gzipped on mobile, about 63KB JS on desktop without 3D, and about 199KB JS on desktop with the 3D chunk and GSAP loaded after idle.
+
+## Phase 7 notes
+
+- D36: Service pages are one dynamic route (`/phone-systems/[slug]`) fed by the `services` collection. The MDX body carries the prose, and an `interactive` front-matter key picks the one tool on the page (call flow, equipment closet, porting timeline and checklist, bandwidth calculator, analog diagram, apps diagram, training outline, plans). FAQs come from the shared FAQ data by tag.
+- D37: The call-flow connectors draw with a CSS transform transition keyed by each node's `--step`, with no JavaScript animation, and they do not animate under reduced motion. The route is also available as plain text in a details element.
+- D38: The bandwidth calculator plans for about 100 kbps per call each way plus 20% headroom, and judges the slower of upload and download. The figure is flagged VERIFY until the technical team confirms it. Logic lives in `src/lib/bandwidth.ts` with unit tests.
+- D39: `/contact` is an on-demand page. A successful send redirects to `/contact?sent=<ref>`, which is `noindex` and shows the thanks state. `?topic=` is checked against the allowed topics, and `?product=<id>` prefills the message and sets the topic to phones-only.
+- D40: There are no articles on `/learn`, only the glossary. Section 13 of the brief asks for reviewed content only, and none exists yet. The page lists every term with an id anchor so glossary links from other pages land on the term.
+- D41: The hosted service page carries a VERIFY flag, because the brief does not confirm that Midwest VoIP offers hosted service.
+- D42: Privacy, terms and accessibility are drafts written from what the site actually does (forms by email, no cookies, device-only storage, analytics off). Each carries a visible legal-review flag that fails the production build until it is resolved.

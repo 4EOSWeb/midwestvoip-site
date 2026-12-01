@@ -1,0 +1,87 @@
+---
+import Verify from '~/components/ui/Verify.astro';
+import { site } from '~/config/site';
+import { telHref } from '~/lib/facts';
+import PageLayout from '~/layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="Privacy policy"
+  description="What Midwest VoIP collects when you use this website, why, and how long it is kept."
+  lead="We collect only what we need to answer you."
+>
+  <p class="legal-draft">
+    <Verify note="privacy policy legal review">
+      This policy is a draft and awaits legal review.
+    </Verify>
+  </p>
+
+  <nav class="toc" aria-label="On this page">
+    <ul>
+      <li>
+        <a href="#forms">Forms and email</a>
+      </li>
+      <li>
+        <a href="#storage">What stays on your device</a>
+      </li>
+      <li>
+        <a href="#analytics">Analytics</a>
+      </li>
+      <li>
+        <a href="#cookies">Cookies</a>
+      </li>
+      <li>
+        <a href="#sharing">Who we share it with</a>
+      </li>
+      <li>
+        <a href="#contact">Questions</a>
+      </li>
+    </ul>
+  </nav>
+
+  <h2 id="forms">Forms and email</h2>
+  <p>
+    When you send a quote request or a message, we receive what you type: your name, email, phone,
+    company, the phones and services on your list, and your message. We use it to reply to you and
+    to prepare your quote.
+  </p>
+  <p>
+    The website does not keep a database of submissions. Each one is sent to our team by email. We
+    keep that email as long as we need it to serve you.
+  </p>
+  <p>
+    To limit spam, the site checks a hidden field and how long a form was open, and counts requests
+    per connection for a short time using a one-way scrambled form of your network address. Some
+    forms may ask you to complete a Cloudflare Turnstile check.
+  </p>
+
+  <h2 id="storage">What stays on your device</h2>
+  <p>
+    Your quote list, your compare picks, your ticks on the number-porting checklist and a short
+    summary of your last request are saved in your browser on your device. We do not receive them
+    until you send a request. Clearing your browser data removes them.
+  </p>
+
+  <h2 id="analytics">Analytics</h2>
+  <p>
+    <Verify note="analytics provider (none by default)">Analytics is off.</Verify> If we turn it on,
+    we will say which provider here, we will not send personal information in events, and we will
+    honor the Global Privacy Control signal from your browser.
+  </p>
+
+  <h2 id="cookies">Cookies</h2>
+  <p>This website does not set cookies by default.</p>
+
+  <h2 id="sharing">Who we share it with</h2>
+  <p>
+    We use an email service to deliver form messages to us. We do not sell your information. We
+    share it with others only when the law requires it or when you ask us to, for example to move
+    your phone number from another carrier.
+  </p>
+
+  <h2 id="contact">Questions</h2>
+  <p>
+    To ask about or remove your information, <a href="/contact">contact us</a> or call
+    <a href={telHref(site.phone.value.e164)}>{site.phone.value.display}</a>.
+  </p>
+</PageLayout>

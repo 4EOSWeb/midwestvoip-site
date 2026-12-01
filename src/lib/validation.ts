@@ -7,6 +7,8 @@ export interface Rule {
   message: string;
 }
 
+export const MESSAGE_MAX = 5000;
+
 const digitsOnly = (s: string) => s.replace(/\D/g, '');
 
 export const phoneOk = (s: string): boolean => {
@@ -47,7 +49,7 @@ export const rules = {
     message: 'Choose what we can help with.',
   },
   message: {
-    test: (v) => v.trim().length >= 5 && v.length <= 5000,
+    test: (v) => v.trim().length >= 5 && v.length <= MESSAGE_MAX,
     message: 'Tell us a little about what you need.',
   },
   consent: { test: (v) => v === 'on', message: 'Check this box so we can contact you.' },

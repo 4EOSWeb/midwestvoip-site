@@ -1,0 +1,124 @@
+---
+import { getCollection } from 'astro:content';
+import FactText from '~/components/ui/FactText.astro';
+import LinkButton from '~/components/ui/LinkButton.astro';
+import PhotoNeeded from '~/components/ui/PhotoNeeded.astro';
+import ServiceAreaMap from '~/components/ui/ServiceAreaMap.astro';
+import { Image } from 'astro:assets';
+import { isToken, site } from '~/config/site';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+
+const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+const founded = site.founded.value;
+---
+
+<BaseLayout
+  title="About Midwest VoIP | Fort Wayne Phone Company"
+  description="Midwest VoIP is a Fort Wayne business phone company run by the network team behind 4EOS and SafeHouse DataCenter."
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'About', href: '/about' },
+  ]}
+  mainClass="about-page"
+>
+  <header class="container section-tight hub-head">
+    <h1>
+      <FactText value="A Fort Wayne phone company, run by network people. {{VERIFY: tone with leadership}}" />
+    </h1>
+  </header>
+
+  <section class="container about-story" aria-labelledby="about-story-title">
+    <h2 id="about-story-title">The story</h2>
+    <div class="about-story__cols">
+      <p>
+        <FactText value={`Midwest VoIP started in ${founded}. {{VERIFY: founded year}}`} />
+        <FactText value=" The 4EOS team began it because {{VERIFY: why the 4EOS team started Midwest VoIP}}." />
+      </p>
+      <p>
+        Phones now run on the same network as everything else in the office. Midwest VoIP is run by
+        people who build and look after networks, so the phones and the network are planned
+        together.
+      </p>
+    </div>
+  </section>
+
+  <section class="section on-alt about-values" aria-labelledby="about-values-title">
+    <div class="container">
+      <h2 id="about-values-title">How we work</h2>
+      <ul class="about-values__list">
+        <li>
+          <h3>Plain answers</h3>
+          <p>We explain what each part does and what it costs, in words you can repeat.</p>
+        </li>
+        <li>
+          <h3>Itemized quotes</h3>
+          <p>Every phone, setup step and service on its own line.</p>
+        </li>
+        <li>
+          <h3>Local people</h3>
+          <p>
+            <FactText value="You reach a person in Fort Wayne when you call. {{VERIFY: support staffing wording}}" />
+          </p>
+        </li>
+      </ul>
+      <p class="about-values__note">
+        <FactText value="We try to do the right thing and treat people with respect, every time. {{VERIFY: values wording}}" />
+      </p>
+    </div>
+  </section>
+
+  <section class="container about-family section-tight" aria-labelledby="about-family-title">
+    <h2 id="about-family-title">The family of companies</h2>
+    <ul class="about-family__list">
+      {site.family.map((c) => (
+        <li>
+          <h3>
+            {isToken(c.url) ? (
+              c.name
+            ) : (
+              <a href={c.url} rel="noopener">
+                {c.name}
+              </a>
+            )}
+          </h3>
+          <p>
+            <FactText value={c.description} />
+          </p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="container about-team section-tight" aria-labelledby="about-team-title">
+    <h2 id="about-team-title">The team</h2>
+    {team.length > 0 ? (
+      <ul class="team-grid">
+        {team.map((m) => (
+          <li>
+            <Image src={m.data.photo} alt="" width={320} height={320} loading="lazy" />
+            <h3>{m.data.name}</h3>
+            <p>{m.data.role}</p>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <div class="about-team__empty">
+        <PhotoNeeded subject="Team portraits, with permission" ratio="1/1" />
+        <p>
+          <FactText value="Names, roles and portraits: {{VERIFY: team members who agreed to be listed}}." />
+        </p>
+      </div>
+    )}
+  </section>
+
+  <section class="container about-area section-tight" aria-labelledby="about-area-title">
+    <h2 id="about-area-title">Where we work</h2>
+    <ServiceAreaMap />
+    <div class="cluster">
+      <LinkButton href="/contact">Contact us</LinkButton>
+      <LinkButton href="/how-it-works" variant="text">
+        See how it works
+      </LinkButton>
+    </div>
+  </section>
+</BaseLayout>

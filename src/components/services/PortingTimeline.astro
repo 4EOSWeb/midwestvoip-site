@@ -1,0 +1,67 @@
+---
+import FactText from '~/components/ui/FactText.astro';
+import PortingChecklist from '~/components/islands/PortingChecklist';
+
+const steps = [
+  {
+    title: 'Gather your details',
+    duration: '{{VERIFY: porting step 1 duration}}',
+    you: 'Find your account number, PIN or passcode, a recent bill and the name of the authorized contact.',
+  },
+  {
+    title: 'We submit the port request',
+    duration: '{{VERIFY: porting step 2 duration}}',
+    you: 'Review the request we prepare and sign any form your carrier requires.',
+  },
+  {
+    title: 'Your current carrier confirms a date',
+    duration: '{{VERIFY: porting step 3 duration}}',
+    you: 'Nothing. Keep your current service running until the date is set.',
+  },
+  {
+    title: 'Switch-over, with us on standby',
+    duration: '{{VERIFY: porting step 4 duration}}',
+    you: 'Tell us which time of day suits your office. We watch the switch while you work.',
+  },
+  {
+    title: 'Done, with test calls',
+    duration: '{{VERIFY: porting step 5 duration}}',
+    you: 'Place a few calls in and out with us to confirm every number rings where it should.',
+  },
+];
+
+const ready = [
+  'Account number with your current carrier',
+  'PIN or passcode on the account',
+  'A recent bill, as a file or photo',
+  'The authorized contact’s name, exactly as the carrier has it',
+  'The list of numbers to move, including fax and alarm lines',
+  'The service address on the account',
+];
+---
+
+<div class="porting">
+  <ol class="porting__steps">
+    {steps.map((s, i) => (
+      <li class="porting-step">
+        <span class="porting-step__n display" aria-hidden="true">
+          {i + 1}
+        </span>
+        <div class="porting-step__body">
+          <h3>{s.title}</h3>
+          <p class="porting-step__you">
+            <strong>What you do:</strong> {s.you}
+          </p>
+          <p class="porting-step__time">
+            <span class="porting-step__label">Typical time</span>
+            <FactText value={s.duration} />
+          </p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <section class="porting__ready" aria-labelledby="porting-ready">
+    <h3 id="porting-ready">What to have ready</h3>
+    <PortingChecklist client:visible items={ready} />
+  </section>
+</div>
