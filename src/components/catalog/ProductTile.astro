@@ -17,11 +17,25 @@ interface Props {
   product: Product;
   featured?: boolean;
   loading?: 'eager' | 'lazy';
+  /** Marks the image as likely LCP: eager with high fetch priority. */
+  priority?: boolean;
+  /** Heading level for the title; use 2 when the tile sits directly under the page title. */
+  level?: 2 | 3;
+  /** Catalog tiles hydrate when idle so the grid can reorder safely; elsewhere they wait until visible. */
+  idle?: boolean;
   /** Hides add and compare buttons, for tiles inside other components. */
   bare?: boolean;
 }
 
-const { product, featured = false, loading = 'lazy', bare = false } = Astro.props;
+const {
+  product,
+  featured = false,
+  loading = 'lazy',
+  priority = false,
+  level = 3,
+  idle = false,
+  bare = false,
+} = Astro.props;
 const { data } = product;
 const price = priceFor(product);
 const rows =
@@ -33,6 +47,7 @@ const rows =
       ]
     : [];
 const href = productHref(product);
+const Title = `h${level}` as 'h2' | 'h3';
 ---
 
 <article
@@ -41,13 +56,13 @@ const href = productHref(product);
   style={`view-transition-name: product-${product.id}`}
 >
   <a class="tile__media" href={href} tabindex="-1" aria-hidden="true">
-    <ProductImage product={product} loading={loading} />
+    <ProductImage product={product} loading={loading} priority={priority} />
   </a>
   <div class="tile__body">
     {data.mostChosen && <p class="tile__flag">Most chosen</p>}
-    <h3 class="tile__title">
+    <Title class="tile__title">
       <a href={href}>{data.name}</a>
-    </h3>
+    </Title>
     <p class="tile__for">{data.bestFor}</p>
     {rows.length > 0 && (
       <Readout
@@ -61,8 +76,17 @@ const href = productHref(product);
       <PriceDisplay id={`tile-${product.id}`} mode={price.mode} price={price.price} />
       {!bare && (
         <div class="tile__actions">
-          <AddToQuote client:visible id={product.id} name={data.name} small />
-          <CompareToggle client:visible id={product.id} name={data.name} />
+          {idle ? (
+            <>
+              <AddToQuote client:idle id={product.id} name={data.name} small />
+              <CompareToggle client:idle id={product.id} name={data.name} />
+            </>
+          ) : (
+            <>
+              <AddToQuote client:visible id={product.id} name={data.name} small />
+              <CompareToggle client:visible id={product.id} name={data.name} />
+            </>
+          )}
         </div>
       )}
     </div>

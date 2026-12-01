@@ -222,6 +222,34 @@
     border: 1.5px solid var(--border-strong);
   }
 
+  @media (max-width: 23.75rem) {
+    .header-inner {
+      gap: var(--space-2);
+    }
+
+    .header-end {
+      gap: var(--space-1);
+    }
+
+    .header-end .key {
+      padding-inline: var(--space-2);
+    }
+
+    .logo-word {
+      font-size: var(--step-1);
+    }
+
+    .menu-button span,
+    .menu-link span {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
   @media (min-width: 1024px) {
     .menu-button,
     .menu-link {

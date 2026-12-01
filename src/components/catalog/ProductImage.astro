@@ -7,12 +7,20 @@ interface Props {
   product: Product;
   index?: number;
   loading?: 'eager' | 'lazy';
+  priority?: boolean;
   class?: string;
   /** Width the image is displayed at, in CSS pixels. */
   width?: number;
 }
 
-const { product, index = 0, loading = 'lazy', class: className, width = 250 } = Astro.props;
+const {
+  product,
+  index = 0,
+  loading = 'lazy',
+  priority = false,
+  class: className,
+  width = 250,
+} = Astro.props;
 const img = product.data.images[index];
 ---
 
@@ -22,7 +30,8 @@ const img = product.data.images[index];
     alt={img.alt}
     width={Math.min(width, img.src.width)}
     height={Math.round((Math.min(width, img.src.width) * img.src.height) / img.src.width)}
-    loading={loading}
+    loading={priority ? 'eager' : loading}
+    fetchpriority={priority ? 'high' : undefined}
     decoding="async"
     class:list={['product-img', className]}
   />

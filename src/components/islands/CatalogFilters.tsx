@@ -1,3 +1,4 @@
+import { track } from '~/lib/analytics';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import {
   canSortByPrice,
@@ -73,18 +74,43 @@ export default function CatalogFilters({
       .querySelectorAll<HTMLElement>('[data-product-id]')
       .forEach((el) => nodes.set(el.dataset.productId ?? '', el));
     const inset = grid.querySelector<HTMLElement>('[data-finder-inset]');
-    let position = 0;
+    const wanted: HTMLElement[] = [];
     for (const item of visible) {
       const el = nodes.get(item.id);
       if (!el) continue;
       el.hidden = false;
-      grid.appendChild(el);
-      position += 1;
-      if (position === 4 && inset) grid.appendChild(inset);
+      wanted.push(el);
     }
-    if (inset && position < 4) grid.appendChild(inset);
-    if (inset) inset.hidden = visible.length === 0;
+    if (inset) {
+      inset.hidden = visible.length === 0;
+      wanted.splice(Math.min(4, wanted.length), 0, inset);
+    }
     for (const [id, el] of nodes) if (!shown.has(id)) el.hidden = true;
+    // Moving an element reconnects the islands inside it. An island that has not hydrated yet would
+    // then hydrate twice in some browsers, so wait for hydration and only move when the order changes.
+    let cancelled = false;
+    const reorder = () => {
+      if (cancelled) return;
+      const inOrder = wanted.every((el, i) => grid.children[i] === el);
+      if (inOrder) return;
+      const rest = Array.from(grid.children).filter((el) => !wanted.includes(el as HTMLElement));
+      for (const el of [...wanted, ...rest]) grid.appendChild(el);
+    };
+    const pending = Array.from(grid.querySelectorAll<HTMLElement>('astro-island[ssr]'));
+    if (pending.length === 0) reorder();
+    else {
+      const needsMove = !wanted.every((el, i) => grid.children[i] === el);
+      if (needsMove)
+        void Promise.all(
+          pending.map(
+            (el) =>
+              new Promise<void>((resolve) => {
+                if (!el.hasAttribute('ssr')) resolve();
+                else el.addEventListener('astro:hydrate', () => resolve(), { once: true });
+              }),
+          ),
+        ).then(reorder);
+    }
 
     const qs = serializeSelection(selection, sort);
     window.history.replaceState(
@@ -97,10 +123,14 @@ export default function CatalogFilters({
     announceTimer.current = window.setTimeout(() => {
       announcement.set(`Showing ${visible.length} of ${items.length} ${noun}`);
     }, 250);
-    return () => window.clearTimeout(announceTimer.current);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(announceTimer.current);
+    };
   }, [visible, mounted, gridId, selection, sort, items.length, noun]);
 
   const toggle = (facet: Facet, value: string) => {
+    track('filter_applied', { facet: facet.key });
     setSelection((cur) => {
       const have = cur[facet.key] ?? [];
       const next = have.includes(value) ? have.filter((v) => v !== value) : [...have, value];

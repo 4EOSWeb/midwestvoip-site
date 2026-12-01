@@ -617,9 +617,15 @@
   }
 
   .quote-skeleton {
-    min-block-size: 16rem;
+    min-block-size: 45.5rem;
     background: var(--surface-alt);
     border-radius: var(--radius-sm);
+  }
+
+  @media (min-width: 48rem) {
+    .quote-skeleton {
+      min-block-size: 41rem;
+    }
   }
 
   .quote-list {

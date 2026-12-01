@@ -779,10 +779,16 @@
   .support-call {
     display: grid;
     gap: var(--space-6);
-    padding: var(--space-7);
+    padding: var(--space-5);
     border-radius: var(--radius-md);
     background: var(--surface);
     color: var(--text);
+  }
+
+  @media (min-width: 40rem) {
+    .support-call {
+      padding: var(--space-7);
+    }
   }
 
   .support-call .closing-number {

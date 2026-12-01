@@ -101,6 +101,9 @@ const featuredId = products.find((p) => p.data.featured)?.id;
               product={p}
               featured={p.id === featuredId}
               loading={i < 4 ? 'eager' : 'lazy'}
+              priority={i < 2}
+              level={2}
+              idle
             />
           </li>
           {isDesk && i === 3 && (
