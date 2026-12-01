@@ -14,3 +14,6 @@ src/content
 playwright-report
 test-results
 *.mdx
+DESIGN.md
+docs/VERIFY.md
+BUILD_PROMPT.md

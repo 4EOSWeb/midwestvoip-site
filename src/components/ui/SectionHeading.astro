@@ -1,0 +1,17 @@
+---
+interface Props {
+  level?: 2 | 3;
+  title: string;
+  intro?: string;
+  id?: string;
+  class?: string;
+}
+
+const { level = 2, title, intro, id, class: className } = Astro.props;
+const Tag = level === 3 ? 'h3' : 'h2';
+---
+
+<div class:list={['section-heading', className]}>
+  <Tag id={id}>{title}</Tag>
+  {intro && <p class="section-heading__intro">{intro}</p>}
+</div>

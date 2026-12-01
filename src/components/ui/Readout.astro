@@ -1,0 +1,24 @@
+---
+interface Row {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  rows: Row[];
+  layout?: 'inline' | 'stacked';
+  label?: string;
+  class?: string;
+}
+
+const { rows, layout = 'inline', label, class: className } = Astro.props;
+---
+
+<dl class:list={['readout', className]} data-layout={layout} aria-label={label}>
+  {rows.map((row) => (
+    <div class="readout-row">
+      <dt>{row.label}</dt>
+      <dd>{row.value}</dd>
+    </div>
+  ))}
+</dl>

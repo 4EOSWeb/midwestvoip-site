@@ -1,0 +1,18 @@
+---
+import { allowPlaceholders } from '~/lib/placeholders';
+
+interface Props {
+  note: string;
+}
+
+const { note } = Astro.props;
+---
+
+{allowPlaceholders ? (
+  <span class="verify" title={`Verify: ${note}`}>
+    <slot />
+    <span class="verify__tag">Verify</span>
+  </span>
+) : (
+  <slot />
+)}

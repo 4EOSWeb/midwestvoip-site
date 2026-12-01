@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  open?: boolean;
+  name?: string;
+  id?: string;
+  class?: string;
+}
+
+const { title, open = false, name, id, class: className } = Astro.props;
+---
+
+<details class:list={['disclosure', className]} open={open} name={name} id={id}>
+  <summary>
+    <span>{title}</span>
+    <Icon name="chevron-down" />
+  </summary>
+  <div class="disclosure__body">
+    <slot />
+  </div>
+</details>

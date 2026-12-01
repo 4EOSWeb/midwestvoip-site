@@ -1,0 +1,27 @@
+---
+import Icon from '~/components/ui/Icon.astro';
+
+interface Props {
+  errors: { name: string; message: string }[];
+  id?: string;
+}
+
+const { errors, id = 'error-summary' } = Astro.props;
+const n = errors.length;
+---
+
+{n > 0 && (
+  <div class="error-summary" id={id} tabindex="-1" role="alert" aria-labelledby={`${id}-title`}>
+    <h2 class="error-summary__title" id={`${id}-title`}>
+      <Icon name="circle-alert" />
+      {`Please fix ${n} ${n === 1 ? 'thing' : 'things'} before sending:`}
+    </h2>
+    <ul>
+      {errors.map((e) => (
+        <li>
+          <a href={`#f-${e.name}`}>{e.message}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}

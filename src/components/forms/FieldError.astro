@@ -1,0 +1,15 @@
+---
+import Icon from '~/components/ui/Icon.astro';
+
+interface Props {
+  id: string;
+  message: string;
+}
+
+const { id, message } = Astro.props;
+---
+
+<p class="field-error" id={id}>
+  <Icon name="circle-alert" size={16} />
+  <span>{message}</span>
+</p>

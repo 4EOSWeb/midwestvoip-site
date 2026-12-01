@@ -1,0 +1,23 @@
+---
+interface Props {
+  id: string;
+  /** Plain-English definition. Phase 3 resolves this from the glossary collection when omitted. */
+  definition: string;
+  term?: string;
+}
+
+const { id, definition, term } = Astro.props;
+const popId = `gloss-${id}`;
+---
+
+<button type="button" class="glossary-term glossary-term__btn" popovertarget={popId}>
+  <slot />
+</button>
+<a class="glossary-term glossary-term__link" href={`/learn#${id}`}>
+  <slot />
+</a>
+<span id={popId} popover="auto" class="popover glossary-pop">
+  <span class="glossary-pop__term">{term ?? id}</span>
+  {definition}
+  <a href={`/learn#${id}`}> More in Learn</a>
+</span>

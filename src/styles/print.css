@@ -1,0 +1,55 @@
+@media print {
+  :root {
+    --surface: #fff;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #1d2330 !important;
+    font-size: 11pt;
+  }
+
+  .utility-bar,
+  .site-header,
+  .mobile-action-bar,
+  .closing-call,
+  .site-footer__links,
+  .compare-tray,
+  .skip-link,
+  .no-print,
+  dialog,
+  [data-no-print] {
+    display: none !important;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+  }
+
+  .on-ink {
+    background: #fff !important;
+    color: #1d2330 !important;
+    --text: #1d2330;
+    --text-muted: #3a4256;
+    --border: #c5cad6;
+  }
+
+  h1,
+  h2,
+  h3,
+  table,
+  figure {
+    break-inside: avoid;
+  }
+
+  .section,
+  .section-tight {
+    padding-block: 1rem;
+  }
+}

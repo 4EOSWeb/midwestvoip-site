@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+import StatusLed from './StatusLed.astro';
+
+interface Props {
+  label: string;
+  /** Toggle button chip (`aria-pressed`) when no `name` is given. */
+  pressed?: boolean;
+  /** Checkbox or radio chip inside a form when `name` is given. */
+  name?: string;
+  value?: string;
+  type?: 'checkbox' | 'radio';
+  checked?: boolean;
+  disabled?: boolean;
+  class?: string;
+}
+
+const {
+  label,
+  pressed = false,
+  name,
+  value,
+  type = 'checkbox',
+  checked = false,
+  disabled = false,
+  class: className,
+} = Astro.props;
+---
+
+{name ? (
+  <label class:list={['chip', className]}>
+    <input type={type} name={name} value={value} checked={checked} disabled={disabled} />
+    <span class="chip__mark">
+      <Icon name="check" size={16} />
+      <StatusLed state="ok" />
+    </span>
+    <span>{label}</span>
+  </label>
+) : (
+  <button
+    type="button"
+    class:list={['chip', className]}
+    aria-pressed={pressed ? 'true' : 'false'}
+    disabled={disabled}
+  >
+    <span class="chip__mark">
+      <Icon name="check" size={16} />
+      <StatusLed state="ok" />
+    </span>
+    <span>{label}</span>
+  </button>
+)}

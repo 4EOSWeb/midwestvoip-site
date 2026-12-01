@@ -1,0 +1,77 @@
+---
+import FieldError from './FieldError.astro';
+
+interface Props {
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'number' | 'url' | 'password' | 'search';
+  as?: 'input' | 'textarea' | 'select';
+  options?: { value: string; label: string }[];
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  optional?: boolean;
+  autocomplete?: string;
+  inputmode?: 'text' | 'tel' | 'email' | 'numeric' | 'url';
+  value?: string;
+  rows?: number;
+  placeholder?: string;
+  class?: string;
+}
+
+const {
+  name,
+  label,
+  type = 'text',
+  as = 'input',
+  options = [],
+  hint,
+  error,
+  required = false,
+  optional = false,
+  autocomplete,
+  inputmode,
+  value,
+  rows,
+  class: className,
+} = Astro.props;
+
+const id = `f-${name}`;
+const describedBy =
+  [hint ? `${id}-hint` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined;
+const common = {
+  id,
+  name,
+  required,
+  autocomplete,
+  inputmode,
+  'aria-describedby': describedBy,
+  'aria-invalid': error ? ('true' as const) : undefined,
+  class: 'field__control',
+};
+---
+
+<div class:list={['field', className]}>
+  <label class="field__label" for={id}>
+    {label}
+    {required && <span class="field__req"> (required)</span>}
+    {optional && <span class="field__req"> (optional)</span>}
+  </label>
+  {hint && (
+    <p class="field__hint" id={`${id}-hint`}>
+      {hint}
+    </p>
+  )}
+  {as === 'input' && <input type={type} value={value} {...common} />}
+  {as === 'textarea' && <textarea rows={rows ?? 5} {...common}>{value}</textarea>}
+  {as === 'select' && (
+    <select {...common}>
+      {options.map((o) => (
+        <option value={o.value} selected={o.value === value}>
+          {o.label}
+        </option>
+      ))}
+    </select>
+  )}
+  {error && <FieldError id={`${id}-error`} message={error} />}
+</div>

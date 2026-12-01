@@ -1,0 +1,45 @@
+---
+interface Props {
+  mode?: 'exact' | 'from' | 'included' | 'quote';
+  price?: number;
+  id: string;
+}
+
+const { mode = 'quote', price, id } = Astro.props;
+const money =
+  price === undefined ? '' : `$${price.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
+const popId = `price-note-${id}`;
+---
+
+<span class="price">
+  {mode === 'exact' && <span class="price__amount">{money}</span>}
+  {mode === 'from' && (
+    <>
+      <span class="price__from">From</span>
+      <span class="price__amount">{money}</span>
+    </>
+  )}
+  {mode === 'included' && <span class="price__quote">Included with your plan</span>}
+  {mode === 'quote' && (
+    <>
+      <span class="price__quote">Priced with your quote</span>
+      <button
+        type="button"
+        class="price__why"
+        popovertarget={popId}
+        style={`anchor-name:--${popId}`}
+      >
+        Why no price?
+      </button>
+      <span
+        id={popId}
+        popover="auto"
+        class="popover"
+        data-anchored
+        style={`position-anchor:--${popId}`}
+      >
+        Phone prices depend on quantity and setup. Your itemized quote shows every line.
+      </span>
+    </>
+  )}
+</span>

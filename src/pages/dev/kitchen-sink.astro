@@ -1,0 +1,375 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Button from '~/components/ui/Button.astro';
+import LinkButton from '~/components/ui/LinkButton.astro';
+import Chip from '~/components/ui/Chip.astro';
+import StatusLed from '~/components/ui/StatusLed.astro';
+import Readout from '~/components/ui/Readout.astro';
+import Verify from '~/components/ui/Verify.astro';
+import PhotoNeeded from '~/components/ui/PhotoNeeded.astro';
+import SectionHeading from '~/components/ui/SectionHeading.astro';
+import Disclosure from '~/components/ui/Disclosure.astro';
+import PriceDisplay from '~/components/ui/PriceDisplay.astro';
+import GlossaryTerm from '~/components/ui/GlossaryTerm.astro';
+import Field from '~/components/forms/Field.astro';
+import ErrorSummary from '~/components/forms/ErrorSummary.astro';
+import Icon from '~/components/ui/Icon.astro';
+
+const swatchGroups = [
+  {
+    name: 'Ink',
+    tokens: [
+      'ink-950',
+      'ink-900',
+      'ink-800',
+      'ink-700',
+      'ink-600',
+      'ink-500',
+      'ink-400',
+      'ink-300',
+      'ink-200',
+      'ink-100',
+    ],
+  },
+  { name: 'Paper', tokens: ['paper', 'paper-2', 'paper-3'] },
+  { name: 'Ring (amber)', tokens: ['ring-100', 'ring-500', 'ring-600', 'ring-700'] },
+  {
+    name: 'Status',
+    tokens: ['line-green', 'line-green-ink', 'busy-red', 'busy-red-ink', 'busy-red-on-ink'],
+  },
+];
+const steps = ['step--1', 'step-0', 'step-1', 'step-2', 'step-3', 'step-4', 'step-5', 'step-6'];
+const spaces = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const radii = ['xs', 'sm', 'md', 'lg'];
+const shadows = ['1', '2', '3', 'plinth'];
+const errors = [
+  { name: 'phone', message: 'Enter a 10-digit phone number, like (260) 555-0100.' },
+  { name: 'email', message: 'Enter an email address, like name@company.com.' },
+];
+const specRows = [
+  { label: 'Screen', value: '4.3-inch color' },
+  { label: 'Line keys', value: '10' },
+  { label: 'Ports', value: 'Gigabit' },
+];
+---
+
+<BaseLayout title="Kitchen sink | Midwest VoIP" noindex>
+  <main id="main">
+    <div class="section-tight">
+      <div class="container stack">
+        <h1>Kitchen sink</h1>
+        <p class="lead">
+          Every token and component state in the Line Status system. Development only.
+        </p>
+      </div>
+    </div>
+
+    <section class="section-tight on-alt" aria-labelledby="ks-color">
+      <div class="container stack">
+        <SectionHeading id="ks-color" title="Color tokens" />
+        {swatchGroups.map((g) => (
+          <div>
+            <h3>{g.name}</h3>
+            <ul class="swatches" role="list">
+              {g.tokens.map((t) => (
+                <li>
+                  <span class="swatch" style={`background:var(--${t})`} />
+                  <code>{t}</code>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="ks-type">
+      <div class="container stack">
+        <SectionHeading
+          id="ks-type"
+          title="Type scale"
+          intro="Display face for H1 and H2, text face for everything else."
+        />
+        {steps.map((s) => (
+          <p
+            class:list={['type-sample', { display: ['step-4', 'step-5', 'step-6'].includes(s) }]}
+            style={`font-size:var(--${s})`}
+          >
+            <code>--{s}</code> Phones for every desk
+          </p>
+        ))}
+        <div class="prose">
+          <h2>Heading 2 in the display face</h2>
+          <h3>Heading 3 in the text face</h3>
+          <p>
+            Body copy at 68 characters or fewer per line, with{' '}
+            <a href="#ks-type">an underlined link</a> and a
+            <GlossaryTerm
+              id="poe"
+              term="PoE"
+              definition="Power over Ethernet: the network cable powers the phone, so there's no separate adapter at the desk."
+            >
+              PoE
+            </GlossaryTerm>{' '}
+            term.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight on-alt" aria-labelledby="ks-shape">
+      <div class="container stack">
+        <SectionHeading id="ks-shape" title="Spacing, radius and elevation" />
+        <ul class="bars" role="list">
+          {spaces.map((n) => (
+            <li>
+              <span class="bar" style={`inline-size:var(--space-${n})`} /> <code>--space-{n}</code>
+            </li>
+          ))}
+        </ul>
+        <ul class="tiles" role="list">
+          {radii.map((r) => (
+            <li class="tile" style={`border-radius:var(--radius-${r})`}>
+              <code>--radius-{r}</code>
+            </li>
+          ))}
+          {shadows.map((s) => (
+            <li class="tile" style={`box-shadow:var(--shadow-${s})`}>
+              <code>--shadow-{s}</code>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    {['paper', 'ink'].map((surface) => (
+      <section
+        class:list={['section-tight', { 'on-ink': surface === 'ink' }]}
+        aria-labelledby={`ks-comp-${surface}`}
+      >
+        <div class="container stack" style="--stack-gap: var(--space-6)">
+          <SectionHeading id={`ks-comp-${surface}`} title={`Components on ${surface}`} />
+
+          <div class="stack">
+            <h3>Buttons</h3>
+            <div class="cluster">
+              <Button>Default</Button>
+              <Button class="force-hover">Hover</Button>
+              <Button class="force-focus">Focus</Button>
+              <Button class="force-active">Active</Button>
+              <Button disabled>Disabled</Button>
+            </div>
+            <div class="cluster">
+              <Button variant="secondary">Secondary</Button>
+              <Button variant="secondary" class="force-hover">
+                Hover
+              </Button>
+              <Button variant="secondary" class="force-focus">
+                Focus
+              </Button>
+              <Button variant="secondary" disabled>
+                Disabled
+              </Button>
+              <Button variant="text" icon="phone">
+                Text button
+              </Button>
+              <LinkButton href="#ks-color" variant="secondary" small>
+                Link button
+              </LinkButton>
+            </div>
+          </div>
+
+          <div class="stack">
+            <h3>Status LED</h3>
+            <div class="cluster" style="--cluster-gap: var(--space-5)">
+              <StatusLed state="off" label="Off" />
+              <StatusLed state="ok" label="Open now, until 5:00 PM ET" />
+              <StatusLed state="ringing" label="Quote list, 3 items" />
+              <StatusLed state="busy" label="Closed, opens Monday at 8:00 AM ET" />
+            </div>
+          </div>
+
+          <div class="stack">
+            <h3>Chips</h3>
+            <div class="chip-group">
+              <Chip label="Receptionist" />
+              <Chip label="Manager" pressed />
+              <Chip label="Warehouse" disabled />
+              <Chip label="Checkbox chip" name={`ks-${surface}`} value="a" checked />
+              <Chip label="Unchecked chip" name={`ks-${surface}`} value="b" />
+            </div>
+          </div>
+
+          <div class="grid" style="align-items: start">
+            <div class="span-5 stack">
+              <h3>Readout</h3>
+              <Readout rows={specRows} label="Example specs" />
+              <p>
+                <PriceDisplay id={`ks-${surface}-q`} />
+              </p>
+              <p>
+                <PriceDisplay id={`ks-${surface}-e`} mode="exact" price={249} />
+              </p>
+              <p>
+                <PriceDisplay id={`ks-${surface}-f`} mode="from" price={249} />
+              </p>
+              <p>
+                <Verify note="Confirm response time">within one business day</Verify>
+              </p>
+            </div>
+            <div class="span-7 stack">
+              <h3>Fields</h3>
+              <Field name={`name-${surface}`} label="Full name" required autocomplete="name" />
+              <Field
+                name={`phone-${surface}`}
+                label="Phone number"
+                hint="We call this number first."
+                error="Enter a 10-digit phone number, like (260) 555-0100."
+                value="555"
+                autocomplete="tel"
+                inputmode="tel"
+              />
+              <Field
+                name={`note-${surface}`}
+                label="Anything else we should know?"
+                as="textarea"
+                optional
+                rows={3}
+              />
+            </div>
+          </div>
+
+          <ErrorSummary errors={errors} id={`error-summary-${surface}`} />
+
+          <div class="stack">
+            <h3>Disclosure</h3>
+            <Disclosure
+              title="Can we keep our existing phone numbers?"
+              open
+              name={`ks-d-${surface}`}
+            >
+              <p>
+                Yes, in most cases. Number porting moves your current numbers to your new system.
+              </p>
+            </Disclosure>
+            <Disclosure title="Do you install the phones?" name={`ks-d-${surface}`}>
+              <p>Yes. We program, label, install and test every phone.</p>
+            </Disclosure>
+          </div>
+
+          <div class="stack">
+            <h3>Icons (Lucide, 1.5 px stroke)</h3>
+            <div class="cluster">
+              <Icon name="phone" size={16} />
+              <Icon name="phone" size={20} />
+              <Icon name="phone" size={24} />
+              <Icon name="check" size={24} />
+              <Icon name="circle-alert" size={24} />
+            </div>
+          </div>
+        </div>
+      </section>
+    ))}
+
+    <section class="section-tight" aria-labelledby="ks-media">
+      <div class="container stack">
+        <SectionHeading id="ks-media" title="Placeholders and tables" />
+        <div style="max-inline-size: 28rem">
+          <PhotoNeeded subject="Technician labeling phones at a reception desk" ratio="4/3" />
+        </div>
+        <div class="table-wrap" role="region" aria-label="Example spec table" tabindex="0">
+          <table class="data-table">
+            <caption class="visually-hidden">Example spec table</caption>
+            <thead>
+              <tr>
+                <th scope="col">Spec</th>
+                <th scope="col">T46S</th>
+                <th scope="col">T48S</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Screen</th>
+                <td>4.3-inch</td>
+                <td>7-inch touch</td>
+              </tr>
+              <tr>
+                <th scope="row">Line keys</th>
+                <td>10</td>
+                <td>16</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style is:global>
+  @layer components {
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      padding: 0;
+    }
+    .swatches li {
+      display: grid;
+      gap: var(--space-1);
+      font-size: var(--step--1);
+    }
+    .swatch {
+      display: block;
+      inline-size: 5rem;
+      block-size: 3rem;
+      border-radius: var(--radius-xs);
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+    .type-sample {
+      line-height: 1.1;
+    }
+    .type-sample code {
+      font-size: var(--step--1);
+      margin-inline-end: var(--space-3);
+    }
+    .bars {
+      padding: 0;
+      display: grid;
+      gap: var(--space-1);
+    }
+    .bar {
+      display: inline-block;
+      block-size: 0.75rem;
+      background: var(--ink-700);
+    }
+    .tiles {
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-5);
+    }
+    .tile {
+      display: grid;
+      place-items: center;
+      inline-size: 8rem;
+      block-size: 5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: var(--step--1);
+    }
+    .force-hover.btn-primary {
+      background: var(--action-hover);
+    }
+    .force-hover.btn-secondary {
+      background: var(--surface-sunken);
+    }
+    .force-focus {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .force-active {
+      transform: scale(0.97);
+    }
+  }
+</style>

@@ -1,0 +1,19 @@
+---
+interface Props {
+  state?: 'off' | 'ok' | 'ringing' | 'busy';
+  size?: 'md' | 'lg';
+  label?: string;
+  class?: string;
+}
+
+const { state = 'off', size = 'md', label, class: className } = Astro.props;
+---
+
+{label ? (
+  <span class:list={['led-wrap', className]}>
+    <span class="led" data-state={state} data-size={size} aria-hidden="true" />
+    <span class="led-label">{label}</span>
+  </span>
+) : (
+  <span class:list={['led', className]} data-state={state} data-size={size} aria-hidden="true" />
+)}

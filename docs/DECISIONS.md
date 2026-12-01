@@ -61,6 +61,9 @@ Legacy crawl, 2026-12-01.
 |---|---|
 | ESLint 9, not 10 | `eslint-plugin-jsx-a11y` peer range stops at ESLint 9. |
 | Draft tier assignments (good, better, best) and the home tier trio (T42S, T46S, T48S) are our proposal | The brief says to VERIFY which three models. The trio is the cheapest-looking pick in each class, not a Midwest VoIP recommendation. |
+| `--border-strong` is `--ink-500`, not `--ink-300` | `--ink-300` on paper is about 1.6:1; field and chip edges must reach 3:1 (WCAG 1.4.11). `--ink-500` gives 4.8:1. The same applies to the off-state LED ring (`--led-off`). |
+| Font files are the Fontsource Latin subsets as shipped | They already cover Basic Latin, Latin-1, dashes, curly quotes, bullet, ellipsis, trademark and multiplication signs and total 69 KB, under the 110 KB target. |
+| Astro redirects return 308 from the Node server | Production gets real 301s from Caddy (`redirects.caddy`). Phase 8 adds middleware so the Node server also returns 301. |
 | Product `verified: false` on all 16 products | Specs come from Yealink datasheets, not from Midwest VoIP. Production builds fail until Sales confirms them. |
 
 ## Design review log
