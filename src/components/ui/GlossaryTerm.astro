@@ -1,12 +1,18 @@
 ---
+import { getEntry } from 'astro:content';
+
 interface Props {
   id: string;
-  /** Plain-English definition. Phase 3 resolves this from the glossary collection when omitted. */
-  definition: string;
+  /** Overrides the glossary entry; normally resolved from the glossary collection. */
+  definition?: string;
   term?: string;
 }
 
-const { id, definition, term } = Astro.props;
+const { id, definition: override, term: termOverride } = Astro.props;
+const entry = override ? undefined : await getEntry('glossary', id);
+if (!override && !entry) throw new Error(`Unknown glossary term "${id}"`);
+const definition = override ?? entry?.data.short ?? '';
+const term = termOverride ?? entry?.data.term;
 const popId = `gloss-${id}`;
 ---
 

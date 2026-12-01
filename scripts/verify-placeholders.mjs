@@ -12,7 +12,8 @@ const args = new Set(process.argv.slice(2));
 const SRC_EXTS = new Set(['.astro', '.tsx', '.ts', '.mdx', '.md', '.json', '.mjs', '.txt']);
 const SKIP = [
   /^src\/components\/ui\/(Verify|PhotoNeeded)\.astro$/,
-  /^src\/lib\/placeholders\.ts$/,
+  /^src\/lib\/(placeholders|facts)\.ts$/,
+  /^src\/components\/ui\/Fact\.astro$/,
   /^src\/pages\/dev\//,
   /^src\/config\/redirects\.generated\.json$/,
 ];

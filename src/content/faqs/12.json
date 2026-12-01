@@ -1,0 +1,10 @@
+{
+  "question": "How much does it cost?",
+  "answer": "{{VERIFY: pricing approach}}",
+  "tags": [
+    "home",
+    "pricing"
+  ],
+  "order": 12,
+  "verified": false
+}

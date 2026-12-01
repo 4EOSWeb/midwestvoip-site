@@ -1,0 +1,14 @@
+{
+  "name": "Yealink 5V 1.2A power adapter",
+  "kind": "power-supply",
+  "reason": "Powers the phone where there is no PoE port at the desk.",
+  "compatibleWith": [
+    "yealink-t41p",
+    "yealink-t41s",
+    "yealink-t42g",
+    "yealink-t42s",
+    "yealink-t53w"
+  ],
+  "priceDisplay": "quote",
+  "verified": false
+}

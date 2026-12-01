@@ -1,0 +1,10 @@
+{
+  "question": "Will our fax machine and alarm still work?",
+  "answer": "Usually, through an analog adapter that connects them to the new system. We test them during the install. {{VERIFY}}",
+  "tags": [
+    "porting",
+    "network"
+  ],
+  "order": 10,
+  "verified": false
+}

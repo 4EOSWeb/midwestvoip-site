@@ -1,0 +1,13 @@
+{
+  "name": "Yealink EXP40 expansion module",
+  "kind": "expansion-module",
+  "reason": "Adds a side panel of extra keys so a receptionist can watch more extensions.",
+  "compatibleWith": [
+    "yealink-t46g",
+    "yealink-t46s",
+    "yealink-t48g",
+    "yealink-t48s"
+  ],
+  "priceDisplay": "quote",
+  "verified": false
+}

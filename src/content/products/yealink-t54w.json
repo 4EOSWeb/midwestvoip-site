@@ -92,7 +92,10 @@
   ],
   "priceDisplay": "quote",
   "needsPowerSupplyWithoutPoe": true,
-  "accessoryIds": [],
+  "accessoryIds": [
+    "yealink-ehs36",
+    "yealink-ehs40"
+  ],
   "images": [],
   "documents": [
     {
@@ -104,5 +107,7 @@
   ],
   "legacyUrl": "/products/ip-phones",
   "status": "active",
-  "verified": false
+  "verified": false,
+  "powerSupplyId": "power-5v-2a",
+  "expansionModuleId": "yealink-exp50"
 }

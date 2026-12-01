@@ -1,0 +1,12 @@
+{
+  "name": "Yealink EHS40 wireless headset adapter",
+  "kind": "headset",
+  "reason": "Lets a compatible wireless headset answer and end calls from the headset.",
+  "compatibleWith": [
+    "yealink-t53w",
+    "yealink-t54w",
+    "yealink-t57w"
+  ],
+  "priceDisplay": "quote",
+  "verified": false
+}

@@ -71,7 +71,9 @@
   ],
   "priceDisplay": "quote",
   "needsPowerSupplyWithoutPoe": true,
-  "accessoryIds": [],
+  "accessoryIds": [
+    "yealink-ehs36"
+  ],
   "images": [
     {
       "src": "../../assets/products/yealink-t42g.jpg",
@@ -89,5 +91,6 @@
   ],
   "legacyUrl": "/products/ip-phones",
   "status": "active",
-  "verified": false
+  "verified": false,
+  "powerSupplyId": "power-5v-1200ma"
 }

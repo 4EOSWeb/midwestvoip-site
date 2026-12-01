@@ -1,0 +1,15 @@
+{
+  "name": "Yealink BT40 Bluetooth USB dongle",
+  "kind": "other",
+  "reason": "Adds Bluetooth for a wireless headset on phones without built-in Bluetooth.",
+  "compatibleWith": [
+    "yealink-t41s",
+    "yealink-t42s",
+    "yealink-t46g",
+    "yealink-t46s",
+    "yealink-t48g",
+    "yealink-t48s"
+  ],
+  "priceDisplay": "quote",
+  "verified": false
+}

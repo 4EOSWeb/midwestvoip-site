@@ -1,0 +1,12 @@
+{
+  "name": "Yealink EXP50 expansion module",
+  "kind": "expansion-module",
+  "reason": "Adds a side panel of extra keys so a receptionist can watch more extensions.",
+  "compatibleWith": [
+    "yealink-t53w",
+    "yealink-t54w",
+    "yealink-t57w"
+  ],
+  "priceDisplay": "quote",
+  "verified": false
+}

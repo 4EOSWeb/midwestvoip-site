@@ -106,5 +106,6 @@
   ],
   "legacyUrl": "/products/ip-phones",
   "status": "active",
-  "verified": false
+  "verified": false,
+  "powerSupplyId": "power-12v-2a"
 }

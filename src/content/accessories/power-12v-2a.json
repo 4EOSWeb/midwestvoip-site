@@ -1,0 +1,10 @@
+{
+  "name": "Yealink 12V 2A power adapter",
+  "kind": "power-supply",
+  "reason": "Powers the video phone where there is no PoE port at the desk.",
+  "compatibleWith": [
+    "yealink-vp-t49g"
+  ],
+  "priceDisplay": "quote",
+  "verified": false
+}

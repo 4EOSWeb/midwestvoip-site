@@ -1,0 +1,11 @@
+{
+  "question": "Do I need new wiring?",
+  "answer": "Usually not. IP phones use the same network cables as computers. If your switches can't power phones, we add power adapters or a PoE switch. {{VERIFY}}",
+  "tags": [
+    "home",
+    "phones",
+    "network"
+  ],
+  "order": 2,
+  "verified": false
+}

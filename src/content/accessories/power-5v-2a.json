@@ -1,0 +1,15 @@
+{
+  "name": "Yealink 5V 2A power adapter",
+  "kind": "power-supply",
+  "reason": "Powers the phone where there is no PoE port at the desk.",
+  "compatibleWith": [
+    "yealink-t46g",
+    "yealink-t46s",
+    "yealink-t48g",
+    "yealink-t48s",
+    "yealink-t54w",
+    "yealink-t57w"
+  ],
+  "priceDisplay": "quote",
+  "verified": false
+}

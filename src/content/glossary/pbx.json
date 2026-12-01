@@ -1,0 +1,7 @@
+{
+  "term": "PBX",
+  "short": "The phone system that routes calls between extensions and the outside world. It can run in your building (on-premise) or in the cloud (hosted).",
+  "aliases": [
+    "Private branch exchange"
+  ]
+}

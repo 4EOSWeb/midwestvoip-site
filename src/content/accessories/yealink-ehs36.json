@@ -1,0 +1,16 @@
+{
+  "name": "Yealink EHS36 wireless headset adapter",
+  "kind": "headset",
+  "reason": "Lets a compatible wireless headset answer and end calls from the headset.",
+  "compatibleWith": [
+    "yealink-t40g",
+    "yealink-t40p",
+    "yealink-t41p",
+    "yealink-t42g",
+    "yealink-t53w",
+    "yealink-t54w",
+    "yealink-t57w"
+  ],
+  "priceDisplay": "quote",
+  "verified": false
+}

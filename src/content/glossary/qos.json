@@ -1,0 +1,7 @@
+{
+  "term": "QoS",
+  "short": "Quality of service: rules that give voice traffic priority, so calls stay clear when the network is busy.",
+  "aliases": [
+    "Quality of service"
+  ]
+}

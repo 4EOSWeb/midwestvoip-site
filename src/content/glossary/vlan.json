@@ -1,0 +1,5 @@
+{
+  "term": "VLAN",
+  "short": "A separate lane on your network, so voice traffic doesn't compete with everything else.",
+  "aliases": []
+}

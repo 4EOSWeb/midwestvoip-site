@@ -1,0 +1,10 @@
+{
+  "question": "What happens if our internet goes down?",
+  "answer": "{{VERIFY: failover options, for example forwarding calls to cell phones automatically}}",
+  "tags": [
+    "home",
+    "hosted"
+  ],
+  "order": 3,
+  "verified": false
+}

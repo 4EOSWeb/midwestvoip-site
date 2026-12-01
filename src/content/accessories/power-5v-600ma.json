@@ -1,0 +1,11 @@
+{
+  "name": "Yealink 5V 0.6A power adapter",
+  "kind": "power-supply",
+  "reason": "Powers the phone where there is no PoE port at the desk.",
+  "compatibleWith": [
+    "yealink-t40g",
+    "yealink-t40p"
+  ],
+  "priceDisplay": "quote",
+  "verified": false
+}

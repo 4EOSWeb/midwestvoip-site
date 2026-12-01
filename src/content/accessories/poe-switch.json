@@ -1,0 +1,23 @@
+{
+  "name": "PoE switch",
+  "kind": "poe-switch",
+  "reason": "A PoE switch can power every phone through its network cable.",
+  "compatibleWith": [
+    "yealink-t42g",
+    "yealink-t42s",
+    "yealink-vp-t49g",
+    "yealink-t48s",
+    "yealink-t46s",
+    "yealink-t46g",
+    "yealink-t41s",
+    "yealink-t41p",
+    "yealink-t40g",
+    "yealink-t53w",
+    "yealink-t54w",
+    "yealink-t48g",
+    "yealink-t57w",
+    "yealink-t40p"
+  ],
+  "priceDisplay": "quote",
+  "verified": false
+}

@@ -79,7 +79,10 @@
   ],
   "priceDisplay": "quote",
   "needsPowerSupplyWithoutPoe": true,
-  "accessoryIds": [],
+  "accessoryIds": [
+    "yealink-bt40",
+    "yealink-wf40"
+  ],
   "images": [
     {
       "src": "../../assets/products/yealink-t46s.jpg",
@@ -97,5 +100,7 @@
   ],
   "legacyUrl": "/products/ip-phones",
   "status": "active",
-  "verified": false
+  "verified": false,
+  "powerSupplyId": "power-5v-2a",
+  "expansionModuleId": "yealink-exp40"
 }

@@ -1,0 +1,10 @@
+{
+  "question": "What is PoE, and do I need it?",
+  "answer": "PoE (Power over Ethernet) lets the network cable power the phone, so there's no adapter at the desk. If your switches don't support it, we add adapters or a PoE switch.",
+  "tags": [
+    "phones",
+    "network"
+  ],
+  "order": 9,
+  "verified": true
+}

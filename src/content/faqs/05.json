@@ -1,0 +1,9 @@
+{
+  "question": "Do you train our staff?",
+  "answer": "Yes. End-user training is part of what we do on install day. {{VERIFY: format and length}}",
+  "tags": [
+    "support"
+  ],
+  "order": 5,
+  "verified": false
+}

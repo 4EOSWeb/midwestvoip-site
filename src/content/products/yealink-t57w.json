@@ -91,7 +91,10 @@
   ],
   "priceDisplay": "quote",
   "needsPowerSupplyWithoutPoe": true,
-  "accessoryIds": [],
+  "accessoryIds": [
+    "yealink-ehs36",
+    "yealink-ehs40"
+  ],
   "images": [
     {
       "src": "../../assets/products/yealink-t57w.jpg",
@@ -109,5 +112,7 @@
   ],
   "legacyUrl": "/products/ip-phones",
   "status": "active",
-  "verified": false
+  "verified": false,
+  "powerSupplyId": "power-5v-2a",
+  "expansionModuleId": "yealink-exp50"
 }

@@ -1,0 +1,9 @@
+{
+  "question": "How long does installation take?",
+  "answer": "{{VERIFY: typical timeline by office size}}",
+  "tags": [
+    "home"
+  ],
+  "order": 4,
+  "verified": false
+}

@@ -1,0 +1,10 @@
+{
+  "question": "Can I keep my current phone number?",
+  "answer": "In most cases, yes. We handle the transfer, called porting, from your current carrier and schedule the switch-over with you. {{VERIFY: exceptions and typical timeline}}",
+  "tags": [
+    "home",
+    "porting"
+  ],
+  "order": 1,
+  "verified": false
+}
