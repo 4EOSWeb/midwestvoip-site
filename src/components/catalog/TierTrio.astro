@@ -2,7 +2,10 @@
 import { getEntry } from 'astro:content';
 import SectionHeading from '~/components/ui/SectionHeading.astro';
 import { tierTrio } from '~/config/catalog';
-import { lineKeysLabel, productHref, screenLabel } from '~/lib/products';
+import AddToQuote from '~/components/islands/AddToQuote';
+import PriceDisplay from '~/components/ui/PriceDisplay.astro';
+import Verify from '~/components/ui/Verify.astro';
+import { lineKeysLabel, priceFor, productHref, screenLabel, wirelessLabel } from '~/lib/products';
 import Readout from '~/components/ui/Readout.astro';
 import ProductImage from './ProductImage.astro';
 
@@ -10,12 +13,15 @@ interface Props {
   heading?: string;
   intro?: string;
   headingLevel?: 2 | 3;
+  /** The home page shows wireless, price and actions on each card. */
+  variant?: 'default' | 'home';
 }
 
 const {
   heading = 'Good, better, best',
   intro = 'Three phones cover most offices. Pick the one that matches how busy the desk is.',
   headingLevel = 2,
+  variant = 'default',
 } = Astro.props;
 
 const entries = await Promise.all(
@@ -32,14 +38,21 @@ const blurb = {
 } as const;
 ---
 
-<section class="tier-trio" aria-labelledby="tier-trio-title">
+<section class="tier-trio" data-variant={variant} aria-labelledby="tier-trio-title">
   <SectionHeading id="tier-trio-title" title={heading} intro={intro} level={headingLevel} />
   <ol class="tier-trio__list">
     {entries.map(
       ({ tier, product }) =>
         product && (
           <li class="tier-card" data-tier={tier}>
-            <p class="tier-card__label">{labels[tier]}</p>
+            <p class="tier-card__label">
+              {labels[tier]}
+              {variant === 'home' && product.data.mostChosen && (
+                <Verify note="most chosen claim">
+                  <span class="tier-card__tag">Most chosen</span>
+                </Verify>
+              )}
+            </p>
             <a
               class="tier-card__media"
               href={productHref(product)}
@@ -56,10 +69,25 @@ const blurb = {
               rows={[
                 { label: 'Screen', value: screenLabel(product) },
                 { label: 'Line keys', value: lineKeysLabel(product) },
+                ...(variant === 'home'
+                  ? [{ label: 'Wireless', value: wirelessLabel(product) }]
+                  : []),
               ]}
               layout="stacked"
               label={`${product.data.name} at a glance`}
             />
+            {variant === 'home' && (
+              <>
+                <PriceDisplay id={`trio-${product.id}`} {...priceFor(product)} />
+                <div class="tier-card__actions">
+                  <AddToQuote client:visible id={product.id} name={product.data.name} />
+                  <a class="btn btn-text" href={productHref(product)}>
+                    Details
+                    <span class="visually-hidden"> for {product.data.name}</span>
+                  </a>
+                </div>
+              </>
+            )}
           </li>
         ),
     )}

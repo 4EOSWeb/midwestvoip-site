@@ -1,13 +1,87 @@
 ---
+import ProcessTimeline from '~/components/home/ProcessTimeline.astro';
+import HomeScene from '~/components/home/HomeScene.astro';
+import LocalProof from '~/components/home/LocalProof.astro';
+import RoleRail from '~/components/home/RoleRail.astro';
+import WorkOrder from '~/components/home/WorkOrder.astro';
+import TierTrio from '~/components/catalog/TierTrio.astro';
+import Disclosure from '~/components/ui/Disclosure.astro';
+import FactText from '~/components/ui/FactText.astro';
+import LinkButton from '~/components/ui/LinkButton.astro';
+import Verify from '~/components/ui/Verify.astro';
+import { site } from '~/config/site';
+import { telHref } from '~/lib/facts';
+import { faqJsonLd, getFaqs } from '~/lib/faqs';
+import { localBusiness, webSite } from '~/lib/schema';
 import BaseLayout from '~/layouts/BaseLayout.astro';
+
+const faqs = await getFaqs('home', 6);
+const phone = site.phone.value;
 ---
 
 <BaseLayout
-  title="Midwest VoIP | Business phones in Fort Wayne"
-  description="Business phone systems and IP phones for Fort Wayne offices."
+  title="Business Phone Systems in Fort Wayne | Midwest VoIP"
+  description="Midwest VoIP picks, programs, installs and supports business phones for Fort Wayne offices. Find the right phone for every desk and get an itemized quote."
+  jsonLd={[localBusiness(), webSite(), ...faqJsonLd(faqs)]}
 >
-  <section class="container section">
-    <h1>Business phones for Fort Wayne.</h1>
-    <p class="lead">Home page under construction.</p>
+  <script is:inline slot="head">
+    try {
+      if (sessionStorage.getItem('mv-hero'))
+        document.documentElement.setAttribute('data-hero-seen', '');
+      else sessionStorage.setItem('mv-hero', '1');
+    } catch {
+      // storage blocked: play the entrance every time
+    }
+  </script>
+
+  <HomeScene />
+  <RoleRail />
+
+  <div class="section on-alt home-trio">
+    <div class="container">
+      <TierTrio
+        variant="home"
+        heading="Three phones cover most offices"
+        intro="Start here. If a desk needs something different, the phone finder will tell you."
+      />
+      <p class="home-trio__more">
+        <LinkButton href="/products/ip-phones" variant="secondary">
+          Compare all desk phones
+        </LinkButton>
+      </p>
+    </div>
+  </div>
+
+  <WorkOrder />
+  <ProcessTimeline />
+  <LocalProof />
+
+  <section class="section home-faq on-alt" aria-labelledby="home-faq-title">
+    <div class="container grid">
+      <div class="span-5 stack">
+        <h2 id="home-faq-title">Questions we hear every week</h2>
+        <p class="lead">Short answers to what most offices ask before they call.</p>
+        <p>
+          Still have a question? <a href={telHref(phone.e164)}>Call {phone.display}.</a>
+        </p>
+      </div>
+      <div class="span-7 faq-list__items">
+        {faqs.map((f) => (
+          <Disclosure title={f.data.question}>
+            {f.data.verified ? (
+              <p>
+                <FactText value={f.data.answer} />
+              </p>
+            ) : (
+              <p>
+                <Verify note="Answer drafted from the brief; confirm before launch">
+                  <FactText value={f.data.answer} />
+                </Verify>
+              </p>
+            )}
+          </Disclosure>
+        ))}
+      </div>
+    </div>
   </section>
 </BaseLayout>

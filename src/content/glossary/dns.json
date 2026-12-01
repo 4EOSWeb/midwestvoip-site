@@ -1,0 +1,7 @@
+{
+  "term": "DNS",
+  "short": "The internet's address book. It turns names like a phone service's web address into the numbers computers connect to.",
+  "aliases": [
+    "Domain name system"
+  ]
+}

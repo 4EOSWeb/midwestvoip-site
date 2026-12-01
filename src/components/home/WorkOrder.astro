@@ -1,0 +1,89 @@
+---
+import GlossaryTerm from '~/components/ui/GlossaryTerm.astro';
+import SectionHeading from '~/components/ui/SectionHeading.astro';
+import { workOrder } from '~/config/home';
+---
+
+<section class="work-order-section section" aria-labelledby="work-order-title">
+  <div class="container">
+    <SectionHeading
+      id="work-order-title"
+      title="What we set up on install day"
+      intro="Every installation, written down and signed off."
+    />
+    <div class="work-order" data-work-order>
+      <header class="work-order__head">
+        <p class="work-order__cell">
+          <span class="work-order__label">Document</span>
+          Work order
+        </p>
+        <p class="work-order__cell">
+          <span class="work-order__label">Customer</span>
+          Your business
+        </p>
+        <p class="work-order__cell">
+          <span class="work-order__label">Date</span>
+          Install day
+        </p>
+      </header>
+      <ul class="work-order__list">
+        {workOrder.map((parts, i) => (
+          <li class="work-order__item" style={`--i:${i}`}>
+            <svg class="work-order__tick" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <rect
+                x="1.5"
+                y="1.5"
+                width="17"
+                height="17"
+                rx="2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              ></rect>
+              <path
+                d="M5 10.5l3.4 3.4L15 6.6"
+                pathLength="1"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+            <span>
+              {parts.map((p) =>
+                typeof p === 'string' ? p : <GlossaryTerm id={p.term}>{p.text}</GlossaryTerm>,
+              )}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <footer class="work-order__foot">
+        <p class="work-order__sign">
+          <span class="work-order__label">Technician sign-off</span>
+          <span class="work-order__line"></span>
+        </p>
+      </footer>
+    </div>
+    <p class="work-order-note">
+      Exact scope depends on your system. We confirm every line in your quote.
+    </p>
+  </div>
+</section>
+
+<script>
+  const wo = document.querySelector<HTMLElement>('[data-work-order]');
+  if (wo && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          wo.dataset.drawn = 'true';
+          io.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    wo.dataset.animate = 'true';
+    io.observe(wo);
+  }
+</script>

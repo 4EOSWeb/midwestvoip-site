@@ -10,7 +10,7 @@ import LinkButton from '~/components/ui/LinkButton.astro';
 import { roles } from '~/config/nav';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { usableFacets } from '~/lib/catalog-filters';
-import { getFaqs } from '~/lib/faqs';
+import { faqJsonLd, getFaqs } from '~/lib/faqs';
 import {
   categoryMeta,
   deskFacets,
@@ -19,8 +19,6 @@ import {
   toCatalogItems,
   type Category,
 } from '~/lib/products';
-import { faqPage } from '~/lib/schema';
-import { stripTokens } from '~/lib/facts';
 
 export async function getStaticPaths() {
   const products = (await getCollection('products')).filter((p) => p.data.status === 'active');
@@ -55,15 +53,7 @@ const featuredId = products.find((p) => p.data.featured)?.id;
 <BaseLayout
   title={meta.title}
   description={meta.description}
-  jsonLd={
-    isDesk
-      ? [
-          faqPage(
-            faqs.map((f) => ({ question: f.data.question, answer: stripTokens(f.data.answer) })),
-          ),
-        ]
-      : []
-  }
+  jsonLd={isDesk ? faqJsonLd(faqs) : []}
   breadcrumbs={[
     { label: 'Home', href: '/' },
     { label: 'Products', href: '/products/ip-phones' },

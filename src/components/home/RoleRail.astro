@@ -1,0 +1,63 @@
+---
+import PhotoNeeded from '~/components/ui/PhotoNeeded.astro';
+import SectionHeading from '~/components/ui/SectionHeading.astro';
+import { roleLinkText } from '~/config/home';
+import { getNavRoles } from '~/lib/catalog';
+
+const roleList = await getNavRoles();
+---
+
+<section class="role-rail section" aria-labelledby="roles-title" data-role-rail>
+  <div class="container">
+    <SectionHeading
+      id="roles-title"
+      title="Shop by who's using it"
+      intro="Different desks need different phones. Start with the person, not the model number."
+    />
+    <div class="role-rail__controls" data-rail-controls hidden>
+      <button type="button" class="btn btn-secondary btn-small" data-rail-prev>
+        Previous roles
+      </button>
+      <button type="button" class="btn btn-secondary btn-small" data-rail-next>
+        Next roles
+      </button>
+    </div>
+    <ul class="role-rail__track" data-rail-track>
+      {roleList.map((r) => (
+        <li class="role-tile" data-role={r.id}>
+          <PhotoNeeded subject={`${r.label} desk`} ratio="4/3" />
+          <h3 class="role-tile__title">{r.label}</h3>
+          <p class="role-tile__need">{r.description}</p>
+          <a class="role-tile__link" href={r.href}>
+            {roleLinkText[r.id] ?? `See phones for ${r.label.toLowerCase()}`}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-role-rail]');
+  const track = root?.querySelector<HTMLElement>('[data-rail-track]');
+  const controls = root?.querySelector<HTMLElement>('[data-rail-controls]');
+  const prev = root?.querySelector<HTMLButtonElement>('[data-rail-prev]');
+  const next = root?.querySelector<HTMLButtonElement>('[data-rail-next]');
+  if (root && track && controls && prev && next) {
+    controls.hidden = false;
+    const step = () => (track.firstElementChild as HTMLElement | null)?.offsetWidth ?? 280;
+    const update = () => {
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    };
+    const go = (dir: number) => {
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollBy({ left: dir * step(), behavior: smooth ? 'smooth' : 'auto' });
+    };
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+</script>

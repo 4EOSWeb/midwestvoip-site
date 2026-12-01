@@ -1,0 +1,33 @@
+---
+import FactText from '~/components/ui/FactText.astro';
+import LinkButton from '~/components/ui/LinkButton.astro';
+import SectionHeading from '~/components/ui/SectionHeading.astro';
+import { processSteps } from '~/config/home';
+---
+
+<section class="process section on-alt" aria-labelledby="process-title">
+  <div class="container">
+    <SectionHeading id="process-title" title="How it goes" />
+    <ol class="process__list">
+      {processSteps.map((s, i) => (
+        <li class="process-step">
+          <span class="led" data-state="ok" aria-hidden="true"></span>
+          <p class="process-step__num">
+            <span class="visually-hidden">Step </span>
+            {i + 1}
+          </p>
+          <h3>{s.title}</h3>
+          <p>{s.copy}</p>
+          <p class="process-step__duration">
+            <FactText value={s.duration} />
+          </p>
+        </li>
+      ))}
+    </ol>
+    <p class="process__more">
+      <LinkButton href="/how-it-works" variant="text">
+        See the full process
+      </LinkButton>
+    </p>
+  </div>
+</section>

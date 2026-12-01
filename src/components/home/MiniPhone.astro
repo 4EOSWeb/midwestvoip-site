@@ -1,0 +1,28 @@
+---
+import { scenePanels } from '~/config/home';
+
+interface Props {
+  n: number;
+}
+
+const { n } = Astro.props;
+const panel = scenePanels[n - 1];
+---
+
+<div class="mini-phone" aria-hidden="true" data-lit={n}>
+  <div class="mini-phone__screen">
+    <p class="mini-phone__main">{panel?.lcd[0]}</p>
+    <p class="mini-phone__sub">
+      <span class="led" data-state="ok"></span>
+      {panel?.lcd[1]}
+    </p>
+  </div>
+  <ol class="mini-phone__keys">
+    {scenePanels.map((p, i) => (
+      <li class="mini-key" data-state={i + 1 === n ? 'active' : i + 1 < n ? 'lit' : 'off'}>
+        <span class="mini-key__lamp"></span>
+        <span class="mini-key__label">{p.key}</span>
+      </li>
+    ))}
+  </ol>
+</div>

@@ -123,6 +123,8 @@ test.describe('mobile shell', () => {
 
   test('action bar hides while the closing call panel is on screen', async ({ page }) => {
     await page.goto('/');
+    await expect(page.locator('[data-action-bar]')).toBeVisible();
+    await page.locator('[data-closing-panel]').scrollIntoViewIfNeeded();
     await expect(page.locator('[data-action-bar]')).toBeHidden();
   });
 

@@ -1,0 +1,49 @@
+---
+import { idleLcd, scenePanels } from '~/config/home';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={['desk-phone', className]} aria-hidden="true" data-desk-phone>
+  <div class="desk-phone__tilt" data-phone-tilt>
+    <div class="desk-phone__model" data-phone-model>
+      <div class="desk-phone__handset"></div>
+      <div class="desk-phone__body">
+        <div class="desk-phone__screen">
+          <div class="lcd__bar">
+            <span>Midwest VoIP</span>
+            <span data-lcd-time></span>
+          </div>
+          <div class="lcd__body" data-lcd>
+            <p class="lcd__main" data-lcd-1>
+              {idleLcd[0]}
+            </p>
+            <p class="lcd__sub">
+              <span class="led" data-state="ok"></span>
+              <span data-lcd-2>{idleLcd[1]}</span>
+            </p>
+          </div>
+        </div>
+        <ol class="desk-phone__keys">
+          {scenePanels.map((p, i) => (
+            <li class="phone-key" data-n={i + 1} data-state="off">
+              <span class="phone-key__label">{p.key}</span>
+              <span class="phone-key__lamp"></span>
+            </li>
+          ))}
+        </ol>
+        <div class="desk-phone__pad">
+          {Array.from({ length: 12 }).map(() => (
+            <span></span>
+          ))}
+        </div>
+        <div class="desk-phone__grille"></div>
+      </div>
+    </div>
+    <div class="desk-phone__plinth"></div>
+  </div>
+</div>

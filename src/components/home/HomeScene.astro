@@ -1,0 +1,78 @@
+---
+import Phone3D from '~/components/islands/Phone3D';
+import FactText from '~/components/ui/FactText.astro';
+import LinkButton from '~/components/ui/LinkButton.astro';
+import { scenePanels } from '~/config/home';
+import { site } from '~/config/site';
+import { telHref } from '~/lib/facts';
+import DeskPhone from './DeskPhone.astro';
+import MiniPhone from './MiniPhone.astro';
+
+const phone = site.phone.value;
+---
+
+<section class="scene on-ink" data-scene data-key="0" aria-labelledby="hero-title">
+  <div class="container scene-grid">
+    <div class="scene-hero">
+      <h1 id="hero-title" class="scene-hero__title">
+        <span class="hero-line hero-anim" style="--i:0">
+          Business phones
+        </span>
+        <span class="hero-line hero-anim" style="--i:1">
+          that show up
+        </span>
+        <span class="hero-line hero-anim" style="--i:2">
+          ready to work.
+        </span>
+      </h1>
+      <p class="lead scene-hero__lead">
+        We help you pick the right phone for every desk, set it up with your extensions and numbers,
+        install it and train your team. One Fort Wayne company from first quote to first call.
+      </p>
+      <div class="cluster scene-hero__actions">
+        <LinkButton href="/phone-finder">Find the right phone</LinkButton>
+        <LinkButton href={telHref(phone.e164)} variant="text" icon="phone">
+          Or call {phone.display}
+        </LinkButton>
+      </div>
+      <p class="scene-hero__proof">
+        <FactText value="Installed and supported by the team behind 4EOS and SafeHouse DataCenter. {{VERIFY: wording}}" />
+      </p>
+    </div>
+
+    <div class="scene-phone">
+      <div class="scene-phone__stage">
+        <DeskPhone class="hero-anim hero-anim--phone" />
+        <Phone3D client:only="preact" />
+      </div>
+    </div>
+
+    <div class="scene-panels">
+      <h2 class="scene-panels__title">What “ready to work” means</h2>
+      <div class="scene-panels__list">
+        {scenePanels.map((p, i) => (
+          <article
+            class="scene-panel"
+            data-panel={i + 1}
+            data-lcd-1={p.lcd[0]}
+            data-lcd-2={p.lcd[1]}
+          >
+            <MiniPhone n={i + 1} />
+            <p class="scene-panel__key">
+              <span class="led" data-state="ok" aria-hidden="true"></span>
+              {p.key}
+            </p>
+            <h3>{p.heading}</h3>
+            <p>
+              <FactText value={p.copy} />
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '~/scripts/home-scene';
+</script>

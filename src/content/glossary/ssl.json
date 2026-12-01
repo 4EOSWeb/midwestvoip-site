@@ -1,0 +1,8 @@
+{
+  "term": "SSL",
+  "short": "A security certificate that encrypts the connection between a phone or browser and the system it talks to.",
+  "aliases": [
+    "TLS",
+    "SSL certificate"
+  ]
+}
