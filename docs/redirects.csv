@@ -30,3 +30,4 @@ old,new,status,note
 /images/products/phones/Yealink-T53W-Datasheet.pdf,/docs/yealink-t53w-datasheet.pdf,301,Datasheet moved
 /images/products/phones/Yealink-T54W-Datasheet.pdf,/docs/yealink-t54w-datasheet.pdf,301,Datasheet moved
 /images/products/phones/Yealink-T57W-Datasheet.pdf,/docs/yealink-t57w-datasheet.pdf,301,Datasheet moved
+/products,/products/ip-phones,301,"No catalog root page; IP phones is the main catalog"

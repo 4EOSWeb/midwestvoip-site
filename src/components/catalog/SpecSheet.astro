@@ -1,0 +1,43 @@
+---
+import type { Product } from '~/lib/products';
+
+interface Props {
+  product: Product;
+}
+
+const order = [
+  'Display',
+  'Lines and keys',
+  'Audio',
+  'Connectivity',
+  'Headsets',
+  'Power',
+  'Physical',
+  'In the box',
+] as const;
+const { product } = Astro.props;
+const groups = order
+  .map((group) => ({ group, rows: product.data.specs.filter((s) => s.group === group) }))
+  .filter((g) => g.rows.length > 0);
+---
+
+<div class="spec-sheet">
+  {groups.map(({ group, rows }) => (
+    <section
+      class="spec-group"
+      aria-labelledby={`spec-${group.replace(/\s+/g, '-').toLowerCase()}`}
+    >
+      <h3 id={`spec-${group.replace(/\s+/g, '-').toLowerCase()}`} class="spec-group__title">
+        {group}
+      </h3>
+      <dl class="spec-list">
+        {rows.map((row) => (
+          <div class="spec-row">
+            <dt>{row.label}</dt>
+            <dd>{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  ))}
+</div>

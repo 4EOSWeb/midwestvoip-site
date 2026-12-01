@@ -30,3 +30,4 @@ redir /images/products/phones/T5-Business-Phone-Series-Flyer1.pdf /docs/t5-busin
 redir /images/products/phones/Yealink-T53W-Datasheet.pdf /docs/yealink-t53w-datasheet.pdf permanent
 redir /images/products/phones/Yealink-T54W-Datasheet.pdf /docs/yealink-t54w-datasheet.pdf permanent
 redir /images/products/phones/Yealink-T57W-Datasheet.pdf /docs/yealink-t57w-datasheet.pdf permanent
+redir /products /products/ip-phones permanent

@@ -132,12 +132,18 @@ const touch = (state: QuoteState, patch: Partial<QuoteState>): QuoteState => ({
   updatedAt: new Date().toISOString(),
 });
 
-export function addToQuote(id: string, kind: QuoteLine['kind'], displayName: string): void {
+export function addToQuote(
+  id: string,
+  kind: QuoteLine['kind'],
+  displayName: string,
+  qty = 1,
+): void {
   const state = quote.get();
+  const add = Math.min(99, Math.max(1, Math.floor(qty)));
   const existing = state.lines.find((l) => l.id === id && l.kind === kind);
   const lines = existing
-    ? state.lines.map((l) => (l === existing ? { ...l, qty: Math.min(99, l.qty + 1) } : l))
-    : [...state.lines, { id, kind, qty: 1 }];
+    ? state.lines.map((l) => (l === existing ? { ...l, qty: Math.min(99, l.qty + add) } : l))
+    : [...state.lines, { id, kind, qty: add }];
   quote.set(touch(state, { lines }));
   const total = quoteCount.get();
   announcement.set(

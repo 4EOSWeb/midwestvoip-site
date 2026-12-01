@@ -1,0 +1,97 @@
+---
+import { getCollection } from 'astro:content';
+import AddToQuote from '~/components/islands/AddToQuote';
+import PriceDisplay from '~/components/ui/PriceDisplay.astro';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { productHref } from '~/lib/products';
+
+const accessories = await getCollection('accessories');
+const products = (await getCollection('products')).filter((p) => p.data.status === 'active');
+const kinds = [
+  {
+    kind: 'power-supply',
+    title: 'Power adapters',
+    intro: 'For phones on a switch that does not provide power over Ethernet.',
+  },
+  {
+    kind: 'poe-switch',
+    title: 'PoE switches',
+    intro: 'One switch powers every phone through its network cable.',
+  },
+  {
+    kind: 'expansion-module',
+    title: 'Expansion modules',
+    intro: 'Side panels of extra keys for busy desks.',
+  },
+  {
+    kind: 'other',
+    title: 'Dongles and headset adapters',
+    intro: 'Wireless and headset connections for desk phones.',
+  },
+] as const;
+const groups = kinds
+  .map((k) => ({
+    ...k,
+    items: accessories.filter((a) =>
+      k.kind === 'other'
+        ? !['power-supply', 'poe-switch', 'expansion-module'].includes(a.data.kind)
+        : a.data.kind === k.kind,
+    ),
+  }))
+  .filter((g) => g.items.length > 0);
+---
+
+<BaseLayout
+  title="Phone accessories | Midwest VoIP, Fort Wayne"
+  description="Power adapters, PoE switches, expansion modules and headset adapters for business phones, added to your quote only when you choose them."
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Products', href: '/products/ip-phones' },
+    { label: 'Accessories', href: '/products/accessories' },
+  ]}
+>
+  <section class="container section-tight catalog-head">
+    <h1>Accessories for your phones</h1>
+    <p class="lead">Nothing is added to your quote for you. Pick what applies and we confirm it.</p>
+  </section>
+  <div class="container section-tight stack" style="--stack-gap: var(--space-8)">
+    {groups.map((g) => (
+      <section aria-labelledby={`acc-${g.kind}`}>
+        <h2 id={`acc-${g.kind}`}>{g.title}</h2>
+        <p class="text-muted measure">{g.intro}</p>
+        <ul class="addon-rail__list">
+          {g.items.map((a) => {
+            const compatible = products.filter((p) => a.data.compatibleWith.includes(p.id));
+            return (
+              <li class="addon-card">
+                <h3 class="addon-card__title">{a.data.name}</h3>
+                <p class="addon-card__reason">{a.data.reason}</p>
+                {compatible.length > 0 && (
+                  <p class="addon-card__compat">
+                    Works with:{' '}
+                    {compatible.map((p, i) => (
+                      <>
+                        {i > 0 && ', '}
+                        <a href={productHref(p)}>
+                          {p.data.name.replace('Yealink ', '').replace('SIP-', '')}
+                        </a>
+                      </>
+                    ))}
+                  </p>
+                )}
+                <div class="addon-card__foot">
+                  <PriceDisplay
+                    id={`acc-${a.id}`}
+                    mode={a.data.priceDisplay}
+                    price={a.data.price}
+                  />
+                  <AddToQuote client:visible id={a.id} name={a.data.name} kind="accessory" small />
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

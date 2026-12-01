@@ -68,3 +68,50 @@ export function webSite(): object {
 }
 
 export { isToken };
+
+export function faqPage(items: { question: string; answer: string }[]): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((i) => ({
+      '@type': 'Question',
+      name: i.question,
+      acceptedAnswer: { '@type': 'Answer', text: i.answer },
+    })),
+  };
+}
+
+interface ProductLd {
+  id: string;
+  path: string;
+  name: string;
+  brand: string;
+  model: string;
+  description: string;
+  image?: string | undefined;
+  /** Offers are emitted only for an exact, verified price. */
+  price?: number | undefined;
+}
+
+export function productJsonLd(p: ProductLd): object {
+  const data: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: p.name,
+    brand: { '@type': 'Brand', name: p.brand },
+    model: p.model,
+    description: p.description,
+    url: abs(p.path),
+  };
+  if (p.image) data.image = p.image;
+  if (p.price !== undefined) {
+    data.offers = {
+      '@type': 'Offer',
+      price: p.price,
+      priceCurrency: 'USD',
+      url: abs(p.path),
+      availability: 'https://schema.org/InStock',
+    };
+  }
+  return data;
+}

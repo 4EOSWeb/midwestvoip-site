@@ -23,3 +23,24 @@ export function mapsHref(address: {
   );
   return `https://www.google.com/maps/search/?api=1&query=${q}`;
 }
+
+export type TextPart = { text: string; note?: undefined } | { text: string; note: string };
+
+/** Splits copy around {{VERIFY: ...}} tokens so each one can render as a flagged placeholder. */
+export function splitTokens(value: string): TextPart[] {
+  const parts: TextPart[] = [];
+  const re = /\{\{VERIFY:?\s*([^}]*)\}\}/g;
+  let last = 0;
+  for (const m of value.matchAll(re)) {
+    if (m.index > last) parts.push({ text: value.slice(last, m.index) });
+    const note = (m[1] ?? '').trim() || 'value';
+    parts.push({ text: note, note });
+    last = m.index + m[0].length;
+  }
+  if (last < value.length) parts.push({ text: value.slice(last) });
+  return parts;
+}
+
+export function stripTokens(value: string): string {
+  return value.replace(/\s*\{\{VERIFY:?[^}]*\}\}/g, '').trim();
+}

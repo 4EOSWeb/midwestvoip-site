@@ -71,8 +71,14 @@
   .header-inner {
     display: flex;
     align-items: center;
-    gap: var(--space-5);
+    gap: var(--space-3);
     block-size: var(--header-h);
+  }
+
+  @media (min-width: 640px) {
+    .header-inner {
+      gap: var(--space-5);
+    }
   }
 
   .logo {

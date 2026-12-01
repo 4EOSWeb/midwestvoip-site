@@ -1,0 +1,229 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import ProductGallery from '~/components/catalog/ProductGallery.astro';
+import ProductTile from '~/components/catalog/ProductTile.astro';
+import SpecSheet from '~/components/catalog/SpecSheet.astro';
+import AddToQuote from '~/components/islands/AddToQuote';
+import CompareToggle from '~/components/islands/CompareToggle';
+import Icon from '~/components/ui/Icon.astro';
+import PriceDisplay from '~/components/ui/PriceDisplay.astro';
+import Readout from '~/components/ui/Readout.astro';
+import Verify from '~/components/ui/Verify.astro';
+import { site } from '~/config/site';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { accessoriesForProduct } from '~/lib/accessories';
+import {
+  categoryMeta,
+  formatKb,
+  lineKeysLabel,
+  priceFor,
+  productHref,
+  recommendedSort,
+  roleName,
+  screenLabel,
+  wirelessLabel,
+} from '~/lib/products';
+import { productJsonLd } from '~/lib/schema';
+
+export async function getStaticPaths() {
+  const products = (await getCollection('products')).filter((p) => p.data.status === 'active');
+  return products.map((product) => ({
+    params: { category: categoryMeta[product.data.category].path, slug: product.id },
+    props: { product, siblings: products.filter((p) => p.data.category === product.data.category) },
+  }));
+}
+
+const { product, siblings } = Astro.props;
+const { data } = product;
+const meta = categoryMeta[data.category];
+const path = productHref(product);
+const price = priceFor(product);
+const isDesk = data.category === 'desk';
+
+const needs = accessoriesForProduct({
+  id: product.id,
+  roles: data.roles,
+  needsPowerSupplyWithoutPoe: data.needsPowerSupplyWithoutPoe,
+  powerSupplyId: data.powerSupplyId,
+  expansionModuleId: data.expansionModuleId,
+  accessoryIds: data.accessoryIds,
+  attributes: { bluetooth: data.attributes.bluetooth, poe: data.attributes.poe },
+});
+const accessoryEntries = (
+  await Promise.all([...new Set(needs.map((n) => n.id))].map((id) => getEntry('accessories', id)))
+).filter((a) => a !== undefined);
+const reasonFor = (id: string) => needs.find((n) => n.id === id)?.reason ?? '';
+
+const similar = siblings
+  .filter((p) => p.id !== product.id)
+  .map((p) => ({
+    p,
+    score:
+      p.data.roles.filter((r) => data.roles.includes(r)).length * 2 +
+      (p.data.tier === data.tier ? 1 : 0),
+  }))
+  .sort((a, b) => b.score - a.score || recommendedSort(a.p, b.p))
+  .slice(0, 3)
+  .map((s) => s.p);
+
+const firstImage = data.images[0];
+const optimized = firstImage
+  ? await getImage({ src: firstImage.src, width: Math.min(500, firstImage.src.width) })
+  : undefined;
+
+const rows = isDesk
+  ? [
+      { label: 'Screen', value: screenLabel(product) },
+      { label: 'Line keys', value: lineKeysLabel(product) },
+      { label: 'Wireless', value: wirelessLabel(product) },
+    ]
+  : [];
+
+const assurances = [
+  'Set up with your extensions before it ships',
+  'Installed by our Fort Wayne team, if you want it',
+  'Local phone and on-site support',
+];
+const description = `${data.name}: ${data.summary}`.slice(0, 158);
+---
+
+<BaseLayout
+  title={`${data.name} ${meta.label.replace(/s$/, '')} | Midwest VoIP`}
+  description={description}
+  type="product"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Products', href: '/products/ip-phones' },
+    { label: meta.label, href: `/products/${meta.path}` },
+    { label: data.name, href: path },
+  ]}
+  jsonLd={[
+    productJsonLd({
+      id: product.id,
+      path,
+      name: data.name,
+      brand: data.brand,
+      model: data.model,
+      description: data.summary,
+      image: optimized ? new URL(optimized.src, site.url).toString() : undefined,
+      price: price.mode === 'exact' && data.verified ? price.price : undefined,
+    }),
+  ]}
+>
+  <article class="container section-tight product">
+    <div class="grid product__top">
+      <div class="span-7 product__gallery">
+        <ProductGallery product={product} />
+      </div>
+      <div class="span-5 product__buy">
+        <div class="buy-box stack">
+          <p class="buy-box__brand">{data.brand}</p>
+          <h1 class="buy-box__title">{data.name}</h1>
+          <p class="buy-box__summary">{data.summary}</p>
+          <p class="buy-box__for">
+            <strong>Best for:</strong> {data.bestFor}
+          </p>
+          {rows.length > 0 && <Readout rows={rows} label={`${data.name} at a glance`} />}
+          <div class="buy-box__price">
+            <PriceDisplay id={`pdp-${product.id}`} mode={price.mode} price={price.price} />
+          </div>
+          <div class="buy-box__actions">
+            <AddToQuote client:visible id={product.id} name={data.name} stepper variant="primary" />
+            <CompareToggle client:visible id={product.id} name={data.name} />
+          </div>
+          <ul class="assurance" role="list">
+            {assurances.map((a) => (
+              <li>
+                <Icon name="check" />{' '}
+                <Verify note="Confirm each service is offered">
+                  <span>{a}</span>
+                </Verify>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <section class="product__section" aria-labelledby="who-for">
+      <h2 id="who-for">Who it is for</h2>
+      <p class="measure">{data.bestFor}.</p>
+      {isDesk && (
+        <ul class="cluster" role="list">
+          {data.roles.map((r) => (
+            <li>
+              <a class="role-link" href={`/products/ip-phones?role=${r}`}>
+                {roleName(r)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+
+    {accessoryEntries.length > 0 && (
+      <section class="product__section" aria-labelledby="also-need">
+        <h2 id="also-need">What you will also need</h2>
+        <p class="measure text-muted">
+          We never add these for you. Add the ones that apply and we confirm them on your quote.
+        </p>
+        <ul class="needs-list" role="list">
+          {accessoryEntries.map((a) => (
+            <li class="needs-item">
+              <div>
+                <h3 class="needs-item__name">{a.data.name}</h3>
+                <p class="needs-item__reason">{reasonFor(a.id) || a.data.reason}</p>
+              </div>
+              <AddToQuote client:visible id={a.id} name={a.data.name} kind="accessory" small />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="product__section" aria-labelledby="specs-title">
+      <h2 id="specs-title">Specifications</h2>
+      {!data.verified && (
+        <p class="measure text-muted">
+          <Verify note="Specs transcribed from the manufacturer datasheet; confirm before launch">
+            Specifications come from the manufacturer's datasheet.
+          </Verify>
+        </p>
+      )}
+      <SpecSheet product={product} />
+    </section>
+
+    {data.documents.length > 0 && (
+      <section class="product__section" aria-labelledby="docs-title">
+        <h2 id="docs-title">Documents</h2>
+        <ul class="docs-list" role="list">
+          {data.documents.map((d) => (
+            <li>
+              <a class="doc-link" href={d.href}>
+                <Icon name="file-text" />
+                <span>{d.title}</span>
+                <span class="doc-link__meta num">
+                  PDF{d.sizeKb ? `, ${formatKb(d.sizeKb)}` : ''}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {similar.length > 0 && (
+      <section class="product__section" aria-labelledby="similar-title">
+        <h2 id="similar-title">Similar phones</h2>
+        <ul class="similar-grid" role="list">
+          {similar.map((p) => (
+            <li>
+              <ProductTile product={p} bare />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</BaseLayout>

@@ -1,0 +1,67 @@
+---
+import { getEntry } from 'astro:content';
+import SectionHeading from '~/components/ui/SectionHeading.astro';
+import { tierTrio } from '~/config/catalog';
+import { lineKeysLabel, productHref, screenLabel } from '~/lib/products';
+import Readout from '~/components/ui/Readout.astro';
+import ProductImage from './ProductImage.astro';
+
+interface Props {
+  heading?: string;
+  intro?: string;
+  headingLevel?: 2 | 3;
+}
+
+const {
+  heading = 'Good, better, best',
+  intro = 'Three phones cover most offices. Pick the one that matches how busy the desk is.',
+  headingLevel = 2,
+} = Astro.props;
+
+const entries = await Promise.all(
+  (['good', 'better', 'best'] as const).map(async (tier) => ({
+    tier,
+    product: await getEntry('products', tierTrio.value[tier]),
+  })),
+);
+const labels = { good: 'Good', better: 'Better', best: 'Best' } as const;
+const blurb = {
+  good: 'For a desk that takes a few calls a day.',
+  better: 'For a busy desk with a color screen.',
+  best: 'For the desk that never stops ringing.',
+} as const;
+---
+
+<section class="tier-trio" aria-labelledby="tier-trio-title">
+  <SectionHeading id="tier-trio-title" title={heading} intro={intro} level={headingLevel} />
+  <ol class="tier-trio__list">
+    {entries.map(
+      ({ tier, product }) =>
+        product && (
+          <li class="tier-card" data-tier={tier}>
+            <p class="tier-card__label">{labels[tier]}</p>
+            <a
+              class="tier-card__media"
+              href={productHref(product)}
+              tabindex="-1"
+              aria-hidden="true"
+            >
+              <ProductImage product={product} />
+            </a>
+            <h3 class="tier-card__title">
+              <a href={productHref(product)}>{product.data.name}</a>
+            </h3>
+            <p class="tier-card__blurb">{blurb[tier]}</p>
+            <Readout
+              rows={[
+                { label: 'Screen', value: screenLabel(product) },
+                { label: 'Line keys', value: lineKeysLabel(product) },
+              ]}
+              layout="stacked"
+              label={`${product.data.name} at a glance`}
+            />
+          </li>
+        ),
+    )}
+  </ol>
+</section>

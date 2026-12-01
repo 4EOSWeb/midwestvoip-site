@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import AddToQuote from '~/components/islands/AddToQuote';
+import LinkButton from '~/components/ui/LinkButton.astro';
+import PriceDisplay from '~/components/ui/PriceDisplay.astro';
+import SectionHeading from '~/components/ui/SectionHeading.astro';
+
+interface Props {
+  ids: string[];
+  heading?: string;
+  intro?: string;
+}
+
+const {
+  ids,
+  heading = 'Things that go with your phones',
+  intro = 'Nothing here is added for you. Add what you need and we confirm it on your quote.',
+} = Astro.props;
+const all = await getCollection('accessories');
+const items = ids.map((id) => all.find((a) => a.id === id)).filter((a) => a !== undefined);
+---
+
+<section class="addon-rail" aria-labelledby="addon-rail-title">
+  <SectionHeading id="addon-rail-title" title={heading} intro={intro} />
+  <ul class="addon-rail__list">
+    {items.map((a) => (
+      <li class="addon-card">
+        <h3 class="addon-card__title">{a.data.name}</h3>
+        <p class="addon-card__reason">{a.data.reason}</p>
+        <div class="addon-card__foot">
+          <PriceDisplay id={`addon-${a.id}`} mode={a.data.priceDisplay} price={a.data.price} />
+          <AddToQuote client:visible id={a.id} name={a.data.name} kind="accessory" small />
+        </div>
+      </li>
+    ))}
+  </ul>
+  <p>
+    <LinkButton href="/products/accessories" variant="text">
+      See all accessories
+    </LinkButton>
+  </p>
+</section>

@@ -1,0 +1,39 @@
+---
+import Disclosure from '~/components/ui/Disclosure.astro';
+import SectionHeading from '~/components/ui/SectionHeading.astro';
+import FactText from '~/components/ui/FactText.astro';
+import Verify from '~/components/ui/Verify.astro';
+import type { getFaqs } from '~/lib/faqs';
+
+interface Props {
+  faqs: Awaited<ReturnType<typeof getFaqs>>;
+  title?: string;
+  intro?: string;
+  id?: string;
+}
+
+const { faqs, title = 'Questions people ask', intro, id = 'faq' } = Astro.props;
+---
+
+{faqs.length > 0 && (
+  <section class="faq-list" aria-labelledby={`${id}-title`}>
+    <SectionHeading id={`${id}-title`} title={title} intro={intro} />
+    <div class="faq-list__items">
+      {faqs.map((f) => (
+        <Disclosure title={f.data.question}>
+          {f.data.verified ? (
+            <p>
+              <FactText value={f.data.answer} />
+            </p>
+          ) : (
+            <p>
+              <Verify note="Answer drafted from the brief; confirm before launch">
+                <FactText value={f.data.answer} />
+              </Verify>
+            </p>
+          )}
+        </Disclosure>
+      ))}
+    </div>
+  </section>
+)}

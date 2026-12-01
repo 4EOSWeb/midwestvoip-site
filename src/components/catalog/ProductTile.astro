@@ -1,0 +1,70 @@
+---
+import AddToQuote from '~/components/islands/AddToQuote';
+import CompareToggle from '~/components/islands/CompareToggle';
+import PriceDisplay from '~/components/ui/PriceDisplay.astro';
+import Readout from '~/components/ui/Readout.astro';
+import {
+  lineKeysLabel,
+  priceFor,
+  productHref,
+  screenLabel,
+  wirelessLabel,
+  type Product,
+} from '~/lib/products';
+import ProductImage from './ProductImage.astro';
+
+interface Props {
+  product: Product;
+  featured?: boolean;
+  loading?: 'eager' | 'lazy';
+  /** Hides add and compare buttons, for tiles inside other components. */
+  bare?: boolean;
+}
+
+const { product, featured = false, loading = 'lazy', bare = false } = Astro.props;
+const { data } = product;
+const price = priceFor(product);
+const rows =
+  data.category === 'desk'
+    ? [
+        { label: 'Screen', value: screenLabel(product) },
+        { label: 'Line keys', value: lineKeysLabel(product) },
+        { label: 'Wireless', value: wirelessLabel(product) },
+      ]
+    : [];
+const href = productHref(product);
+---
+
+<article
+  class="tile"
+  data-featured={featured ? 'true' : undefined}
+  style={`view-transition-name: product-${product.id}`}
+>
+  <a class="tile__media" href={href} tabindex="-1" aria-hidden="true">
+    <ProductImage product={product} loading={loading} />
+  </a>
+  <div class="tile__body">
+    {data.mostChosen && <p class="tile__flag">Most chosen</p>}
+    <h3 class="tile__title">
+      <a href={href}>{data.name}</a>
+    </h3>
+    <p class="tile__for">{data.bestFor}</p>
+    {rows.length > 0 && (
+      <Readout
+        rows={rows}
+        layout="stacked"
+        class="tile__readout"
+        label={`${data.name} at a glance`}
+      />
+    )}
+    <div class="tile__foot">
+      <PriceDisplay id={`tile-${product.id}`} mode={price.mode} price={price.price} />
+      {!bare && (
+        <div class="tile__actions">
+          <AddToQuote client:visible id={product.id} name={data.name} small />
+          <CompareToggle client:visible id={product.id} name={data.name} />
+        </div>
+      )}
+    </div>
+  </div>
+</article>

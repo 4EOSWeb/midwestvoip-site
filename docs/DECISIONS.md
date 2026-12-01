@@ -76,3 +76,15 @@ _(Filled during Phase 10.)_
 - D15: `/dev/kitchen-sink` is generated only when `ALLOW_PLACEHOLDERS=true` at build time (`getStaticPaths` returns no paths otherwise), so production builds return 404 for it.
 - D16: Mega-menu panels sit inside their key's list item, directly after the button, so Tab moves from a key into its panel. Keys render as plain links until JavaScript replaces them with disclosure buttons.
 - D17: Roles whose catalog has no products (cordless, and conference if empty) link to `/phone-finder?r=<role>` instead of a missing page.
+
+### D18: Build format `directory`
+
+`build.format: 'file'` wrote `products/ip-phones.html` next to a `products/ip-phones/` folder holding the product pages. The Node adapter's static handler treats a path that is a directory as `<path>/index.html`, so `/products/ip-phones` returned 404. With `format: 'directory'` every page is `<path>/index.html` and `trailingSlash: 'never'` still serves and canonicalizes the slash-less URL.
+
+## Phase 4 notes
+
+- D19: The "good, better, best" trio is configured in `src/config/catalog.ts` (T42S, T46S, T48S) and flagged for verification, because several phones carry each tier tag in the data.
+- D20: The catalog filter engine is a pure module (`src/lib/catalog-filters.ts`) with unit tests. Roles, screen and line keys combine with OR inside a group; "Features" combines with AND. Groups with fewer than two options present in the data (for example Brand today) are hidden.
+- D21: Product pages exist only for categories that have active products, so cordless, headset, paging and network pages are not generated until products are added. Navigation already hides those links.
+- D22: Product photos are 250 px legacy images, so they display at natural size on a plinth. Higher-resolution photos, spin frames and 3D models are not faked; the gallery shows thumbnails, and the 360 and 3D hooks are omitted until the data exists.
+- D23: The accessory rules from the brief (section 16.3.3) live in `src/lib/accessories.ts` and only ever suggest. Nothing is added to a quote automatically.

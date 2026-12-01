@@ -1,0 +1,27 @@
+---
+interface Props {
+  platforms?: readonly string[];
+}
+
+const labels: Record<string, string> = {
+  'midwest-hosted': 'Midwest VoIP hosted phones',
+  'on-premise-pbx': 'On-premise phone systems',
+  'microsoft-teams': 'Microsoft Teams',
+  'zoom-phone': 'Zoom Phone',
+  'generic-sip': 'Standard SIP providers',
+};
+const { platforms: list = [] } = Astro.props;
+---
+
+{list.length > 0 && (
+  <section class="works-with" aria-labelledby="works-with-title">
+    <h2 id="works-with-title" class="works-with__title">
+      Works with
+    </h2>
+    <ul class="cluster">
+      {list.map((p) => (
+        <li class="works-with__item">{labels[p] ?? p}</li>
+      ))}
+    </ul>
+  </section>
+)}

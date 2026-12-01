@@ -1,0 +1,170 @@
+---
+import { getCollection } from 'astro:content';
+import AddOnRail from '~/components/catalog/AddOnRail.astro';
+import ProductTile from '~/components/catalog/ProductTile.astro';
+import TierTrio from '~/components/catalog/TierTrio.astro';
+import WorksWithBand from '~/components/catalog/WorksWithBand.astro';
+import CatalogFilters from '~/components/islands/CatalogFilters';
+import FaqList from '~/components/sections/FaqList.astro';
+import LinkButton from '~/components/ui/LinkButton.astro';
+import { roles } from '~/config/nav';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { usableFacets } from '~/lib/catalog-filters';
+import { getFaqs } from '~/lib/faqs';
+import {
+  categoryMeta,
+  deskFacets,
+  productHref,
+  recommendedSort,
+  toCatalogItems,
+  type Category,
+} from '~/lib/products';
+import { faqPage } from '~/lib/schema';
+import { stripTokens } from '~/lib/facts';
+
+export async function getStaticPaths() {
+  const products = (await getCollection('products')).filter((p) => p.data.status === 'active');
+  const categories = [...new Set(products.map((p) => p.data.category))] as Category[];
+  return categories.map((category) => ({
+    params: { category: categoryMeta[category].path },
+    props: {
+      category,
+      products: products.filter((p) => p.data.category === category).sort(recommendedSort),
+    },
+  }));
+}
+
+const { category, products } = Astro.props;
+const meta = categoryMeta[category];
+const isDesk = category === 'desk';
+const items = toCatalogItems(products);
+const facets = isDesk ? usableFacets(deskFacets(products), items) : [];
+const faqs = await getFaqs('phones');
+const platformList = [...new Set(products.flatMap((p) => p.data.platforms))];
+const noun = isDesk ? 'phones' : meta.label.toLowerCase();
+const nounSingular = isDesk ? 'phone' : meta.label.toLowerCase();
+const addOns = isDesk
+  ? ['poe-switch', 'yealink-exp40', 'yealink-bt40', 'yealink-wf40']
+  : ['poe-switch'];
+const roleGroups = roles
+  .map((r) => ({ role: r, items: products.filter((p) => p.data.roles.includes(r.id as never)) }))
+  .filter((g) => g.items.length > 0);
+const featuredId = products.find((p) => p.data.featured)?.id;
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  jsonLd={
+    isDesk
+      ? [
+          faqPage(
+            faqs.map((f) => ({ question: f.data.question, answer: stripTokens(f.data.answer) })),
+          ),
+        ]
+      : []
+  }
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Products', href: '/products/ip-phones' },
+    { label: meta.label, href: `/products/${meta.path}` },
+  ]}
+>
+  <section class="container section-tight catalog-head">
+    <h1>{meta.h1}</h1>
+    <p class="lead">{meta.lead}</p>
+    {isDesk && (
+      <p class="cluster">
+        <LinkButton href="/phone-finder" icon="sparkles">
+          Use the phone finder
+        </LinkButton>
+        <LinkButton href="/compare" variant="text">
+          Compare phones
+        </LinkButton>
+      </p>
+    )}
+  </section>
+
+  <section class="container catalog" aria-label={`${meta.label} catalog`}>
+    {facets.length > 0 && (
+      <CatalogFilters
+        client:only="preact"
+        facets={facets}
+        items={items}
+        noun={noun}
+        nounSingular={nounSingular}
+        chipFacet="role"
+        gridId="catalog-grid"
+      >
+        <div slot="fallback" class="catalog-skeleton" aria-hidden="true"></div>
+      </CatalogFilters>
+    )}
+    <ul class="catalog-grid" id="catalog-grid" role="list">
+      {products.map((p, i) => (
+        <>
+          <li
+            class="catalog-cell"
+            data-product-id={p.id}
+            data-span={p.id === featuredId ? '2' : undefined}
+          >
+            <ProductTile
+              product={p}
+              featured={p.id === featuredId}
+              loading={i < 4 ? 'eager' : 'lazy'}
+            />
+          </li>
+          {isDesk && i === 3 && (
+            <li class="catalog-cell finder-inset" data-finder-inset>
+              <div class="finder-inset__box on-ink">
+                <h2 class="finder-inset__title">Not sure which one?</h2>
+                <p>Answer four questions and we will point you to the right phone for the desk.</p>
+                <LinkButton href="/phone-finder" variant="secondary">
+                  Find my phone
+                </LinkButton>
+              </div>
+            </li>
+          )}
+        </>
+      ))}
+    </ul>
+    <noscript>
+      <nav class="catalog-noscript" aria-label="Browse phones by who uses them">
+        <h2>Browse by who uses the phone</h2>
+        {roleGroups.map((g) => (
+          <section>
+            <h3>{g.role.label}</h3>
+            <ul>
+              {g.items.map((p) => (
+                <li>
+                  <a href={productHref(p)}>{p.data.name}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </nav>
+    </noscript>
+  </section>
+
+  {isDesk && (
+    <section class="container section">
+      <TierTrio />
+    </section>
+  )}
+
+  <section class="container section-tight">
+    <AddOnRail ids={addOns} />
+  </section>
+
+  {platformList.length > 0 && (
+    <section class="container section-tight">
+      <WorksWithBand platforms={platformList} />
+    </section>
+  )}
+
+  {isDesk && (
+    <section class="container section">
+      <FaqList faqs={faqs} title="Questions about phones" id="phones-faq" />
+    </section>
+  )}
+</BaseLayout>

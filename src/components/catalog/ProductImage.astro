@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import PhotoNeeded from '~/components/ui/PhotoNeeded.astro';
+import type { Product } from '~/lib/products';
+
+interface Props {
+  product: Product;
+  index?: number;
+  loading?: 'eager' | 'lazy';
+  class?: string;
+  /** Width the image is displayed at, in CSS pixels. */
+  width?: number;
+}
+
+const { product, index = 0, loading = 'lazy', class: className, width = 250 } = Astro.props;
+const img = product.data.images[index];
+---
+
+{img ? (
+  <Image
+    src={img.src}
+    alt={img.alt}
+    width={Math.min(width, img.src.width)}
+    height={Math.round((Math.min(width, img.src.width) * img.src.height) / img.src.width)}
+    loading={loading}
+    decoding="async"
+    class:list={['product-img', className]}
+  />
+) : (
+  <PhotoNeeded subject={`${product.data.name} product photo`} ratio="1/1" class={className} />
+)}

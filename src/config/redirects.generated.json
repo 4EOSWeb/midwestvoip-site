@@ -122,5 +122,9 @@
   "/images/products/phones/Yealink-T57W-Datasheet.pdf": {
     "status": 301,
     "destination": "/docs/yealink-t57w-datasheet.pdf"
+  },
+  "/products": {
+    "status": 301,
+    "destination": "/products/ip-phones"
   }
 }

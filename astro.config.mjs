@@ -17,7 +17,7 @@ export default defineConfig({
   adapter: node({ mode: 'standalone' }),
   trailingSlash: 'never',
   redirects,
-  build: { format: 'file' },
+  build: { format: 'directory' },
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   integrations: [
     preact({ compat: false }),

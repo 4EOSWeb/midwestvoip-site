@@ -1,0 +1,65 @@
+---
+import type { Product } from '~/lib/products';
+import ProductImage from './ProductImage.astro';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const images = product.data.images;
+---
+
+<product-gallery class="gallery" style={`view-transition-name: product-${product.id}`}>
+  <div class="gallery__stage">
+    {images.length === 0 && <ProductImage product={product} loading="eager" class="gallery__img" />}
+    {images.map((_, i) => (
+      <div class="gallery__slide" data-slide={i} hidden={i !== 0}>
+        <ProductImage
+          product={product}
+          index={i}
+          loading={i === 0 ? 'eager' : 'lazy'}
+          width={500}
+          class="gallery__img"
+        />
+      </div>
+    ))}
+  </div>
+  {images.length > 1 && (
+    <ul class="gallery__thumbs" aria-label={`${product.data.name} photos`}>
+      {images.map((img, i) => (
+        <li>
+          <button
+            type="button"
+            class="gallery__thumb"
+            data-thumb={i}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+          >
+            <span class="visually-hidden">
+              Show photo {i + 1}: {img.alt}
+            </span>
+            <ProductImage product={product} index={i} width={96} />
+          </button>
+        </li>
+      ))}
+    </ul>
+  )}
+  {images[0]?.credit && <p class="gallery__credit visually-hidden">{images[0].credit}</p>}
+</product-gallery>
+
+<script>
+  class ProductGallery extends HTMLElement {
+    connectedCallback() {
+      const slides = [...this.querySelectorAll<HTMLElement>('[data-slide]')];
+      const thumbs = [...this.querySelectorAll<HTMLButtonElement>('[data-thumb]')];
+      thumbs.forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+          slides.forEach((s, j) => (s.hidden = j !== i));
+          thumbs.forEach((t, j) => t.setAttribute('aria-pressed', String(j === i)));
+        });
+      });
+    }
+  }
+  if (!customElements.get('product-gallery'))
+    customElements.define('product-gallery', ProductGallery);
+</script>

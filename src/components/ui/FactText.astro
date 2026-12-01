@@ -1,0 +1,12 @@
+---
+import Verify from './Verify.astro';
+import { splitTokens } from '~/lib/facts';
+
+interface Props {
+  value: string;
+}
+
+const parts = splitTokens(Astro.props.value);
+---
+
+{parts.map((p) => (p.note ? <Verify note={p.note}>{p.text}</Verify> : p.text))}
