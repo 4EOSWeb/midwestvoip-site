@@ -1,0 +1,32 @@
+old,new,status,note
+/about/156-company-at-a-glance,/about,301,"Legacy 'Company at a glance' article folded into About"
+/about/155-go-mobile-with-leading-android-and-ios-voip-apps,/phone-systems/mobile-and-desktop-apps,301,"Legacy article about 3CX mobile apps"
+/contacts,/contact,301,"Legacy contact page (Google map plus form)"
+/request-a-quote,/quote,301,"Legacy quote form"
+/privacy-policy,/privacy,301,"Legacy page was empty; legal text needs review"
+/products/pbx-software,/phone-systems/on-premise,301,"Legacy 3CX PBX software page"
+/products/conference-phones/168-cp-960-ip-conference-phone,/products/conference-phones/yealink-cp960,301,"Legacy article page for the CP960"
+/products/conference-phones/169-cp930w-ip-conference-phone,/products/conference-phones/yealink-cp930w,301,"Legacy article page for the CP930W"
+/65-web-conferencing-and-phone-savings/144-slash-your-phone-bill-and-communication-costs,/phone-systems,301,"Legacy article body is unrelated template text; dropped"
+/65-web-conferencing-and-phone-savings/145-never-miss-a-call-android-ios-apps,/phone-systems/mobile-and-desktop-apps,301,"Legacy article body is unrelated template text; dropped"
+/65-web-conferencing-and-phone-savings/146-webrtc-web-conferencing,/phone-systems,301,"Legacy article body is unrelated template text; dropped"
+/65-web-conferencing-and-phone-savings/147-status-chat-click2call-crm-integration,/phone-systems,301,"Legacy article body is unrelated template text; dropped"
+/149-your-communications-anywhere-you-have-internet,/products/ip-phones,301,"Legacy article about Yealink phones"
+/150-mobile-communications-has-never-been-easier-with-voip,/phone-systems/mobile-and-desktop-apps,301,"Legacy article body is unrelated template text; dropped"
+/images/products/phones/SIP-VP-T49G-Datasheet.pdf,/docs/yealink-vp-t49g-datasheet.pdf,301,Datasheet moved
+/images/products/phones/SIP-VP-T49G-Flyer.pdf,/docs/sip-vp-t49g-flyer.pdf,301,Flyer moved
+/images/products/phones/T40G-Datasheet.pdf,/docs/yealink-t40g-datasheet.pdf,301,Datasheet moved
+/images/products/phones/T40P-Datasheet.pdf,/docs/yealink-t40p-datasheet.pdf,301,Datasheet moved
+/images/products/phones/T41P-Datasheet.pdf,/docs/yealink-t41p-datasheet.pdf,301,Datasheet moved
+/images/products/phones/T41S-Datasheet.pdf,/docs/yealink-t41s-datasheet.pdf,301,Datasheet moved
+/images/products/phones/T42G-Datasheet.pdf,/docs/yealink-t42g-datasheet.pdf,301,Datasheet moved
+/images/products/phones/T42S-Datasheet.pdf,/docs/yealink-t42s-datasheet.pdf,301,Datasheet moved
+/images/products/phones/T46G-Datasheet.pdf,/docs/yealink-t46g-datasheet.pdf,301,Datasheet moved
+/images/products/phones/T46S-Datasheet.pdf,/docs/yealink-t46s-datasheet.pdf,301,Datasheet moved
+/images/products/phones/T48G-Datasheet.pdf,/docs/yealink-t48g-datasheet.pdf,301,Datasheet moved
+/images/products/phones/T48S-Datasheet.pdf,/docs/yealink-t48s-datasheet.pdf,301,Datasheet moved
+/images/products/phones/T4S-Series-Flyer.pdf,/docs/t4s-series-flyer.pdf,301,Flyer moved
+/images/products/phones/T5-Business-Phone-Series-Flyer1.pdf,/docs/t5-business-phone-series-flyer.pdf,301,Flyer moved
+/images/products/phones/Yealink-T53W-Datasheet.pdf,/docs/yealink-t53w-datasheet.pdf,301,Datasheet moved
+/images/products/phones/Yealink-T54W-Datasheet.pdf,/docs/yealink-t54w-datasheet.pdf,301,Datasheet moved
+/images/products/phones/Yealink-T57W-Datasheet.pdf,/docs/yealink-t57w-datasheet.pdf,301,Datasheet moved

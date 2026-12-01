@@ -1,0 +1,10 @@
+---
+description: Midwest VoIP site - project context and working agreement
+alwaysApply: true
+---
+- Project: new website for Midwest VoIP (business phones, Fort Wayne, Indiana). The full brief is BUILD_PROMPT.md; read the relevant section before changing anything.
+- Stack: Astro (static-first, Node adapter), TypeScript strict, Preact islands, nanostores, modern CSS with tokens, GSAP only for the home scene, Three.js only for the hero 3D upgrade.
+- Work in the phases of BUILD_PROMPT.md section 24. Stop at each gate with the phase report.
+- After any UI change, look at the rendered page at 375, 768, 1024 and 1440 px and fix problems before reporting.
+- Log every new dependency and every deviation from the brief in docs/DECISIONS.md.
+- Run npm run check and npm run test before saying something is done.

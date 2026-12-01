@@ -1,0 +1,8 @@
+---
+description: Never invent facts; use VERIFY placeholders
+alwaysApply: true
+---
+- Never invent prices, specs, hours, response times, guarantees, statistics, testimonials, client names or logos, certifications, team details, 911 capabilities or legal text.
+- Unknown facts: {{VERIFY: what is needed}} in content, <Verify note="..."> in components, verified: false for third-party-sourced config values, <PhotoNeeded subject="..."> for missing photos.
+- Testimonials need approved: true, a permission date and a source. Without them, omit the section.
+- Production builds fail while any placeholder remains (npm run verify:strict).

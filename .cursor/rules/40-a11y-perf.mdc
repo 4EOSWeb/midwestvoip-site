@@ -1,0 +1,8 @@
+---
+description: Accessibility and performance bars
+alwaysApply: true
+---
+- WCAG 2.2 AA: contrast 4.5:1 for text and 3:1 for large text and UI; visible focus; full keyboard support; Esc closes overlays and returns focus; targets at least 24 px (44 px for primary touch); visible labels on every field; errors next to fields and announced; live regions for dynamic updates; reduced-motion support; never color alone.
+- Sticky UI never covers the focused element (scroll-padding).
+- Budgets: LCP 2.5 s or less, INP 200 ms or less, CLS 0.1 or less, JavaScript 90 KB gzip or less on first load, CSS 45 KB gzip or less. Images always have width and height. No third-party scripts on first load.
+- Islands hydrate with the laziest directive that works (client:visible by default).

@@ -1,0 +1,12 @@
+---
+description: Line Status design system rules
+globs: src/**/*.{astro,css,tsx,ts}
+alwaysApply: false
+---
+- Use semantic tokens from src/styles/tokens.css only. No raw colors, no off-scale spacing (multiples of 4 from the scale), no new radii or shadows.
+- Fonts: Big Shoulders Display for display, Atkinson Hyperlegible Next for text. Never one family for both. Never Inter, Roboto, Arial, Open Sans, Poppins, Montserrat or Space Grotesk as display.
+- Amber (--action) is a fill for the single primary action per viewport and for "ringing" states; never text on paper. Green = available/open/ready. Red = busy/error/closed. Always pair color with text or an icon.
+- Paper surfaces for reading; ink surfaces for the hero scene, the closing call panel and the footer.
+- Left-aligned, asymmetric layouts (7/5, 5/7, 8/4). Break symmetry at least once per page. Each page type keeps its own macrostructure (BUILD_PROMPT.md section 15).
+- Readouts (LCD-style panels with tabular numerals, not monospace) for specs and live information.
+- Sentence case everywhere. No eyebrow labels. No all caps.

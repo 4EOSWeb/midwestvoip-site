@@ -1,0 +1,16 @@
+dist
+.astro
+node_modules
+legacy
+docs
+BUILD_PROMPT.md
+PRODUCT.md
+DESIGN.md
+README.md
+package-lock.json
+public
+src/content
+.lighthouseci
+playwright-report
+test-results
+*.mdx

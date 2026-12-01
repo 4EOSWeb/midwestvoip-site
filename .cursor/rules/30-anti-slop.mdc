@@ -1,0 +1,6 @@
+---
+description: Banned AI-template patterns
+alwaysApply: true
+---
+Never produce: purple, blue or pink gradients or any gradient background, button or text; glassmorphism or backdrop blur; pure black or untinted gray; gray text on color; cream-and-terracotta or near-black-and-acid-green palettes; centered-everything layouts; the same hero, three cards, call to action and footer on every page; identical rounded cards with the same soft shadow; cards inside cards; icon tiles above headings; the generic nav (logo left, centered links, pill button right); two filled buttons side by side; a big-number stats hero; 01/02/03 markers on non-sequences; one accented word in a headline; tracked-out capital labels; an arrow on every link; emoji icons; fade-up on every section; hover effects on everything; bounce or elastic easing; scroll-jacking; autoplay video; rotating carousels; fake testimonials, logos or statistics; lorem ipsum; the banned words in BUILD_PROMPT.md section 5.3.
+Run npm run lint:slop and npm run lint:copy before finishing any UI task.

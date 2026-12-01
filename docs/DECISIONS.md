@@ -1,0 +1,68 @@
+# Decisions, dependencies and deviations
+
+## Facts that differ from the brief (section 2)
+
+Legacy crawl, 2026-12-01.
+
+| Fact | Brief says | Legacy site shows | What we did |
+|---|---|---|---|
+| Main phone | (260) 203-9875, VERIFY (directories) | "Call Us Today: 260-203-9875" on the home page | Marked verified. Same number as the brief. |
+| Street address | 9809 Dawsons Creek Blvd, VERIFY | Not published; the contact page map is centered on 41.173371, -85.146892 | Address stays `verified: false`. Coordinates stored as a VERIFY item. |
+| Hosted phone service | Likely; unknown | Legacy PBX page is about 3CX: self-hosted on-premise or in the customer's own cloud account | Hosted service stays VERIFY. We do not claim a Midwest-run cloud. 3CX is recorded as a VERIFY item. |
+| Brands | Unknown | Yealink only (14 desk phones, 2 conference phones) | Catalog is Yealink. Other categories are not built (D5). |
+| Experience claim | None | "Combined 100 years" of networking experience on the team | Kept as a VERIFY item on About. Not used elsewhere. |
+| Prices | Unknown | None shown | Every price shows "Priced with your quote" (D2). |
+| Hours, email addresses, remote support link | Unknown | None shown | VERIFY. |
+| Founded 2014, legal name, family of companies | VERIFY | Not on the legacy site | VERIFY. |
+| Product photos | Unknown | 3 of 14 appear to show the wrong model (T53W, T54W, T46G) | Left out; those products show a photo-needed placeholder. |
+
+## Dependencies
+
+| Package | Reason |
+|---|---|
+| `astro`, `@astrojs/node`, `@astrojs/preact`, `@astrojs/sitemap`, `@astrojs/mdx` | Framework, standalone server, islands, sitemap, MDX for services and guides (brief section 6) |
+| `preact` | Island runtime |
+| `nanostores`, `@nanostores/persistent`, `@nanostores/preact` | Shared quote and compare state in `localStorage` |
+| `astro-icon`, `@iconify-json/lucide` | Inline SVG icons at build time |
+| `gsap` | Line-key scene scroll scrub (home page only, dynamic import) |
+| `three` | Optional 3D hero upgrade (dynamic import, capable devices only) |
+| `nodemailer` | `smtp` mail provider (loaded only when `MAIL_PROVIDER=smtp`) |
+| `@fontsource-variable/big-shoulders-display`, `@fontsource-variable/atkinson-hyperlegible-next` | Source of the self-hosted, subset font files |
+| `typescript`, `@astrojs/check`, `@types/*` | Strict types |
+| `eslint@9`, `@eslint/js`, `typescript-eslint`, `eslint-plugin-astro@1`, `eslint-plugin-jsx-a11y`, `globals`, `prettier`, `prettier-plugin-astro` | Linting and formatting. ESLint is pinned to 9 because `eslint-plugin-jsx-a11y` does not yet support ESLint 10. |
+| `vitest` | Unit tests |
+| `@playwright/test`, `@axe-core/playwright` | End-to-end and accessibility tests |
+| `@lhci/cli` | Lighthouse CI |
+| `culori` | Contrast checks and hex equivalents from OKLCH tokens (dev only) |
+| `satori`, `@resvg/resvg-js` | Open Graph images at build time (dev only) |
+| `cheerio` | Legacy crawler HTML parsing (dev only) |
+
+## Decisions D1 to D13
+
+| ID | Decision | Outcome so far |
+|---|---|---|
+| D1 | Hosting | Docker build ready for SafeHouse DataCenter (default). Open. |
+| D2 | Price visibility | "Priced with your quote" everywhere (default). Recommend at least "From" prices. Open. |
+| D3 | Form delivery | `log` in development, Graph in production, confirmation email off, Turnstile off. Open. |
+| D4 | Analytics | None (default). Open. |
+| D5 | Catalog scope | Yealink desk phones and conference phones from the legacy import. Cordless, headsets, paging and network categories are not built. Open. |
+| D6 | Phone system offers | On-premise confirmed. Hosted, Microsoft Teams support and 3CX as the platform are VERIFY. Open. |
+| D7 | Hero 3D | 2.5D hero only (default). The `Phone3D` upgrade is built with a hand-built procedural model (brief 16.7 option 3) behind capability checks. Open. |
+| D8 | Photography | `PhotoNeeded` placeholders. Open. |
+| D9 | Testimonials and logos | None shown. Open. |
+| D10 | Brand | Line Status palette and fonts. The legacy logo is 125 x 65 px, so an interim text wordmark is used until a vector logo arrives. No three-rivers motif. Open. |
+| D11 | Support links | VERIFY. Open. |
+| D12 | Domain and email | `www` canonical. Sender and recipient addresses are VERIFY. Open. |
+| D13 | Legal | Privacy, terms and 911 language are VERIFY with counsel. Open. |
+
+## Deviations from the brief
+
+| Deviation | Why |
+|---|---|
+| ESLint 9, not 10 | `eslint-plugin-jsx-a11y` peer range stops at ESLint 9. |
+| Draft tier assignments (good, better, best) and the home tier trio (T42S, T46S, T48S) are our proposal | The brief says to VERIFY which three models. The trio is the cheapest-looking pick in each class, not a Midwest VoIP recommendation. |
+| Product `verified: false` on all 16 products | Specs come from Yealink datasheets, not from Midwest VoIP. Production builds fail until Sales confirms them. |
+
+## Design review log
+
+_(Filled during Phase 10.)_

@@ -1,0 +1,40 @@
+{
+  "name": "Yealink CP960",
+  "brand": "Yealink",
+  "model": "CP960",
+  "category": "conference",
+  "featured": false,
+  "mostChosen": false,
+  "bestFor": "Mid-size and large meeting rooms",
+  "summary": "Yealink describes the CP960 as an enterprise-grade conference phone for mid-size and large meeting rooms.",
+  "roles": [
+    "conference"
+  ],
+  "platforms": [],
+  "attributes": {},
+  "specs": [
+    {
+      "group": "Display",
+      "label": "Screen",
+      "value": "{{VERIFY: screen size and type}}"
+    },
+    {
+      "group": "Audio",
+      "label": "Pickup range",
+      "value": "{{VERIFY: microphone pickup range}}"
+    },
+    {
+      "group": "Connectivity",
+      "label": "Ethernet",
+      "value": "{{VERIFY: ports}}"
+    }
+  ],
+  "priceDisplay": "quote",
+  "needsPowerSupplyWithoutPoe": false,
+  "accessoryIds": [],
+  "images": [],
+  "documents": [],
+  "legacyUrl": "/products/conference-phones",
+  "status": "active",
+  "verified": false
+}

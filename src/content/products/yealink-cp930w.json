@@ -1,0 +1,42 @@
+{
+  "name": "Yealink CP930W",
+  "brand": "Yealink",
+  "model": "CP930W",
+  "category": "conference",
+  "featured": false,
+  "mostChosen": false,
+  "bestFor": "Small meeting rooms that want a wireless speakerphone",
+  "summary": "Yealink describes the CP930W as its first wireless DECT conference phone.",
+  "roles": [
+    "conference"
+  ],
+  "platforms": [],
+  "attributes": {
+    "dect": true
+  },
+  "specs": [
+    {
+      "group": "Display",
+      "label": "Screen",
+      "value": "{{VERIFY: screen size and type}}"
+    },
+    {
+      "group": "Audio",
+      "label": "Pickup range",
+      "value": "{{VERIFY: microphone pickup range}}"
+    },
+    {
+      "group": "Connectivity",
+      "label": "Wireless",
+      "value": "DECT"
+    }
+  ],
+  "priceDisplay": "quote",
+  "needsPowerSupplyWithoutPoe": false,
+  "accessoryIds": [],
+  "images": [],
+  "documents": [],
+  "legacyUrl": "/products/conference-phones",
+  "status": "active",
+  "verified": false
+}

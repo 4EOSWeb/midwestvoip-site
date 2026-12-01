@@ -1,0 +1,108 @@
+{
+  "name": "Yealink SIP-T54W",
+  "brand": "Yealink",
+  "model": "SIP-T54W",
+  "category": "desk",
+  "tier": "better",
+  "featured": false,
+  "mostChosen": false,
+  "bestFor": "Managers who live on a headset",
+  "summary": "A ten-key IP phone with an adjustable 4.3-inch color screen, built-in Wi-Fi and Bluetooth, and support for three expansion modules.",
+  "roles": [
+    "manager",
+    "office",
+    "front-desk"
+  ],
+  "platforms": [],
+  "attributes": {
+    "lineKeys": 10,
+    "sipAccounts": 16,
+    "display": "color",
+    "displaySizeIn": 4.3,
+    "wifi": true,
+    "bluetooth": true,
+    "usbHeadset": true,
+    "gigabit": true,
+    "headsetJack": true,
+    "poe": true,
+    "expansionModule": true,
+    "hdVoice": true
+  },
+  "specs": [
+    {
+      "group": "Display",
+      "label": "Screen",
+      "value": "4.3\" 480 x 272-pixel color display with backlight, adjustable angle"
+    },
+    {
+      "group": "Lines and keys",
+      "label": "Line keys",
+      "value": "10 line keys with LED, programmable up to 27 features"
+    },
+    {
+      "group": "Lines and keys",
+      "label": "SIP accounts",
+      "value": "16"
+    },
+    {
+      "group": "Lines and keys",
+      "label": "Expansion modules",
+      "value": "Up to 3 (EXP50)"
+    },
+    {
+      "group": "Connectivity",
+      "label": "Ethernet",
+      "value": "Dual-port Gigabit Ethernet"
+    },
+    {
+      "group": "Connectivity",
+      "label": "Wi-Fi",
+      "value": "Built in, dual band 2.4 GHz and 5 GHz"
+    },
+    {
+      "group": "Connectivity",
+      "label": "Bluetooth",
+      "value": "Built in, 4.2"
+    },
+    {
+      "group": "Connectivity",
+      "label": "USB",
+      "value": "1 x USB 2.0 port (wired or wireless USB headset, USB call recording, EXP50)"
+    },
+    {
+      "group": "Power",
+      "label": "Power over Ethernet",
+      "value": "IEEE 802.3af, class 3"
+    },
+    {
+      "group": "Power",
+      "label": "Power consumption (PoE)",
+      "value": "2.2-5.5 W"
+    },
+    {
+      "group": "Audio",
+      "label": "HD voice",
+      "value": "HD handset and HD speaker"
+    },
+    {
+      "group": "Connectivity",
+      "label": "Handset and headset ports",
+      "value": "1 x RJ9 (4P4C) handset port, 1 x RJ9 (4P4C) headset port"
+    }
+  ],
+  "priceDisplay": "quote",
+  "needsPowerSupplyWithoutPoe": true,
+  "accessoryIds": [],
+  "images": [],
+  "documents": [
+    {
+      "title": "Datasheet",
+      "href": "/docs/yealink-t54w-datasheet.pdf",
+      "kind": "datasheet",
+      "sizeKb": 427
+    }
+  ],
+  "legacyUrl": "/products/ip-phones",
+  "status": "active",
+  "verified": false
+}

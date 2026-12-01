@@ -1,0 +1,94 @@
+{
+  "name": "Yealink SIP-T42S",
+  "brand": "Yealink",
+  "model": "SIP-T42S",
+  "category": "desk",
+  "tier": "good",
+  "featured": false,
+  "mostChosen": false,
+  "bestFor": "Most desks in a small office",
+  "summary": "A six-key IP phone with dual gigabit ports, a USB port and up to 12 SIP accounts.",
+  "roles": [
+    "office",
+    "light-use"
+  ],
+  "platforms": [],
+  "attributes": {
+    "lineKeys": 6,
+    "sipAccounts": 12,
+    "display": "mono",
+    "displaySizeIn": 2.7,
+    "gigabit": true,
+    "headsetJack": true,
+    "poe": true,
+    "hdVoice": true
+  },
+  "specs": [
+    {
+      "group": "Display",
+      "label": "Screen",
+      "value": "2.7\" 192 x 64-pixel graphical LCD with backlight"
+    },
+    {
+      "group": "Lines and keys",
+      "label": "Line keys",
+      "value": "6 line keys with LED, programmable up to 15 paperless DSS keys"
+    },
+    {
+      "group": "Lines and keys",
+      "label": "SIP accounts",
+      "value": "12"
+    },
+    {
+      "group": "Connectivity",
+      "label": "Ethernet",
+      "value": "Dual-port Gigabit Ethernet"
+    },
+    {
+      "group": "Connectivity",
+      "label": "USB",
+      "value": "1 x USB 2.0 port (Bluetooth through the BT40 dongle, Wi-Fi through the WF40 dongle, USB call recording)"
+    },
+    {
+      "group": "Power",
+      "label": "Power over Ethernet",
+      "value": "IEEE 802.3af, class 2"
+    },
+    {
+      "group": "Audio",
+      "label": "HD voice",
+      "value": "HD handset and HD speaker"
+    },
+    {
+      "group": "Connectivity",
+      "label": "Handset and headset ports",
+      "value": "1 x RJ9 (4P4C) handset port, 1 x RJ9 (4P4C) headset port"
+    },
+    {
+      "group": "Physical",
+      "label": "Mounting",
+      "value": "Wall mountable with the optional wall mount bracket"
+    }
+  ],
+  "priceDisplay": "quote",
+  "needsPowerSupplyWithoutPoe": true,
+  "accessoryIds": [],
+  "images": [
+    {
+      "src": "../../assets/products/yealink-t42s.jpg",
+      "alt": "Yealink SIP-T42S IP phone",
+      "credit": "Midwest VoIP legacy site. Confirm manufacturer image permission before launch."
+    }
+  ],
+  "documents": [
+    {
+      "title": "Datasheet",
+      "href": "/docs/yealink-t42s-datasheet.pdf",
+      "kind": "datasheet",
+      "sizeKb": 465
+    }
+  ],
+  "legacyUrl": "/products/ip-phones",
+  "status": "active",
+  "verified": false
+}

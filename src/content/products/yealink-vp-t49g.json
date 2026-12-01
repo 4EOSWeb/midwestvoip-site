@@ -1,0 +1,110 @@
+{
+  "name": "Yealink SIP-VP-T49G",
+  "brand": "Yealink",
+  "model": "SIP-VP-T49G",
+  "category": "desk",
+  "tier": "best",
+  "featured": false,
+  "mostChosen": false,
+  "bestFor": "Executives who want video calls on the desk phone",
+  "summary": "The flagship Yealink video phone: an 8-inch touchscreen, a removable 1080p camera, Wi-Fi and Bluetooth built in.",
+  "roles": [
+    "executive"
+  ],
+  "platforms": [],
+  "attributes": {
+    "lineKeys": 29,
+    "sipAccounts": 16,
+    "display": "touch",
+    "displaySizeIn": 8,
+    "wifi": true,
+    "bluetooth": true,
+    "gigabit": true,
+    "headsetJack": true,
+    "video": true,
+    "hdVoice": true
+  },
+  "specs": [
+    {
+      "group": "Display",
+      "label": "Screen",
+      "value": "8\" 1280 x 800 capacitive touch screen, IPS LCD"
+    },
+    {
+      "group": "Display",
+      "label": "Video",
+      "value": "1080p at 30 fps, 2 megapixel camera with privacy shutter"
+    },
+    {
+      "group": "Lines and keys",
+      "label": "One-touch DSS keys",
+      "value": "29"
+    },
+    {
+      "group": "Lines and keys",
+      "label": "SIP accounts",
+      "value": "16"
+    },
+    {
+      "group": "Connectivity",
+      "label": "Ethernet",
+      "value": "Dual-port Gigabit Ethernet"
+    },
+    {
+      "group": "Connectivity",
+      "label": "Wi-Fi",
+      "value": "Built in, 2.4 GHz and 5 GHz"
+    },
+    {
+      "group": "Connectivity",
+      "label": "Bluetooth",
+      "value": "Built in, 4.0 + EDR"
+    },
+    {
+      "group": "Connectivity",
+      "label": "USB",
+      "value": "1 x USB 2.0 port, 1 x USB 3.0 port for the camera"
+    },
+    {
+      "group": "Power",
+      "label": "Power consumption",
+      "value": "8.0-12 W"
+    },
+    {
+      "group": "Power",
+      "label": "Power over Ethernet",
+      "value": "{{VERIFY: whether this model is powered over Ethernet, and which class}}"
+    },
+    {
+      "group": "Audio",
+      "label": "HD voice",
+      "value": "HD handset and HD speaker"
+    },
+    {
+      "group": "Connectivity",
+      "label": "Handset and headset ports",
+      "value": "1 x RJ9 (4P4C) handset port, 1 x RJ9 (4P4C) headset port"
+    }
+  ],
+  "priceDisplay": "quote",
+  "needsPowerSupplyWithoutPoe": true,
+  "accessoryIds": [],
+  "images": [
+    {
+      "src": "../../assets/products/yealink-vp-t49g.jpg",
+      "alt": "Yealink SIP-VP-T49G IP phone",
+      "credit": "Midwest VoIP legacy site. Confirm manufacturer image permission before launch."
+    }
+  ],
+  "documents": [
+    {
+      "title": "Datasheet",
+      "href": "/docs/yealink-vp-t49g-datasheet.pdf",
+      "kind": "datasheet",
+      "sizeKb": 479
+    }
+  ],
+  "legacyUrl": "/products/ip-phones",
+  "status": "active",
+  "verified": false
+}

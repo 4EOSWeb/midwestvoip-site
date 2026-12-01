@@ -1,0 +1,12 @@
+---
+description: Motion rules
+globs: src/**/*.{astro,css,tsx,ts}
+alwaysApply: false
+---
+- Only the motion moments in BUILD_PROMPT.md section 10.4 exist. Adding one needs a DECISIONS.md entry.
+- Enter with --ease-out, leave with --ease-in about 30% faster, move with --ease-in-out. Durations come from tokens.
+- Animate transform and opacity only (plus color for state). Never transition: all. Never start from scale(0); use 0.96 plus opacity.
+- Buttons scale to 0.97 on :active. Popovers grow from their trigger; dialogs and sheets do not scale.
+- Frequent or keyboard-driven actions change instantly or within --dur-fast.
+- prefers-reduced-motion removes movement but keeps opacity and color changes. No infinite loops except the 3D idle sway, which pauses off-screen, in hidden tabs and on request.
+- GSAP: register plugins once, use gsap.matchMedia(), revert on cleanup, transforms only, no ScrollSmoother, no GSAP pinning (CSS sticky instead).

@@ -1,0 +1,126 @@
+{
+  "/about/156-company-at-a-glance": {
+    "status": 301,
+    "destination": "/about"
+  },
+  "/about/155-go-mobile-with-leading-android-and-ios-voip-apps": {
+    "status": 301,
+    "destination": "/phone-systems/mobile-and-desktop-apps"
+  },
+  "/contacts": {
+    "status": 301,
+    "destination": "/contact"
+  },
+  "/request-a-quote": {
+    "status": 301,
+    "destination": "/quote"
+  },
+  "/privacy-policy": {
+    "status": 301,
+    "destination": "/privacy"
+  },
+  "/products/pbx-software": {
+    "status": 301,
+    "destination": "/phone-systems/on-premise"
+  },
+  "/products/conference-phones/168-cp-960-ip-conference-phone": {
+    "status": 301,
+    "destination": "/products/conference-phones/yealink-cp960"
+  },
+  "/products/conference-phones/169-cp930w-ip-conference-phone": {
+    "status": 301,
+    "destination": "/products/conference-phones/yealink-cp930w"
+  },
+  "/65-web-conferencing-and-phone-savings/144-slash-your-phone-bill-and-communication-costs": {
+    "status": 301,
+    "destination": "/phone-systems"
+  },
+  "/65-web-conferencing-and-phone-savings/145-never-miss-a-call-android-ios-apps": {
+    "status": 301,
+    "destination": "/phone-systems/mobile-and-desktop-apps"
+  },
+  "/65-web-conferencing-and-phone-savings/146-webrtc-web-conferencing": {
+    "status": 301,
+    "destination": "/phone-systems"
+  },
+  "/65-web-conferencing-and-phone-savings/147-status-chat-click2call-crm-integration": {
+    "status": 301,
+    "destination": "/phone-systems"
+  },
+  "/149-your-communications-anywhere-you-have-internet": {
+    "status": 301,
+    "destination": "/products/ip-phones"
+  },
+  "/150-mobile-communications-has-never-been-easier-with-voip": {
+    "status": 301,
+    "destination": "/phone-systems/mobile-and-desktop-apps"
+  },
+  "/images/products/phones/SIP-VP-T49G-Datasheet.pdf": {
+    "status": 301,
+    "destination": "/docs/yealink-vp-t49g-datasheet.pdf"
+  },
+  "/images/products/phones/SIP-VP-T49G-Flyer.pdf": {
+    "status": 301,
+    "destination": "/docs/sip-vp-t49g-flyer.pdf"
+  },
+  "/images/products/phones/T40G-Datasheet.pdf": {
+    "status": 301,
+    "destination": "/docs/yealink-t40g-datasheet.pdf"
+  },
+  "/images/products/phones/T40P-Datasheet.pdf": {
+    "status": 301,
+    "destination": "/docs/yealink-t40p-datasheet.pdf"
+  },
+  "/images/products/phones/T41P-Datasheet.pdf": {
+    "status": 301,
+    "destination": "/docs/yealink-t41p-datasheet.pdf"
+  },
+  "/images/products/phones/T41S-Datasheet.pdf": {
+    "status": 301,
+    "destination": "/docs/yealink-t41s-datasheet.pdf"
+  },
+  "/images/products/phones/T42G-Datasheet.pdf": {
+    "status": 301,
+    "destination": "/docs/yealink-t42g-datasheet.pdf"
+  },
+  "/images/products/phones/T42S-Datasheet.pdf": {
+    "status": 301,
+    "destination": "/docs/yealink-t42s-datasheet.pdf"
+  },
+  "/images/products/phones/T46G-Datasheet.pdf": {
+    "status": 301,
+    "destination": "/docs/yealink-t46g-datasheet.pdf"
+  },
+  "/images/products/phones/T46S-Datasheet.pdf": {
+    "status": 301,
+    "destination": "/docs/yealink-t46s-datasheet.pdf"
+  },
+  "/images/products/phones/T48G-Datasheet.pdf": {
+    "status": 301,
+    "destination": "/docs/yealink-t48g-datasheet.pdf"
+  },
+  "/images/products/phones/T48S-Datasheet.pdf": {
+    "status": 301,
+    "destination": "/docs/yealink-t48s-datasheet.pdf"
+  },
+  "/images/products/phones/T4S-Series-Flyer.pdf": {
+    "status": 301,
+    "destination": "/docs/t4s-series-flyer.pdf"
+  },
+  "/images/products/phones/T5-Business-Phone-Series-Flyer1.pdf": {
+    "status": 301,
+    "destination": "/docs/t5-business-phone-series-flyer.pdf"
+  },
+  "/images/products/phones/Yealink-T53W-Datasheet.pdf": {
+    "status": 301,
+    "destination": "/docs/yealink-t53w-datasheet.pdf"
+  },
+  "/images/products/phones/Yealink-T54W-Datasheet.pdf": {
+    "status": 301,
+    "destination": "/docs/yealink-t54w-datasheet.pdf"
+  },
+  "/images/products/phones/Yealink-T57W-Datasheet.pdf": {
+    "status": 301,
+    "destination": "/docs/yealink-t57w-datasheet.pdf"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "name": "Yealink SIP-T40P",
+  "brand": "Yealink",
+  "model": "SIP-T40P",
+  "category": "desk",
+  "tier": "good",
+  "featured": false,
+  "mostChosen": false,
+  "bestFor": "Lobbies, hallways and break rooms",
+  "summary": "A basic IP phone with three lines and HD voice. Yealink lists it for lobbies and hallways.",
+  "roles": [
+    "light-use"
+  ],
+  "platforms": [],
+  "attributes": {
+    "lineKeys": 3,
+    "sipAccounts": 3,
+    "display": "mono",
+    "displaySizeIn": 2.3,
+    "headsetJack": true,
+    "poe": true,
+    "hdVoice": true
+  },
+  "specs": [
+    {
+      "group": "Display",
+      "label": "Screen",
+      "value": "2.3\" 132 x 64-pixel graphical LCD with backlight"
+    },
+    {
+      "group": "Lines and keys",
+      "label": "Line keys",
+      "value": "3 line keys with LED"
+    },
+    {
+      "group": "Lines and keys",
+      "label": "SIP accounts",
+      "value": "3"
+    },
+    {
+      "group": "Connectivity",
+      "label": "Ethernet",
+      "value": "2 x RJ45 10/100M ports"
+    },
+    {
+      "group": "Power",
+      "label": "Power over Ethernet",
+      "value": "IEEE 802.3af, class 2"
+    },
+    {
+      "group": "Power",
+      "label": "Power consumption (PoE)",
+      "value": "1.4-3.2 W"
+    },
+    {
+      "group": "Audio",
+      "label": "HD voice",
+      "value": "HD handset and HD speaker"
+    },
+    {
+      "group": "Connectivity",
+      "label": "Handset and headset ports",
+      "value": "1 x RJ9 (4P4C) handset port, 1 x RJ9 (4P4C) headset port"
+    },
+    {
+      "group": "Physical",
+      "label": "Mounting",
+      "value": "Wall mountable with the optional wall mount bracket"
+    }
+  ],
+  "priceDisplay": "quote",
+  "needsPowerSupplyWithoutPoe": true,
+  "accessoryIds": [],
+  "images": [
+    {
+      "src": "../../assets/products/yealink-t40p.jpg",
+      "alt": "Yealink SIP-T40P IP phone",
+      "credit": "Midwest VoIP legacy site. Confirm manufacturer image permission before launch."
+    }
+  ],
+  "documents": [
+    {
+      "title": "Datasheet",
+      "href": "/docs/yealink-t40p-datasheet.pdf",
+      "kind": "datasheet",
+      "sizeKb": 412
+    }
+  ],
+  "legacyUrl": "/products/ip-phones",
+  "status": "active",
+  "verified": false
+}

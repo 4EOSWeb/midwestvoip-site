@@ -1,0 +1,113 @@
+{
+  "name": "Yealink SIP-T57W",
+  "brand": "Yealink",
+  "model": "SIP-T57W",
+  "category": "desk",
+  "tier": "best",
+  "featured": false,
+  "mostChosen": false,
+  "bestFor": "Executives who want a large touchscreen with Wi-Fi and Bluetooth",
+  "summary": "An adjustable 7-inch touchscreen IP phone with built-in Wi-Fi and Bluetooth, 29 one-touch keys and support for three expansion modules.",
+  "roles": [
+    "executive",
+    "manager"
+  ],
+  "platforms": [],
+  "attributes": {
+    "lineKeys": 29,
+    "sipAccounts": 16,
+    "display": "touch",
+    "displaySizeIn": 7,
+    "wifi": true,
+    "bluetooth": true,
+    "usbHeadset": true,
+    "gigabit": true,
+    "headsetJack": true,
+    "poe": true,
+    "expansionModule": true,
+    "hdVoice": true
+  },
+  "specs": [
+    {
+      "group": "Display",
+      "label": "Screen",
+      "value": "7\" 800 x 480 capacitive adjustable touch screen"
+    },
+    {
+      "group": "Lines and keys",
+      "label": "One-touch DSS keys",
+      "value": "29"
+    },
+    {
+      "group": "Lines and keys",
+      "label": "SIP accounts",
+      "value": "16"
+    },
+    {
+      "group": "Lines and keys",
+      "label": "Expansion modules",
+      "value": "Up to 3 (EXP50)"
+    },
+    {
+      "group": "Connectivity",
+      "label": "Ethernet",
+      "value": "Dual-port Gigabit Ethernet"
+    },
+    {
+      "group": "Connectivity",
+      "label": "Wi-Fi",
+      "value": "Built in, dual band 2.4 GHz and 5 GHz"
+    },
+    {
+      "group": "Connectivity",
+      "label": "Bluetooth",
+      "value": "Built in, 4.2"
+    },
+    {
+      "group": "Connectivity",
+      "label": "USB",
+      "value": "1 x USB 2.0 port (wired or wireless USB headset, USB call recording, EXP50)"
+    },
+    {
+      "group": "Power",
+      "label": "Power over Ethernet",
+      "value": "IEEE 802.3af"
+    },
+    {
+      "group": "Power",
+      "label": "Power consumption (PoE)",
+      "value": "4.0-7.8 W"
+    },
+    {
+      "group": "Audio",
+      "label": "HD voice",
+      "value": "HD handset and HD speaker"
+    },
+    {
+      "group": "Connectivity",
+      "label": "Handset and headset ports",
+      "value": "1 x RJ9 (4P4C) handset port, 1 x RJ9 (4P4C) headset port"
+    }
+  ],
+  "priceDisplay": "quote",
+  "needsPowerSupplyWithoutPoe": true,
+  "accessoryIds": [],
+  "images": [
+    {
+      "src": "../../assets/products/yealink-t57w.jpg",
+      "alt": "Yealink SIP-T57W IP phone",
+      "credit": "Midwest VoIP legacy site. Confirm manufacturer image permission before launch."
+    }
+  ],
+  "documents": [
+    {
+      "title": "Datasheet",
+      "href": "/docs/yealink-t57w-datasheet.pdf",
+      "kind": "datasheet",
+      "sizeKb": 413
+    }
+  ],
+  "legacyUrl": "/products/ip-phones",
+  "status": "active",
+  "verified": false
+}
