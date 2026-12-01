@@ -1,0 +1,28 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check
+      - run: npm run test
+      - run: npm run lint:copy && npm run lint:slop && npm run lint:contrast
+      - run: npm run build
+        env:
+          ALLOW_PLACEHOLDERS: ${{ github.ref != 'refs/heads/main' }}
+      - run: npm run check:seo
+      - run: npm run verify:strict
+        if: github.ref == 'refs/heads/main'
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run test:e2e
+      - run: npm run lhci

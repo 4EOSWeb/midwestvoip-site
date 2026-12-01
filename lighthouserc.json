@@ -1,0 +1,120 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "ALLOW_PLACEHOLDERS=true MAIL_PROVIDER=log HOST=127.0.0.1 PORT=4321 node scripts/lhci-server.mjs",
+      "startServerReadyPattern": "Server listening",
+      "url": [
+        "http://127.0.0.1:4321/",
+        "http://127.0.0.1:4321/products/ip-phones",
+        "http://127.0.0.1:4321/products/ip-phones/yealink-t46s",
+        "http://127.0.0.1:4321/phone-finder",
+        "http://127.0.0.1:4321/quote",
+        "http://127.0.0.1:4321/phone-systems",
+        "http://127.0.0.1:4321/phone-systems/network-readiness",
+        "http://127.0.0.1:4321/how-it-works",
+        "http://127.0.0.1:4321/support",
+        "http://127.0.0.1:4321/contact"
+      ],
+      "numberOfRuns": 3,
+      "settings": {
+        "chromeFlags": "--no-sandbox --headless=new"
+      }
+    },
+    "assert": {
+      "assertMatrix": [
+        {
+          "matchingUrlPattern": "^http://127\\.0\\.0\\.1:4321/quote$",
+          "assertions": {
+            "categories:performance": [
+              "error",
+              {
+                "minScore": 0.9
+              }
+            ],
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ],
+            "categories:best-practices": [
+              "error",
+              {
+                "minScore": 0.95
+              }
+            ],
+            "largest-contentful-paint": [
+              "error",
+              {
+                "maxNumericValue": 2500
+              }
+            ],
+            "cumulative-layout-shift": [
+              "error",
+              {
+                "maxNumericValue": 0.1
+              }
+            ],
+            "total-blocking-time": [
+              "error",
+              {
+                "maxNumericValue": 200
+              }
+            ]
+          }
+        },
+        {
+          "matchingUrlPattern": "^http://127\\.0\\.0\\.1:4321/(?!quote$).*",
+          "assertions": {
+            "categories:performance": [
+              "error",
+              {
+                "minScore": 0.9
+              }
+            ],
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ],
+            "categories:best-practices": [
+              "error",
+              {
+                "minScore": 0.95
+              }
+            ],
+            "largest-contentful-paint": [
+              "error",
+              {
+                "maxNumericValue": 2500
+              }
+            ],
+            "cumulative-layout-shift": [
+              "error",
+              {
+                "maxNumericValue": 0.1
+              }
+            ],
+            "total-blocking-time": [
+              "error",
+              {
+                "maxNumericValue": 200
+              }
+            ],
+            "categories:seo": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": ".lighthouseci"
+    }
+  }
+}
