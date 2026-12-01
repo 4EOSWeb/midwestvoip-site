@@ -42,6 +42,7 @@ export default function CatalogFilters({
   const [sort, setSort] = useState<SortKey>('recommended');
   const [mounted, setMounted] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   const announceTimer = useRef<number>(0);
 
   const priceSort = useMemo(() => canSortByPrice(items), [items]);
@@ -110,6 +111,10 @@ export default function CatalogFilters({
   const clearAll = () => {
     setSelection({});
     setSort('recommended');
+    queueMicrotask(() => {
+      const first = root.current?.querySelector<HTMLElement>('.chip input:not(:disabled)');
+      (first ?? root.current?.querySelector<HTMLElement>('button, select'))?.focus();
+    });
   };
 
   const isDisabled = (facet: Facet, value: string) =>
@@ -146,7 +151,7 @@ export default function CatalogFilters({
     : ['recommended', 'screen', 'lines'];
 
   return (
-    <div class="catalog-controls" data-ready={mounted ? 'true' : undefined}>
+    <div class="catalog-controls" ref={root} data-ready={mounted ? 'true' : undefined}>
       <div class="catalog-bar">
         {chips && (
           <fieldset class="chip-fieldset">

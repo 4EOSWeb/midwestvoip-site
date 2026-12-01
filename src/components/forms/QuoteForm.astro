@@ -1,0 +1,286 @@
+---
+import { actions } from 'astro:actions';
+import FieldError from '~/components/forms/FieldError.astro';
+import Field from '~/components/forms/Field.astro';
+import ErrorSummary from '~/components/forms/ErrorSummary.astro';
+import FormParts from '~/components/forms/FormParts.astro';
+import { env } from '~/lib/env';
+import { NOTES_MAX } from '~/lib/validation';
+
+interface Props {
+  values?: Record<string, string>;
+  errors?: Record<string, string>;
+  formError?: string;
+  startedAt: number;
+  source: string;
+}
+
+const { values = {}, errors = {}, formError, startedAt, source } = Astro.props;
+const summary = Object.entries(errors).map(([name, message]) => ({ name, message }));
+const timeline = [
+  { value: '', label: 'Choose one' },
+  { value: 'asap', label: 'As soon as possible' },
+  { value: '30-days', label: 'Within 30 days' },
+  { value: '90-days', label: 'Within 90 days' },
+  { value: 'researching', label: 'Just researching' },
+];
+const siteKey = env('TURNSTILE_SITE_KEY');
+---
+
+<form
+  id="quote-form"
+  class="quote-form"
+  method="POST"
+  action={actions.requestQuote}
+  novalidate
+  aria-labelledby="quote-form-title"
+>
+  <h2 id="quote-form-title" class="quote-h2">
+    Where should we send your quote?
+  </h2>
+  <div data-summary-slot>
+    <ErrorSummary errors={summary} />
+  </div>
+  <div data-form-status>
+    {formError && (
+      <div class="error-summary" role="alert" tabindex="-1">
+        {formError}
+      </div>
+    )}
+  </div>
+
+  <div class="quote-form__grid">
+    <Field
+      name="name"
+      label="Your name"
+      required
+      autocomplete="name"
+      value={values.name}
+      error={errors.name}
+    />
+    <Field
+      name="company"
+      label="Company"
+      required
+      autocomplete="organization"
+      value={values.company}
+      error={errors.company}
+    />
+    <Field
+      name="email"
+      label="Work email"
+      type="email"
+      required
+      autocomplete="email"
+      value={values.email}
+      error={errors.email}
+    />
+    <Field
+      name="phone"
+      label="Phone"
+      type="tel"
+      required
+      autocomplete="tel"
+      hint="We'll only call about this quote."
+      value={values.phone}
+      error={errors.phone}
+    />
+    <Field
+      name="desks"
+      label="How many desks or users?"
+      type="number"
+      inputmode="numeric"
+      required
+      autocomplete="off"
+      value={values.desks}
+      error={errors.desks}
+    />
+    <Field
+      name="locations"
+      label="How many locations?"
+      type="number"
+      inputmode="numeric"
+      optional
+      autocomplete="off"
+      value={values.locations ?? '1'}
+      error={errors.locations}
+    />
+    <Field
+      name="timeline"
+      label="When do you want to switch?"
+      as="select"
+      options={timeline}
+      required
+      autocomplete="off"
+      value={values.timeline ?? ''}
+      error={errors.timeline}
+    />
+    <Field
+      name="currentProvider"
+      label="Current phone provider"
+      optional
+      autocomplete="off"
+      value={values.currentProvider}
+    />
+  </div>
+
+  <div class="quote-notes">
+    <Field
+      name="notes"
+      label="Anything else we should know?"
+      as="textarea"
+      optional
+      autocomplete="off"
+      rows={5}
+      value={values.notes}
+      error={errors.notes}
+    />
+    <p class="field__hint" data-counter-for="notes" data-max={NOTES_MAX}>
+      {`${(values.notes ?? '').length} of ${NOTES_MAX.toLocaleString('en-US')} characters`}
+    </p>
+  </div>
+
+  <noscript>
+    <fieldset class="quote-services">
+      <legend class="quote-h2">Services you want quoted</legend>
+      <label class="check">
+        <input type="checkbox" name="services" value="install" checked />
+        <span>
+          <span class="check__label">Installation and configuration</span>
+        </span>
+      </label>
+      <label class="check">
+        <input type="checkbox" name="services" value="porting" />
+        <span>
+          <span class="check__label">Number porting</span>
+        </span>
+      </label>
+      <label class="check">
+        <input type="checkbox" name="services" value="network-check" />
+        <span>
+          <span class="check__label">Network check</span>
+        </span>
+      </label>
+      <label class="check">
+        <input type="checkbox" name="services" value="training" />
+        <span>
+          <span class="check__label">Staff training</span>
+        </span>
+      </label>
+      <label class="check">
+        <input type="checkbox" name="services" value="support-plan" />
+        <span>
+          <span class="check__label">Support plan</span>
+        </span>
+      </label>
+    </fieldset>
+    <p>
+      Without JavaScript your quote list isn't available, so name the phones you want in the notes.
+    </p>
+  </noscript>
+
+  <div class="field">
+    <label class="check">
+      <input
+        type="checkbox"
+        id="f-consent"
+        name="consent"
+        required
+        aria-invalid={errors.consent ? 'true' : undefined}
+        aria-describedby={errors.consent ? 'f-consent-error' : undefined}
+        checked={values.consent === 'on'}
+      />
+      <span class="check__label">
+        You can contact me about this quote <span class="field__req">(required)</span>
+      </span>
+    </label>
+    {errors.consent && <FieldError id="f-consent-error" message={errors.consent} />}
+  </div>
+
+  {siteKey && (
+    <>
+      <div class="cf-turnstile" data-sitekey={siteKey}></div>
+      <script
+        is:inline
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        async
+        defer
+      ></script>
+    </>
+  )}
+
+  <FormParts startedAt={startedAt} source={source} />
+  <button type="submit" class="btn btn-primary btn-block">
+    Send my quote request
+  </button>
+  <p class="field__hint">
+    Nothing is stored on our website. Your request goes to our team by email.
+  </p>
+</form>
+
+<script>
+  import { actions } from 'astro:actions';
+  import { enhanceForm } from '~/scripts/enhance-form';
+  import { loadCatalog, lookupKey } from '~/lib/catalog-client';
+  import { clearQuote, hydrateStores, quote } from '~/lib/stores';
+  import { validateQuote } from '~/lib/validation';
+
+  const form = document.getElementById('quote-form') as HTMLFormElement | null;
+  if (form) {
+    hydrateStores();
+    enhanceForm(form, {
+      validate: (v) => {
+        const values = {
+          ...v,
+          consent: form.querySelector<HTMLInputElement>('#f-consent')?.checked ? 'on' : '',
+        };
+        return validateQuote(values);
+      },
+      precheck: (data) => {
+        let lines = 0;
+        try {
+          lines = (JSON.parse(String(data.get('items') ?? '[]')) as unknown[]).length;
+        } catch {
+          lines = 0;
+        }
+        if (lines === 0 && data.getAll('services').length === 0) {
+          return 'Add at least one phone or choose a service so we know what to quote.';
+        }
+        return undefined;
+      },
+      call: async (data) => {
+        const { data: ok, error } = await actions.requestQuote(data);
+        return {
+          data: ok ?? undefined,
+          error: error
+            ? {
+                message: error.message,
+                fields: (error as { fields?: Record<string, string[] | undefined> }).fields,
+              }
+            : undefined,
+        };
+      },
+      onSuccess: async (ref) => {
+        const state = quote.get();
+        const catalog = await loadCatalog().catch(() => ({}) as Record<string, { name: string }>);
+        try {
+          sessionStorage.setItem(
+            'mv-quote-last',
+            JSON.stringify({
+              ref,
+              lines: state.lines.map((l) => ({
+                qty: l.qty,
+                name: catalog[lookupKey(l.kind, l.id)]?.name ?? l.id,
+              })),
+              services: state.services,
+            }),
+          );
+        } catch {
+          // The thanks page works without the summary.
+        }
+        clearQuote();
+        location.assign(`/quote/thanks?ref=${encodeURIComponent(ref)}`);
+      },
+    });
+  }
+</script>

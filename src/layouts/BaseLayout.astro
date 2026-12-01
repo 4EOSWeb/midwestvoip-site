@@ -1,5 +1,6 @@
 ---
 import '~/styles/global.css';
+import CompareTray from '~/components/islands/CompareTray';
 import LiveRegion from '~/components/islands/LiveRegion';
 import Breadcrumbs from '~/components/layout/Breadcrumbs.astro';
 import ClosingCallPanel from '~/components/layout/ClosingCallPanel.astro';
@@ -96,6 +97,7 @@ const ld =
     {closing && <ClosingCallPanel />}
     <SiteFooter />
     <MobileActionBar />
+    <CompareTray client:idle />
     <LiveRegion client:idle />
   </body>
 </html>

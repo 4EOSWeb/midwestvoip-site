@@ -1,0 +1,93 @@
+---
+import FactText from '~/components/ui/FactText.astro';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { REF_PATTERN } from '~/lib/protect';
+import { site } from '~/config/site';
+
+export const prerender = false;
+
+const raw = Astro.url.searchParams.get('ref') ?? '';
+const ref = REF_PATTERN.test(raw) ? raw : undefined;
+---
+
+<BaseLayout
+  title="Thanks, we have your request | Midwest VoIP"
+  description="Your quote request is in. Here is what happens next."
+  noindex
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Quote', href: '/quote' },
+    { label: 'Thanks', href: '/quote/thanks' },
+  ]}
+>
+  <div class="container thanks">
+    <h1>Thanks. We have your request.</h1>
+    {ref && (
+      <p class="thanks__ref">
+        Your reference: <strong>{ref}</strong>
+      </p>
+    )}
+    <h2>What happens next</h2>
+    <ol class="thanks__steps">
+      <li>We review your list and your notes.</li>
+      <li>
+        <FactText value="We call you to confirm the details. {{VERIFY: timing}}" />
+      </li>
+      <li>
+        <FactText value="You get an itemized quote by email. {{VERIFY: timing}}" />
+      </li>
+    </ol>
+    <section class="thanks__summary" data-summary hidden aria-labelledby="thanks-sent">
+      <h2 id="thanks-sent">What you sent</h2>
+      <ul data-summary-list></ul>
+    </section>
+    <p>
+      Questions or changes? Call{' '}
+      <a href={`tel:${site.phone.value.e164}`}>{site.phone.value.display}</a>.
+    </p>
+    <p class="thanks__links">
+      <a class="btn btn-secondary" href="/">
+        Back to home
+      </a>
+      <a class="btn btn-text" href="/products/ip-phones">
+        Keep browsing phones
+      </a>
+    </p>
+  </div>
+</BaseLayout>
+
+<script>
+  try {
+    const snap = JSON.parse(sessionStorage.getItem('mv-quote-last') ?? 'null') as {
+      ref: string;
+      lines: { qty: number; name: string }[];
+      services: string[];
+    } | null;
+    const ref = new URLSearchParams(location.search).get('ref');
+    const section = document.querySelector<HTMLElement>('[data-summary]');
+    const list = document.querySelector<HTMLElement>('[data-summary-list]');
+    if (snap && snap.ref === ref && section && list) {
+      const labels: Record<string, string> = {
+        install: 'Installation and configuration',
+        porting: 'Number porting',
+        'network-check': 'Network check',
+        training: 'Staff training',
+        'support-plan': 'Support plan',
+      };
+      const items = [
+        ...snap.lines.map((l) => `${l.qty} x ${l.name}`),
+        ...snap.services.map((s) => labels[s] ?? s),
+      ];
+      if (items.length) {
+        for (const text of items) {
+          const li = document.createElement('li');
+          li.textContent = text;
+          list.append(li);
+        }
+        section.hidden = false;
+      }
+    }
+  } catch {
+    // The summary is a courtesy; the page works without it.
+  }
+</script>

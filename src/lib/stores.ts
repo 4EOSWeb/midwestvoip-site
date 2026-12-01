@@ -13,6 +13,7 @@ export type QuoteState = {
 export const QUOTE_KEY = 'mv-quote-v1';
 export const COMPARE_KEY = 'mv-compare-v1';
 export const COMPARE_MAX = 3;
+export const QTY_MAX = 500;
 const SERVICES: readonly QuoteService[] = [
   'install',
   'porting',
@@ -41,7 +42,7 @@ export function sanitizeQuote(raw: unknown): QuoteState {
         (l.kind !== 'product' && l.kind !== 'accessory')
       )
         continue;
-      const qty = Math.min(99, Math.max(1, Math.floor(Number(l.qty)) || 1));
+      const qty = Math.min(QTY_MAX, Math.max(1, Math.floor(Number(l.qty)) || 1));
       lines.push({
         id: l.id,
         kind: l.kind,
@@ -139,12 +140,13 @@ export function addToQuote(
   qty = 1,
 ): void {
   const state = quote.get();
-  const add = Math.min(99, Math.max(1, Math.floor(qty)));
+  const add = Math.min(QTY_MAX, Math.max(1, Math.floor(qty)));
   const existing = state.lines.find((l) => l.id === id && l.kind === kind);
   const lines = existing
-    ? state.lines.map((l) => (l === existing ? { ...l, qty: Math.min(99, l.qty + add) } : l))
+    ? state.lines.map((l) => (l === existing ? { ...l, qty: Math.min(QTY_MAX, l.qty + add) } : l))
     : [...state.lines, { id, kind, qty: add }];
-  quote.set(touch(state, { lines }));
+  const fresh = state.lines.length === 0 && state.services.length === 0;
+  quote.set(touch(state, { lines, ...(fresh ? { services: ['install' as const] } : {}) }));
   const total = quoteCount.get();
   announcement.set(
     `${displayName} added to your quote list. ${total} ${total === 1 ? 'item' : 'items'} in total.`,
@@ -154,7 +156,9 @@ export function addToQuote(
 export function setQuoteQty(id: string, kind: QuoteLine['kind'], qty: number): void {
   const state = quote.get();
   const lines = state.lines
-    .map((l) => (l.id === id && l.kind === kind ? { ...l, qty: Math.min(99, Math.floor(qty)) } : l))
+    .map((l) =>
+      l.id === id && l.kind === kind ? { ...l, qty: Math.min(QTY_MAX, Math.floor(qty)) } : l,
+    )
     .filter((l) => l.qty > 0);
   quote.set(touch(state, { lines }));
 }

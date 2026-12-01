@@ -1,0 +1,28 @@
+---
+import CompareTable from '~/components/islands/CompareTable';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Compare IP phones side by side | Midwest VoIP"
+  description="Compare up to three business IP phones: screen, line keys, Wi-Fi, Bluetooth, ports and power, with the differences highlighted."
+  noindex
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'IP phones', href: '/products/ip-phones' },
+    { label: 'Compare', href: '/compare' },
+  ]}
+>
+  <div class="container compare-page">
+    <h1>Compare phones</h1>
+    <CompareTable client:only="preact">
+      <div slot="fallback" class="compare-skeleton" aria-busy="true"></div>
+    </CompareTable>
+    <noscript>
+      <p>
+        Comparing phones needs JavaScript. You can{' '}
+        <a href="/products/ip-phones">browse every phone</a> and read its spec sheet, or call us.
+      </p>
+    </noscript>
+  </div>
+</BaseLayout>

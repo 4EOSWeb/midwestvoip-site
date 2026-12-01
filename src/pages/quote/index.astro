@@ -1,0 +1,75 @@
+---
+import { actions, isInputError } from 'astro:actions';
+import QuoteForm from '~/components/forms/QuoteForm.astro';
+import QuoteList from '~/components/islands/QuoteList';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+
+export const prerender = false;
+
+const result = Astro.getActionResult(actions.requestQuote);
+if (result && !result.error) {
+  return Astro.redirect(`/quote/thanks?ref=${encodeURIComponent(result.data.ref)}`, 303);
+}
+
+const errors: Record<string, string> = {};
+let formError: string | undefined;
+if (result?.error) {
+  if (isInputError(result.error)) {
+    for (const [field, messages] of Object.entries(result.error.fields)) {
+      if (messages?.[0]) errors[field] = messages[0];
+    }
+  } else {
+    formError = result.error.message;
+  }
+}
+
+const values: Record<string, string> = {};
+if (Astro.request.method === 'POST') {
+  try {
+    const data = await Astro.request.clone().formData();
+    for (const [k, v] of data.entries()) {
+      if (typeof v === 'string' && !['items', 'startedAt', 'website', 'source'].includes(k))
+        values[k] = v;
+    }
+  } catch {
+    // The body was already consumed; the form comes back empty.
+  }
+}
+
+const startedAt = Date.now();
+const source = `${Astro.url.pathname}${Astro.url.search}`.slice(0, 500);
+---
+
+<BaseLayout
+  title="Your quote list | Midwest VoIP"
+  description="Review the phones and services on your list and send one request. We reply with an itemized quote."
+  noindex
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Quote', href: '/quote' },
+  ]}
+  mainClass="quote-page"
+>
+  <div class="container quote-wrap">
+    <header class="quote-head">
+      <h1>Your quote list</h1>
+      <p class="lead">Review what you picked, then send it. We reply with an itemized quote.</p>
+    </header>
+    <div class="quote-layout">
+      <div class="quote-col quote-col--list">
+        <QuoteList client:only="preact">
+          <div slot="fallback" class="quote-skeleton" aria-busy="true"></div>
+        </QuoteList>
+      </div>
+      <div class="quote-col quote-col--form">
+        <QuoteForm
+          values={values}
+          errors={errors}
+          formError={formError}
+          startedAt={startedAt}
+          source={source}
+        />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

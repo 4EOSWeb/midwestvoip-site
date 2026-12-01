@@ -1,0 +1,46 @@
+---
+import PhoneFinder from '~/components/islands/PhoneFinder';
+import { roles } from '~/config/nav';
+import { site } from '~/config/site';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+
+const phone = { display: site.phone.value.display, e164: site.phone.value.e164 };
+const roleOptions = roles.map((r) => ({
+  id: r.id,
+  label: r.label,
+  description: r.description ?? '',
+}));
+---
+
+<BaseLayout
+  title="Phone finder: the right business phone in a minute | Midwest VoIP"
+  description="Answer four questions about who will use the phone. We suggest a business IP phone and tell you why."
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Phone finder', href: '/phone-finder' },
+  ]}
+  mainClass="finder-page"
+>
+  <div class="container finder-wrap">
+    <header class="finder-intro">
+      <h1>Find the right phone in about a minute</h1>
+      <p class="lead">
+        Four questions about who will use it. We'll suggest a phone and tell you why.
+      </p>
+    </header>
+    <PhoneFinder client:load roles={roleOptions} phone={phone} />
+    <noscript>
+      <p>The phone finder needs JavaScript. Without it, browse by role:</p>
+      <ul>
+        {roles.map((r) => (
+          <li>
+            <a href={r.href}>{r.label}</a>
+          </li>
+        ))}
+      </ul>
+      <p>
+        Or call <a href={`tel:${site.phone.value.e164}`}>{site.phone.value.display}</a>.
+      </p>
+    </noscript>
+  </div>
+</BaseLayout>

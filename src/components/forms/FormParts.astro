@@ -1,0 +1,26 @@
+---
+import Icon from '~/components/ui/Icon.astro';
+
+interface Props {
+  startedAt: number;
+  source?: string;
+}
+
+const { startedAt, source = '' } = Astro.props;
+---
+
+<input type="hidden" name="startedAt" value={String(startedAt)} />
+<input type="hidden" name="source" value={source} data-source />
+<div class="hp" aria-hidden="true">
+  <label>
+    Website
+    <input type="text" name="website" tabindex="-1" autocomplete="off" />
+  </label>
+</div>
+<template id="field-error-icon">
+  <Icon name="circle-alert" size={16} />
+</template>
+<script>
+  const source = document.querySelector<HTMLInputElement>('[data-source]');
+  if (source) source.value = `${location.pathname}${location.search}`.slice(0, 500);
+</script>

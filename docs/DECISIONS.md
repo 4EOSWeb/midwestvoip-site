@@ -88,3 +88,12 @@ _(Filled during Phase 10.)_
 - D21: Product pages exist only for categories that have active products, so cordless, headset, paging and network pages are not generated until products are added. Navigation already hides those links.
 - D22: Product photos are 250 px legacy images, so they display at natural size on a plinth. Higher-resolution photos, spin frames and 3D models are not faked; the gallery shows thumbnails, and the 360 and 3D hooks are omitted until the data exists.
 - D23: The accessory rules from the brief (section 16.3.3) live in `src/lib/accessories.ts` and only ever suggest. Nothing is added to a quote automatically.
+
+## Phase 5 notes
+
+- D24: Browser and server validate with the same hand-written rules (`src/lib/validation.ts`). The zod schemas in `src/lib/schemas.ts` wrap those rules, so no zod ships to the client, and a unit-test table checks both sides return the same message for the same input.
+- D25: The phone finder extends D23: recommended accessories are listed with their own Add buttons. Nothing is added to the quote unless the visitor presses one.
+- D26: `/compare` is `noindex`. Its content depends on `?ids=` and the visitor's saved picks, so it has no stable page worth ranking. Product pages carry the SEO weight.
+- D27: Islands read prerendered JSON from `/data/catalog.json`, `/data/compare.json` and `/data/finder.json` instead of receiving lookup props. The on-demand `/quote` page therefore never runs image processing, and the data is cached by the browser once.
+- D28: Astro Actions parse empty form fields as `null`, and only unwrap a bare `z.optional()`. Optional fields that are transformed or defaulted go through `orUndefined()` in the schemas. A unit test covers the null case.
+- D29: Spam protection is layered and silent: a honeypot field and a 3-second time trap (both answered with a normal-looking success and no mail), an in-memory per-hashed-IP rate limit (`RATE_LIMIT_PER_HOUR`), and optional Turnstile. The forwarded IP is trusted only when `TRUST_PROXY=true`. The in-memory limiter resets on restart and is per-instance; the Caddy proxy is the place for hard limits.

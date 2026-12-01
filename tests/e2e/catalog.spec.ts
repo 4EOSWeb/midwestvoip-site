@@ -22,6 +22,7 @@ test.describe('desk phone catalog', () => {
     await page.getByRole('button', { name: 'Clear all' }).click();
     await expect(visibleTiles(page)).toHaveCount(14);
     await expect(page).toHaveURL(/\/products\/ip-phones$/);
+    await expect(page.locator('.chip input').first()).toBeFocused();
   });
 
   test('options that would return nothing are disabled', async ({ page }) => {
