@@ -40,6 +40,8 @@ Node 22 (`.nvmrc`) and npm. Playwright browsers for e2e (`npx playwright install
 
 Local work: `ALLOW_PLACEHOLDERS=true MAIL_PROVIDER=log npm run build && npm run preview`. The `log` mail provider prints messages to the server console instead of sending.
 
+On Windows, double-click `start-site.bat`. It builds the site and opens Caddy, which serves `https://localhost` and forwards to the app on `127.0.0.1:4321`. The first run downloads Caddy into `tools/` when it is not already installed. Ports 80 and 443 need an Administrator window.
+
 ## Environment variables
 
 All variables are listed with comments in `.env.example`. The important ones:
