@@ -40,7 +40,7 @@ Node 22 (`.nvmrc`) and npm. Playwright browsers for e2e (`npx playwright install
 
 Local work: `ALLOW_PLACEHOLDERS=true MAIL_PROVIDER=log npm run build && npm run preview`. The `log` mail provider prints messages to the server console instead of sending.
 
-On Windows, double-click `start-site.bat`. It builds the site and opens Caddy, which serves `https://localhost` and forwards to the app on `127.0.0.1:4321`. The first run downloads Caddy into `tools/` when it is not already installed. Ports 80 and 443 need an Administrator window.
+On Windows, double-click `start-site.bat`. It builds the site and opens Caddy, which forwards HTTPS to the app on `127.0.0.1:4321`. `https://testsite.4eos.com` uses a public certificate. `https://localhost` and `https://` plus this PC's IP use a local certificate, so the handshake succeeds when the browser opens the IP directly. The first run downloads Caddy into `tools/` when it is not already installed. Ports 80 and 443 need an Administrator window, and the router must forward external 443 to port 443 on this PC, not to port 4321.
 
 ## Environment variables
 

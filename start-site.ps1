@@ -1,5 +1,8 @@
 # Windows launcher: Caddy in its own window, the Astro site in another.
-# HTTPS on localhost is forwarded to the Node server at 127.0.0.1:4321.
+# HTTPS is forwarded to the Node server at 127.0.0.1:4321.
+# testsite.4eos.com uses a public certificate. IP addresses use a local
+# certificate, because a hostname certificate cannot complete a handshake
+# for an IP (Chrome reports that as ERR_SSL_PROTOCOL_ERROR).
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location -LiteralPath $root
@@ -22,6 +25,7 @@ function Quote([string]$Text) { return "'" + ($Text -replace "'", "''") + "'" }
 $powershellExe = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
 
 $appPort = 4321
+$publicHost = 'testsite.4eos.com'
 $minNode = [version]'22.0.0'
 
 function Get-WindowsArch {
@@ -157,12 +161,73 @@ if (-not $caddy) {
   }
 }
 
+function Get-ProxyNames {
+  $names = New-Object System.Collections.Generic.List[string]
+  foreach ($name in @('localhost', '127.0.0.1')) { [void]$names.Add($name) }
+  try {
+    Get-NetIPAddress -AddressFamily IPv4 -ErrorAction Stop | ForEach-Object {
+      $ip = $_.IPAddress
+      if ($ip -and $ip -notlike '127.*' -and $ip -notlike '169.254.*' -and $ip -ne '0.0.0.0') {
+        [void]$names.Add($ip)
+      }
+    }
+  } catch {
+    Write-Host 'Could not list LAN addresses. HTTPS on this PC is still available at https://localhost.'
+  }
+  return @($names | Select-Object -Unique)
+}
+
+function Get-DefaultLanIPv4 {
+  try {
+    $configs = @(Get-NetIPConfiguration -ErrorAction Stop | Where-Object {
+      $_.IPv4DefaultGateway -and $_.NetAdapter.Status -eq 'Up'
+    })
+    foreach ($cfg in $configs) {
+      $addr = @($cfg.IPv4Address) | Where-Object {
+        $_.IPAddress -and $_.IPAddress -notlike '127.*' -and $_.IPAddress -notlike '169.254.*'
+      } | Select-Object -First 1
+      if ($addr) { return $addr.IPAddress }
+    }
+  } catch {}
+  return $null
+}
+
+function Get-PublicIPv4 {
+  $curl = Join-Path $env:SystemRoot 'System32\curl.exe'
+  if (-not (Test-Path -LiteralPath $curl)) { return $null }
+  try { $ip = (& $curl -4 -fsS --max-time 8 'https://api.ipify.org').Trim() } catch { return $null }
+  if ($ip -match '^\d{1,3}(\.\d{1,3}){3}$') { return $ip }
+  return $null
+}
+
+$proxyNames = @(Get-ProxyNames)
+$lanIp = Get-DefaultLanIPv4
+if (-not $lanIp) {
+  $lanIp = @($proxyNames | Where-Object { $_ -like '*.*.*.*' -and $_ -notlike '127.*' }) | Select-Object -First 1
+}
+$publicIp = Get-PublicIPv4
+if ($publicIp -and $proxyNames -notcontains $publicIp) { $proxyNames += $publicIp }
+$internalNames = @($proxyNames | Where-Object { $_ -and $_ -ne $publicHost })
+
 $caddyConfig = Join-Path $tools 'Caddyfile'
+$internalSites = ($internalNames -join ', ')
+$upstream = "127.0.0.1:$appPort"
+# No default_sni. A browser opening https://<ip> sends no server name, and a
+# hostname default makes Caddy abort the handshake (ERR_SSL_PROTOCOL_ERROR).
 @(
-  'localhost, 127.0.0.1 {'
+  '{'
+  "`temail helpdesk@4eos.com"
+  '}'
+  ''
+  "$publicHost {"
+  "`tencode zstd gzip"
+  "`treverse_proxy $upstream"
+  '}'
+  ''
+  "$internalSites {"
   "`ttls internal"
   "`tencode zstd gzip"
-  "`treverse_proxy 127.0.0.1:$appPort"
+  "`treverse_proxy $upstream"
   '}'
 ) | Set-Content -LiteralPath $caddyConfig -Encoding ascii
 
@@ -189,11 +254,16 @@ foreach ($port in @(80, 443)) {
 }
 
 $caddyCommand = "& $(Quote $caddy) run --config $(Quote $caddyConfig); Write-Host ''; Write-Host ('Caddy stopped (exit ' + `$LASTEXITCODE + '). Read the messages above.') -ForegroundColor Red"
-$serverCommand = "Set-Location -LiteralPath $(Quote $root); `$env:ALLOW_PLACEHOLDERS='true'; `$env:MAIL_PROVIDER='log'; `$env:HOST='127.0.0.1'; `$env:PORT='$appPort'; `$env:TRUST_PROXY='true'; `$env:SITE_URL='https://localhost'; npm.cmd run build; if (`$LASTEXITCODE -ne 0) { Write-Host 'Build failed. Read the messages above.' -ForegroundColor Red } else { npm.cmd run preview }"
+$serverCommand = "Set-Location -LiteralPath $(Quote $root); `$env:ALLOW_PLACEHOLDERS='true'; `$env:MAIL_PROVIDER='log'; `$env:HOST='127.0.0.1'; `$env:PORT='$appPort'; `$env:TRUST_PROXY='true'; `$env:SITE_URL='https://$publicHost'; npm.cmd run build; if (`$LASTEXITCODE -ne 0) { Write-Host 'Build failed. Read the messages above.' -ForegroundColor Red } else { npm.cmd run preview }"
 Start-Process -FilePath $powershellExe -WorkingDirectory $root -ArgumentList @('-NoExit', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', $caddyCommand)
 Start-Process -FilePath $powershellExe -WorkingDirectory $root -ArgumentList @('-NoExit', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', $serverCommand)
 
 Write-Host 'Opened Caddy and the site. The first build takes a minute.'
-Write-Host 'Site: https://localhost'
-Write-Host "Caddy forwards HTTPS to 127.0.0.1:$appPort. Ports 80 and 443 need an Administrator window."
+Write-Host "Public site: https://$publicHost"
+Write-Host 'On this network:'
+if ($lanIp) { Write-Host "  https://$lanIp" }
+if ($publicIp -and $publicIp -ne $lanIp) { Write-Host "  https://$publicIp" }
+Write-Host '  https://localhost'
+Write-Host "Caddy forwards HTTPS to 127.0.0.1:$appPort. The router must forward external TCP 443 to this PC's port 443, not to port $appPort."
+Write-Host "Port $appPort speaks plain HTTP. Pointing HTTPS at it causes ERR_SSL_PROTOCOL_ERROR."
 try { Stop-Transcript | Out-Null } catch {}
